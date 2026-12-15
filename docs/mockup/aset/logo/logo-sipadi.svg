@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#36A852"/><stop offset=".6" stop-color="#1D7434"/><stop offset="1" stop-color="#11502A"/></linearGradient>
+    <radialGradient id="hl" cx=".22" cy=".12" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFEB9C"/><stop offset=".55" stop-color="#F5C842"/><stop offset="1" stop-color="#D89A1E"/></linearGradient>
+    <linearGradient id="lf" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8EDB72"/><stop offset="1" stop-color="#E4F9D6"/></linearGradient>
+  </defs>
+  <rect width="96" height="96" rx="26" fill="url(#bg)"/><rect width="96" height="96" rx="26" fill="url(#hl)"/>
+  <g id="sudut" fill="none" stroke="#B4F2C4" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M17 32v-8a7 7 0 0 1 7-7h8"/><path d="M64 17h8a7 7 0 0 1 7 7v8"/>
+    <path d="M79 64v8a7 7 0 0 1-7 7h-8"/><path d="M32 79h-8a7 7 0 0 1-7-7v-8"/>
+  </g>
+  <path id="daun" d="M43.5 64.5C34 65.5 27 60 24.5 51c9.6.4 16.6 5.6 19 13.5Z" fill="url(#lf)"/>
+  <path id="batang" d="M43 74C42 60 47 45 60 29" fill="none" stroke="#F3F8EC" stroke-width="2.8" stroke-linecap="round"/>
+  <g id="bulir" fill="url(#gr)">
+    <ellipse rx="3.28" ry="6.23" transform="translate(49.15 57.04) rotate(48.5)"/>
+    <ellipse rx="3.13" ry="5.94" transform="translate(42.25 50.78) rotate(-11.9)"/>
+    <ellipse rx="2.97" ry="5.65" transform="translate(51.61 50.34) rotate(55.6)"/>
+    <ellipse rx="2.82" ry="5.36" transform="translate(45.64 43.04) rotate(-5.0)"/>
+    <ellipse rx="2.67" ry="5.07" transform="translate(55.14 43.42) rotate(62.1)"/>
+    <ellipse rx="2.51" ry="4.78" transform="translate(50.17 35.22) rotate(1.1)"/>
+    <ellipse rx="2.36" ry="4.49" transform="translate(59.79 36.27) rotate(67.9)"/>
+    <ellipse rx="2.79" ry="5.90" transform="translate(61.55 27.09) rotate(39.1)"/>
+  </g>
+</svg>
