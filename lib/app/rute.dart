@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/beranda/layar_beranda.dart';
 import '../features/sambutan/layar_sambutan.dart';
 import 'kerangka_navigasi.dart';
 import 'layar_segera.dart';
@@ -37,8 +38,7 @@ GoRouter buatRouter({required String lokasiAwal}) {
         navigatorContainerBuilder: (_, shell, anak) =>
             WadahCabang(indeks: shell.currentIndex, anak: anak),
         branches: [
-          _cabang(Rute.beranda,
-              const LayarSegera(key: Key('layar-beranda'), judul: 'Beranda')),
+          _cabang(Rute.beranda, const LayarBeranda()),
           _cabang(Rute.lahan, const LayarSegera(judul: 'Lahan')),
           _cabang(Rute.riwayat, const LayarSegera(judul: 'Riwayat')),
           _cabang(Rute.profil, const LayarSegera(judul: 'Profil')),
