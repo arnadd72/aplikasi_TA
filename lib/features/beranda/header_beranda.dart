@@ -17,7 +17,12 @@ class HeaderBeranda extends StatelessWidget {
   Widget build(BuildContext context) {
     final mq = MediaQuery.of(context);
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.dark,
+      // Hanya status bar; bilah navigasi dibiarkan ke sistem (lihat AppBar).
+      value: const SystemUiOverlayStyle(
+        statusBarColor: Color(0x00000000),
+        statusBarIconBrightness: Brightness.dark,
+        statusBarBrightness: Brightness.light,
+      ),
       child: RepaintBoundary(
         child: SizedBox(
           height: tinggi,

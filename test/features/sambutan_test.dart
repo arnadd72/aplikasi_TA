@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:padi_scan/app/rute.dart';
 import 'package:padi_scan/features/beranda/header_beranda.dart';
@@ -40,6 +41,41 @@ void main() {
     await t.scrollUntilVisible(find.byType(TextField), 100,
         scrollable: find.byType(Scrollable).first);
     expect(find.byType(TextField).hitTestable(), findsOneWidget);
+  });
+
+  for (final skala in [1.0, 2.0]) {
+    testWidgets('HP 360x640 dengan keyboard, teks ${skala}x: bidang nama utuh terlihat', (t) async {
+      await pasangAplikasi(t,
+          lokasiAwal: Rute.sambutan, skalaTeks: skala, ukuran: const Size(360, 640));
+      t.view.viewInsets = const FakeViewPadding(bottom: 300);
+      await t.pumpAndSettle();
+      await t.ensureVisible(find.byType(TextField));
+      await t.pumpAndSettle();
+      expect(t.takeException(), isNull);
+      final wadah = t.getRect(find.byType(Scrollable).first);
+      final bidang = t.getRect(find.byType(TextField));
+      expect(wadah.top <= bidang.top && bidang.bottom <= wadah.bottom, isTrue,
+          reason: 'wadah $wadah, bidang $bidang');
+    });
+  }
+
+  testWidgets('bidang nama berlabel untuk pembaca layar', (t) async {
+    final s = t.ensureSemantics();
+    await pasangAplikasi(t, lokasiAwal: Rute.sambutan);
+    expect(t.getSemantics(find.byType(TextField)).label, contains('Nama panggilan'));
+    s.dispose();
+  });
+
+  testWidgets('header hanya mengatur status bar, bukan bilah navigasi', (t) async {
+    await t.pumpWidget(const MaterialApp(home: Scaffold(body: HeaderBeranda(tinggi: 360))));
+    final gaya = t
+        .widget<AnnotatedRegion<SystemUiOverlayStyle>>(find.descendant(
+            of: find.byType(HeaderBeranda),
+            matching: find.byType(AnnotatedRegion<SystemUiOverlayStyle>)))
+        .value;
+    expect(gaya.statusBarIconBrightness, Brightness.dark);
+    expect(gaya.systemNavigationBarColor, isNull);
+    expect(gaya.systemNavigationBarIconBrightness, isNull);
   });
 
   testWidgets('foto header gagal: gradasi cadangan', (t) async {

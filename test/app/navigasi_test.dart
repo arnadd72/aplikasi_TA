@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../bantu/pasang.dart';
@@ -32,6 +33,25 @@ void main() {
     await t.binding.handlePopRoute();
     await t.pumpAndSettle();
     expect(find.byKey(const Key('layar-beranda')), findsOneWidget);
+  });
+
+  testWidgets('Android: framework menangani Kembali di tab selain Beranda', (t) async {
+    final nilai = <bool>[];
+    final kurir = t.binding.defaultBinaryMessenger;
+    kurir.setMockMethodCallHandler(SystemChannels.platform, (c) async {
+      if (c.method == 'SystemNavigator.setFrameworkHandlesBack') nilai.add(c.arguments as bool);
+      return null;
+    });
+    addTearDown(() => kurir.setMockMethodCallHandler(SystemChannels.platform, null));
+    await pasangAplikasi(t);
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    final nav = find.byKey(const Key('navigasi-bawah'));
+    await t.tap(find.descendant(of: nav, matching: find.text('Lahan')));
+    await t.pumpAndSettle();
+    expect(nilai.last, isTrue, reason: '$nilai');
+    await t.tap(find.descendant(of: nav, matching: find.text('Beranda')));
+    await t.pumpAndSettle();
+    expect(nilai.last, isFalse, reason: '$nilai');
   });
 
   testWidgets('skala teks dibatasi 2,0; label navigasi 1,3', (t) async {

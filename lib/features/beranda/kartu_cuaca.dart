@@ -91,6 +91,12 @@ class KartuCuaca extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final teks = Theme.of(context).textTheme;
+    // Di atas 130% atribusi pindah ke alur agar tidak menimpa chip lokasi (S01).
+    final teksBesar = MediaQuery.textScalerOf(context).scale(1) > 1.3;
+    const atribusi = Text(
+      'WeatherAPI.com',
+      style: TextStyle(fontSize: 10, height: 1.2, color: Warna.tintaLembut),
+    );
     void buka() => context.push(Rute.cuaca);
     return switch (cuaca) {
       CuacaTersedia c => _Wadah(
@@ -138,17 +144,11 @@ class KartuCuaca extends StatelessWidget {
                         ),
                       ],
                     ),
+                    if (teksBesar) ...[const SizedBox(height: 6), atribusi],
                   ],
                 ),
               ),
-              const Positioned(
-                right: 14,
-                top: 9,
-                child: Text(
-                  'WeatherAPI.com',
-                  style: TextStyle(fontSize: 10, height: 1.2, color: Warna.tintaLembut),
-                ),
-              ),
+              if (!teksBesar) const Positioned(right: 14, top: 9, child: atribusi),
               Positioned(
                 right: 12,
                 top: 28,

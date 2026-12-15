@@ -27,8 +27,9 @@ Future<void> pasangAplikasi(
   String lokasiAwal = Rute.beranda,
   double atasStatus = 24,
   double skalaTeks = 1.0,
+  Size ukuran = const Size(360, 760),
 }) async {
-  t.view.physicalSize = const Size(360, 760);
+  t.view.physicalSize = ukuran;
   t.view.devicePixelRatio = 1;
   t.view.padding = FakeViewPadding(top: atasStatus);
   t.platformDispatcher.textScaleFactorTestValue = skalaTeks;

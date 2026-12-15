@@ -25,7 +25,17 @@ class KerangkaNavigasi extends StatelessWidget {
       },
       child: Scaffold(
         extendBody: true,
-        body: shell,
+        // Navigator cabang yang baru dibuat melapor "tidak bisa mundur" setelah
+        // PopScope, sehingga Android 16+ (predictive back) menutup aplikasi.
+        // Di tab selain Beranda, kerangka inilah yang menangani Kembali.
+        body: NotificationListener<NavigationNotification>(
+          onNotification: (n) {
+            if (n.canHandlePop || shell.currentIndex == 0) return false;
+            const NavigationNotification(canHandlePop: true).dispatch(context);
+            return true;
+          },
+          child: shell,
+        ),
         bottomNavigationBar: _NavigasiBawah(
           indeks: shell.currentIndex,
           pilih: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),

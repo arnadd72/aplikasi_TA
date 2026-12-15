@@ -123,6 +123,16 @@ void main() {
         greaterThanOrEqualTo(hujan.bottom));
   });
 
+  testWidgets('teks 200%: atribusi cuaca tidak menimpa isi kartu', (t) async {
+    await pasangAplikasi(t, overrides: isi(), skalaTeks: 2.0);
+    final atribusi = t.getRect(find.text('WeatherAPI.com'));
+    final ikon = find.descendant(
+        of: find.byKey(const Key('kartu-cuaca')), matching: find.byType(Image));
+    for (final f in [find.text('Kec. Sukamaju'), ikon]) {
+      expect(atribusi.overlaps(t.getRect(f)), isFalse, reason: '$atribusi vs ${t.getRect(f)}');
+    }
+  });
+
   testWidgets('nama panjang satu baris dengan elipsis', (t) async {
     await pasangAplikasi(t,
         overrides: isi(),
