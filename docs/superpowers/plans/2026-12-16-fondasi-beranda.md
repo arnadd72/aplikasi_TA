@@ -110,7 +110,7 @@ test/...                             satu berkas tes per tugas
 
 ---
 
-### Tugas 1: Proyek, aset dan tema
+### Task 1: Proyek, aset dan tema
 
 **Files:**
 - Modify: `pubspec.yaml`, `.gitignore`
@@ -215,7 +215,7 @@ git add -A && git commit -m "feat: tema, font dan aset dasar SIPADI"
 
 ---
 
-### Tugas 2: Format tampilan dan sapaan
+### Task 2: Format tampilan dan sapaan
 
 **Files:**
 - Create: `lib/core/format/format.dart`
@@ -302,7 +302,7 @@ git add -A && git commit -m "feat: format tanggal, luas, cuaca dan sapaan"
 
 ---
 
-### Tugas 3: Basis data lokal dan profil
+### Task 3: Basis data lokal dan profil
 
 **Files:**
 - Create: `lib/core/db/basis_data.dart`, `lib/features/profil/profil.dart`
@@ -391,7 +391,7 @@ git add -A && git commit -m "feat: basis data lokal dan profil petani"
 
 ---
 
-### Tugas 4: Kerangka aplikasi, rute dan navigasi bawah
+### Task 4: Kerangka aplikasi, rute dan navigasi bawah
 
 **Files:**
 - Create: `lib/app/app.dart`, `lib/app/rute.dart`, `lib/app/kerangka_navigasi.dart`, `lib/app/layar_segera.dart`
@@ -483,7 +483,7 @@ git add -A && git commit -m "feat: kerangka aplikasi, rute dan navigasi bawah"
 
 ---
 
-### Tugas 5: S00 Sambutan dan logo
+### Task 5: S00 Sambutan dan logo
 
 **Files:**
 - Create: `lib/features/sambutan/logo_sipadi.dart`, `lib/features/sambutan/layar_sambutan.dart`, `lib/features/beranda/header_beranda.dart`
@@ -574,7 +574,7 @@ git add -A && git commit -m "feat: layar sambutan dan logo SIPADI"
 
 ---
 
-### Tugas 6: S01 Beranda
+### Task 6: S01 Beranda
 
 **Files:**
 - Create: berkas lain di `lib/features/beranda/` (`header_beranda.dart` sudah ada dari Tugas 5)
@@ -789,7 +789,7 @@ git add -A && git commit -m "feat: layar beranda sesuai referensi"
 
 ---
 
-### Tugas 7: Nama, ikon aplikasi dan splash beranimasi Android
+### Task 7: Nama, ikon aplikasi dan splash beranimasi Android
 
 **Files:**
 - Modify: `android/app/src/main/AndroidManifest.xml` (`android:label="SIPADI"`), `android/app/build.gradle.kts` (`minSdk = 26`), `android/app/src/main/res/drawable/launch_background.xml`, `android/app/src/main/res/drawable-v21/launch_background.xml`, `android/app/src/main/res/values/styles.xml`
