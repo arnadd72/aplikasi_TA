@@ -1,0 +1,44 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:padi_scan/core/format/format.dart';
+
+void main() {
+  test('tanggal dan jam', () {
+    expect(formatTanggal(DateTime(2026, 12, 15)), '15 Des 2026');
+    expect(formatTanggal(DateTime(2026, 8, 1)), '1 Agu 2026');
+    expect(formatJam(DateTime(2026, 1, 1, 8, 0)), '08.00');
+    expect(formatJam(DateTime(2026, 1, 1, 23, 5)), '23.05');
+  });
+
+  test('luas', () {
+    expect(formatLuas(3000), '3.000 m²');
+    expect(formatLuas(250), '250 m²');
+    expect(formatLuas(9999), '9.999 m²');
+    expect(formatLuas(10000), '1 ha');
+    expect(formatLuas(12000), '1,2 ha');
+    expect(formatLuas(15550), '1,56 ha');
+  });
+
+  test('cuaca dan skor', () {
+    expect(formatSuhu(27.4), '27°C');
+    expect(formatSuhu(-0.4), '0°C');
+    expect(formatHujan(5.1), '5,1 mm');
+    expect(formatHujan(0), '0 mm');
+    expect(formatAngin(8.2), '8 km/j');
+    expect(formatSkor(0.9249), '92%');
+    expect(formatSkor(0.73588014), '74%');
+  });
+
+  test('sapaan sesuai jam', () {
+    expect(sapaan(DateTime(2026, 1, 1, 4)), 'Selamat pagi');
+    expect(sapaan(DateTime(2026, 1, 1, 10, 59)), 'Selamat pagi');
+    expect(sapaan(DateTime(2026, 1, 1, 11)), 'Selamat siang');
+    expect(sapaan(DateTime(2026, 1, 1, 15)), 'Selamat sore');
+    expect(sapaan(DateTime(2026, 1, 1, 18)), 'Selamat malam');
+    expect(sapaan(DateTime(2026, 1, 1, 3, 59)), 'Selamat malam');
+  });
+
+  test('umur tanaman', () {
+    expect(hariKe(DateTime(2026, 11, 1), DateTime(2026, 12, 15, 21)), 45);
+    expect(hariKe(DateTime(2026, 12, 15), DateTime(2026, 12, 15)), 1);
+  });
+}
