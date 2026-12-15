@@ -1,3 +1,9 @@
+import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:padi_scan/app/app.dart';
+import 'package:padi_scan/app/rute.dart';
 import 'package:padi_scan/features/profil/profil.dart';
 
 /// Repositori profil di memori untuk tes widget.
@@ -11,4 +17,28 @@ class ProfilMemori implements ProfilRepository {
 
   @override
   Future<void> simpan(Profil p) async => profil = p;
+}
+
+/// Pasang aplikasi di layar acuan 360 × 760 dp (desain S01).
+Future<void> pasangAplikasi(
+  WidgetTester t, {
+  List<Override> overrides = const [],
+  String lokasiAwal = Rute.beranda,
+  double atasStatus = 24,
+  double skalaTeks = 1.0,
+}) async {
+  t.view.physicalSize = const Size(360, 760);
+  t.view.devicePixelRatio = 1;
+  t.view.padding = FakeViewPadding(top: atasStatus);
+  t.platformDispatcher.textScaleFactorTestValue = skalaTeks;
+  addTearDown(t.view.reset);
+  addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+  await t.pumpWidget(ProviderScope(
+    overrides: [
+      profilRepositoryProvider.overrideWithValue(ProfilMemori()),
+      ...overrides,
+    ],
+    child: SipadiApp(lokasiAwal: lokasiAwal),
+  ));
+  await t.pumpAndSettle();
 }

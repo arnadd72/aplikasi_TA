@@ -1,0 +1,55 @@
+import 'package:flutter/widgets.dart';
+import 'package:go_router/go_router.dart';
+
+import 'kerangka_navigasi.dart';
+import 'layar_segera.dart';
+
+abstract final class Rute {
+  static const sambutan = '/sambutan';
+  static const beranda = '/beranda';
+  static const lahan = '/lahan';
+  static const riwayat = '/riwayat';
+  static const profil = '/profil';
+  static const periksa = '/periksa';
+  static const cuaca = '/cuaca';
+  static const penyakit = '/penyakit';
+  static const pantau = '/pantau';
+  static const statistik = '/statistik';
+  static const panduanFoto = '/panduan-foto';
+  static const tentang = '/tentang';
+}
+
+GoRoute _segera(String jalur, String judul) =>
+    GoRoute(path: jalur, builder: (_, _) => LayarSegera(judul: judul));
+
+StatefulShellBranch _cabang(String jalur, Widget layar) => StatefulShellBranch(
+      routes: [GoRoute(path: jalur, builder: (_, _) => layar)],
+    );
+
+GoRouter buatRouter({required String lokasiAwal}) {
+  return GoRouter(
+    initialLocation: lokasiAwal,
+    routes: [
+      _segera(Rute.sambutan, 'Sambutan'),
+      StatefulShellRoute(
+        builder: (_, _, shell) => KerangkaNavigasi(shell: shell),
+        navigatorContainerBuilder: (_, shell, anak) =>
+            WadahCabang(indeks: shell.currentIndex, anak: anak),
+        branches: [
+          _cabang(Rute.beranda,
+              const LayarSegera(key: Key('layar-beranda'), judul: 'Beranda')),
+          _cabang(Rute.lahan, const LayarSegera(judul: 'Lahan')),
+          _cabang(Rute.riwayat, const LayarSegera(judul: 'Riwayat')),
+          _cabang(Rute.profil, const LayarSegera(judul: 'Profil')),
+        ],
+      ),
+      _segera(Rute.periksa, 'Periksa daun'),
+      _segera(Rute.cuaca, 'Cuaca'),
+      _segera(Rute.penyakit, 'Info penyakit'),
+      _segera(Rute.pantau, 'Pemantauan'),
+      _segera(Rute.statistik, 'Statistik'),
+      _segera(Rute.panduanFoto, 'Panduan foto'),
+      _segera(Rute.tentang, 'Tentang aplikasi'),
+    ],
+  );
+}

@@ -1,0 +1,37 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import '../core/tema/tema.dart';
+import 'rute.dart';
+
+class SipadiApp extends StatefulWidget {
+  const SipadiApp({super.key, required this.lokasiAwal});
+
+  final String lokasiAwal;
+
+  @override
+  State<SipadiApp> createState() => _SipadiAppState();
+}
+
+class _SipadiAppState extends State<SipadiApp> {
+  // Router dibuat sekali agar status tab tidak hilang saat app dibangun ulang.
+  late final GoRouter _router = buatRouter(lokasiAwal: widget.lokasiAwal);
+
+  @override
+  void dispose() {
+    _router.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp.router(
+      title: 'SIPADI',
+      debugShowCheckedModeBanner: false,
+      theme: buatTema(),
+      routerConfig: _router,
+      builder: (_, anak) =>
+          MediaQuery.withClampedTextScaling(maxScaleFactor: 2.0, child: anak!),
+    );
+  }
+}
