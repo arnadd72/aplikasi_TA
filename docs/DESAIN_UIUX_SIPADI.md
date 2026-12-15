@@ -238,7 +238,7 @@ Aturan navigasi:
 Data pada mockup adalah data contoh: Sawah Lor, Sawah Kidul, skor 92% dan seterusnya. Data itu bukan hasil uji.
 
 ### Splash (layar pembuka sistem)
-- Memakai SplashScreen bawaan Android 12 ke atas. Di Flutter, splash ini diatur lewat paket `flutter_native_splash`, dan tampilannya juga dipakai pada Android 11 ke bawah.
+- Memakai SplashScreen bawaan Android 12 ke atas, diatur langsung di folder `android/` tanpa paket tambahan. Android 8–11 (minSdk 26) memakai `launch_background.xml` berisi logo diam di latar putih.
 - Isi: latar putih, logo SIPADI (daun dalam bingkai pindai) di tengah, dan wordmark "SI**PADI**" sebagai gambar branding di bawah. Aturan Android: ikon 240 dp dengan area aman berbentuk lingkaran 160 dp, jadi kotak logo harus muat di dalam lingkaran itu.
 - **Animasi logo saat aplikasi dibuka (atas permintaan pengguna):** total 1000 ms, berjalan sekali.
 
@@ -253,6 +253,7 @@ Data pada mockup adalah data contoh: Sawah Lor, Sawah Kidul, skor 92% dan seteru
   | 600–900 ms | Wordmark "SIPADI" di bawah naik 6 dp sambil memudar masuk | standard |
 
 - **Implementasi:** animasi dibuat sebagai `AnimatedVectorDrawable` dan dipasang lewat `windowSplashScreenAnimatedIcon` dengan `windowSplashScreenAnimationDuration` 1000 di `values-v31/styles.xml`. Paket `flutter_native_splash` hanya mendukung ikon diam, jadi berkas animasi ini dipasang manual di folder `android/`. Android 11 ke bawah menampilkan logo diam.
+  - **Catatan implementasi (16 Des 2026):** semua drawable logo dibuat oleh `tool/buat_drawable_logo.py` dari data `logo-sipadi.svg`. Wordmark "SIPADI" dipasang sebagai `windowSplashScreenBrandingImage`. Gambar branding Android 12 tidak bisa dianimasikan, jadi gerakan wordmark (600–900 ms) tidak ada di aplikasi: wordmark langsung tampil. Setiap bulir muncul selama 160 ms agar bulir terakhir selesai tepat di 1000 ms.
 - **Tetap ringan:** animasi berjalan di sistem sebelum Flutter siap, jadi tidak menambah waktu tunggu. Tidak ada timer tambahan, tidak ada layar splash kedua di Flutter, dan tidak memakai Lottie. Bila aplikasi sudah siap sebelum 1000 ms, splash boleh langsung berganti.
 - **Kurangi gerakan:** bila skala animasi di pengaturan pengembang atau aksesibilitas dimatikan, sistem langsung menampilkan logo akhir tanpa animasi.
 - **Mockup:** layar Splash memutar animasi yang sama dan punya tombol "Putar ulang animasi".
