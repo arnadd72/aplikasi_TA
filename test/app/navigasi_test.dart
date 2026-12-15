@@ -25,7 +25,8 @@ void main() {
 
   testWidgets('Kembali dari tab Lahan membuka Beranda', (t) async {
     await pasangAplikasi(t);
-    await t.tap(find.text('Lahan'));
+    await t.tap(find.descendant(
+        of: find.byKey(const Key('navigasi-bawah')), matching: find.text('Lahan')));
     await t.pumpAndSettle();
     expect(find.byKey(const Key('layar-beranda')), findsNothing);
     await t.binding.handlePopRoute();
