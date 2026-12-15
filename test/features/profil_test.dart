@@ -1,0 +1,45 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:padi_scan/core/db/basis_data.dart';
+import 'package:padi_scan/features/profil/profil.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+
+import '../bantu/pasang.dart';
+
+void main() {
+  setUpAll(sqfliteFfiInit);
+
+  Future<ProfilSqlite> baru() async => ProfilSqlite(await bukaBasisData(
+      path: inMemoryDatabasePath, pabrik: databaseFactoryFfi));
+
+  test('instalasi baru: Petani, belum sambutan', () async {
+    final p = await (await baru()).baca();
+    expect(p.nama, 'Petani');
+    expect(p.sudahSambutan, isFalse);
+  });
+
+  test('simpan lalu baca', () async {
+    final r = await baru();
+    await r.simpan(const Profil(nama: 'Darto', sudahSambutan: true));
+    final p = await r.baca();
+    expect((p.nama, p.sudahSambutan), ('Darto', true));
+  });
+
+  test('normalisasi nama', () {
+    expect(normalisasiNama(null), 'Petani');
+    expect(normalisasiNama('   '), 'Petani');
+    expect(normalisasiNama('  Darto   Wijaya '), 'Darto Wijaya');
+    expect(normalisasiNama('a' * 40), 'a' * 30);
+  });
+
+  test('selesaikanSambutan menyimpan nama yang dinormalkan', () async {
+    final repo = ProfilMemori();
+    final c = ProviderContainer(
+        overrides: [profilRepositoryProvider.overrideWithValue(repo)]);
+    addTearDown(c.dispose);
+    await c.read(profilProvider.future);
+    await c.read(profilProvider.notifier).selesaikanSambutan(nama: '  ');
+    expect((await repo.baca()).nama, 'Petani');
+    expect(c.read(profilProvider).value!.sudahSambutan, isTrue);
+  });
+}

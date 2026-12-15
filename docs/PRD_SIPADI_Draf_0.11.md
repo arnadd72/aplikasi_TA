@@ -1,10 +1,14 @@
 # SIPADI | Sistem Identifikasi Penyakit Padi
 
-**Draf PRD fungsional dan teknis 0.11 · 14 Desember 2026 · Flutter untuk Android**
+**Draf PRD fungsional dan teknis 0.12 · 14 Desember 2026 · Flutter untuk Android**
 
 Judul penelitian *Sistem Deteksi Penyakit Padi Menggunakan MobileNetV2 dengan Rekomendasi Penanganan Berbasis Mobile*.
 
-**Keputusan versi 0.11**
+**Keputusan versi 0.12**
+
+Bagian 12 membagi pengembangan menjadi lima tahap mengikuti jadwal penelitian. Target pertama ialah satu pemeriksaan offline yang dapat dibuka kembali dari riwayat. Cakupan model, fitur dan pengujian tetap mengikuti versi 0.11. Desain UI/UX dibahas terpisah.
+
+**Pengujian**
 
 Bagian 5.3 merangkum penanganan kesalahan. Bagian 6 menetapkan 10 skenario black-box inti, 3 uji unit, 2 uji integrasi, 2 pengukuran teknis dan 1 evaluasi SUS. Daftar U01–U35 dari versi 0.10 dipertahankan di lampiran sebagai variasi untuk pengembang. Hasil aplikasi Android dan SUS masih menunggu pelaksanaan.
 
@@ -407,20 +411,14 @@ Aturan akses menolak operasi yang tidak dinyatakan. Periksa akun Firebase dan st
 5. **Perangkat petani.** Ikuti pemicu dan aturan pada bagian 5.1. Siapkan gambar dalam folder versi baru, periksa semua berkas lalu aktifkan panduan lengkap dalam satu transaksi SQLite per kelas. Pertahankan salinan yang masih dirujuk versi lama.
 6. **Pemulihan.** Jika versi 4 bermasalah dan admin memilih versi 2, terbitkan salinan versi 2 sebagai versi 5. Perangkat yang menyimpan versi 4 akan mengenali pembaruan. Jangan hapus gambar yang masih dipakai panduan aktif, riwayat lokal atau versi yang dapat dipulihkan.
 
-## 9. Verifikasi, batas pengujian dan urutan pengerjaan
+## 9. Verifikasi dan batas pengujian
 
 **Hasil uji lokal**  
 Pada SQLite 3.53.1, seluruh 15 pengujian dengan data sintetis lulus. Pemeriksaan integritas database dan relasi juga dijalankan setelah setiap kasus. Pengujian mencakup penghapusan lahan, batas empat kelas, pemeliharaan progres, pemeriksaan ulang, kegagalan transaksi, status pengingat dan masa simpan cuaca. Paket teknis menyertakan skema, kode uji, dan catatan hasil.
 
 Hasil SQLite tersebut berasal dari pemeriksaan awal skema dan tidak menggantikan UT01–UT03 di Flutter. Pengujian SQLite belum memverifikasi izin Google, unggah dan unduh Drive, Firestore, pemutaran suara, notifikasi Android, inferensi model, atau pemulihan berkas nyata.
 
-| Urutan | Cakupan | Syarat selesai |
-|---|---|---|
-| 1 | Publikasi satu kelas pada dua perangkat | Admin menerbitkan dari SIPADI dan petani tanpa akun bisa mengakses teks serta gambar yang sama. Uji juga kegagalan unggah dan akses yang ditolak. |
-| 2 | Deteksi offline empat kelas | Verifikasi label dengan model asli, simpan hasil di SQLite, lalu buka ulang dalam mode pesawat. |
-| 3 | Pemantauan dan pembaruan | Periksa urutan foto dan catatan di timeline, uji daftar centang dan pengingat, lalu terbitkan revisi panduan saat pemantauan berjalan. |
-| 4 | Fitur pendukung | Uji TTS, cuaca, statistik, PDF dan pemulihan cadangan nyata. Periksa layanan saat jaringan dan kuota terbatas. |
-| 5 | Evaluasi penelitian | Jalankan skenario fungsional, ukur kinerja inferensi pada perangkat uji dan evaluasi kemudahan penggunaan dengan petani. |
+Urutan pekerjaan dan kriteria selesai tiap tahap tercantum di bagian 12.
 
 ### Hal yang masih perlu divalidasi pada aplikasi
 
@@ -537,15 +535,37 @@ Ukur akurasi empat kelas pada seluruh 928 foto uji sebelum penyaringan, lalu ban
 - Uji keadaan tanpa jaringan dan tanpa izin lokasi. Periksa bahwa skor mentah, versi panduan dan ID model tersimpan.
 - Ukur waktu muat, prapemrosesan, inferensi dan penyimpanan secara terpisah pada perangkat Android. Jangan mencantumkan waktu CPU pengujian ini sebagai waktu perangkat.
 
-## 12. Urutan implementasi untuk Claude Code
+## 12. Roadmap pengembangan
 
-Mulai dari proyek yang ada jika tersedia. Pertahankan kode yang sudah berfungsi. Jangan mengaktifkan billing, mengunggah data asli atau mengubah izin Drive produksi selama pengujian.
+**Target demo pertama**
 
-1. **Fondasi lokal.** Tambahkan model dan label dari paket, skema SQLite, validasi aset serta pemetaan empat kelas. Uji di mode pesawat. Bila panduan resmi belum ada, gunakan data uji terpisah yang jelas ditandai dan jangan menerbitkannya.
-2. **Dua pengujian awal.** Bandingkan prediksi Python dan Flutter. Uji satu publikasi gambar dan teks dari admin ke petani tanpa akun pada lingkungan uji. Masing-masing jalur dapat dikerjakan sendiri.
-3. **Alur petani.** Hubungkan riwayat, lahan, pemeriksaan ulang dan pemantauan. Uji perubahan versi panduan setelah petani mencentang langkah.
-4. **Alur admin.** Selesaikan draf, tinjauan, penerbitan ulang dan pemulihan versi. Uji kegagalan di antara unggahan Drive dan transaksi Firestore.
-5. **Pelengkap dan evaluasi.** Lengkapi aksesibilitas, cuaca, ekspor, pencadangan dan pengujian pada bagian 6. Catat pengujian aktual terpisah dari skenario yang belum dijalankan. Jangan menetapkan desain visual dalam tahap ini.
+Di HP Android dalam mode pesawat, petani membuka SIPADI tanpa login, memilih foto dari galeri, melihat prediksi dan rekomendasi, lalu menyimpan hasil. Setelah aplikasi ditutup dan dibuka kembali, foto dan hasil tetap muncul di riwayat.
+
+**Jadwal kerja**
+
+Bulan mengacu pada urutan bulan penelitian di Tabel 1.1 proposal, halaman 7. Pembagian pekerjaan per tahap di bawah ini merupakan usulan pelaksanaan. Gunakan satu aplikasi Flutter, model MobileNetV2 yang sudah ada dan layanan gratis tanpa aktivasi penagihan.
+
+| Tahap | Waktu | Pekerjaan | Tanda selesai |
+|---|---|---|---|
+| 1. Deteksi offline | Bulan 4 | Siapkan Flutter, SQLite, empat panduan lokal dan model TFLite asli. Mulai dari galeri, lalu tambahkan kamera dan pemeriksaan kualitas foto. | Demo pertama berhasil. Uji satu foto acuan per kelas dan pastikan hasil dengan skor rendah tidak masuk riwayat. |
+| 2. Pembaruan panduan | Bulan 4–5 | Coba satu kelas dahulu. Hubungkan login admin, Firestore untuk teks dan Drive untuk gambar. Lanjutkan ke empat kelas, draf, publikasi, log dan pemulihan versi. | Admin menerbitkan satu revisi. HP petani menerima teks dan gambar saat Wi-Fi atau data seluler tersambung kembali. Jika unduhan terputus, versi lama tetap terbaca. |
+| 3. Pemantauan petani | Bulan 5 | Hubungkan lahan opsional, riwayat, checklist, catatan, pengingat dan pemeriksaan ulang ke timeline. | Foto awal dan foto ulang muncul dalam satu rangkaian. Revisi panduan dari admin tidak menghapus catatan atau centang lama. |
+| 4. Fitur pelengkap | Bulan 5 | Lengkapi ensiklopedia, statistik, TTS, ukuran teks, cuaca, PDF serta ekspor dan impor ZIP manual. | Cadangan dapat dipulihkan setelah konfirmasi. Deteksi tetap berjalan ketika cuaca, lokasi atau suara tidak tersedia. |
+| 5. Pengujian dan Bab IV | Bulan 5–6 | Catat hasil teknis, perbaiki kegagalan dan uji ulang. Pada bulan 6, jalankan SUS setelah syarat teknis terpenuhi. | Bukti pengujian, rekap hasil dan kendala siap dibahas di Bab IV. |
+
+**Cara menjalankan pengujian**
+
+- Siapkan bukti sambil membangun fitur. Gunakan lembar uji V-Model yang sudah ada untuk 3 uji unit, 2 uji integrasi dan 10 skenario black-box. Catat hasil aktual dan simpan tangkapan layar atau log terkait.
+- Sebelum SUS, tuntaskan uji unit dan integrasi, pastikan 10 dari 10 skenario black-box berhasil, ukur akurasi minimal 90% sebelum dan sesudah integrasi pada 928 foto yang sama, serta rata-rata waktu inferensi Android kurang dari 1 detik pada 30 foto.
+- Minta 20–30 petani mencoba alur utama dan mengisi 10 butir SUS. Bandingkan rata-rata dengan acuan 68 poin. Laporkan hasil apa adanya.
+
+**Langkah pertama saat mulai coding**
+
+Jalankan satu foto acuan dari galeri pada HP uji. Cocokkan keempat skor TFLite dan urutan label dengan hasil acuan Python sebelum menghubungkan prediksi ke panduan. Jika hasil berbeda, periksa berkas model, urutan label, ukuran citra dan skala RGB.
+
+**Catatan pelaksanaan**
+
+Mulai dari proyek yang ada jika tersedia dan pertahankan kode yang sudah berfungsi. Gunakan data uji terpisah selama pengembangan. Jangan mengunggah data pribadi atau mengubah izin Drive produksi untuk percobaan. Sebelum pengujian bersama petani, ganti seluruh konten contoh dengan panduan bersumber yang sudah ditinjau.
 
 ## Lampiran. Variasi untuk pengembang
 
