@@ -104,6 +104,24 @@ ThemeData buatTema() {
         textStyle: teks.labelLarge,
       ),
     ),
+    inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      fillColor: Warna.kartuTegas,
+      hintStyle: teks.bodyLarge!.copyWith(color: Warna.tintaLembut),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+      border: const OutlineInputBorder(
+        borderRadius: BorderRadius.all(Radius.circular(Bentuk.sedang)),
+        borderSide: BorderSide.none,
+      ),
+      focusedBorder: const OutlineInputBorder(
+        borderRadius: BorderRadius.all(Radius.circular(Bentuk.sedang)),
+        borderSide: BorderSide(color: Warna.primer, width: 2),
+      ),
+      errorBorder: const OutlineInputBorder(
+        borderRadius: BorderRadius.all(Radius.circular(Bentuk.sedang)),
+        borderSide: BorderSide(color: Warna.galat, width: 2),
+      ),
+    ),
     snackBarTheme: const SnackBarThemeData(
       backgroundColor: Warna.tintaPekat,
       behavior: SnackBarBehavior.floating,

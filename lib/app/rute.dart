@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/sambutan/layar_sambutan.dart';
 import 'kerangka_navigasi.dart';
 import 'layar_segera.dart';
 
@@ -30,7 +31,7 @@ GoRouter buatRouter({required String lokasiAwal}) {
   return GoRouter(
     initialLocation: lokasiAwal,
     routes: [
-      _segera(Rute.sambutan, 'Sambutan'),
+      GoRoute(path: Rute.sambutan, builder: (_, _) => const LayarSambutan()),
       StatefulShellRoute(
         builder: (_, _, shell) => KerangkaNavigasi(shell: shell),
         navigatorContainerBuilder: (_, shell, anak) =>

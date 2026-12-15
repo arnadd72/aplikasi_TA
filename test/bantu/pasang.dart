@@ -22,6 +22,7 @@ class ProfilMemori implements ProfilRepository {
 /// Pasang aplikasi di layar acuan 360 × 760 dp (desain S01).
 Future<void> pasangAplikasi(
   WidgetTester t, {
+  ProfilRepository? repo,
   List<Override> overrides = const [],
   String lokasiAwal = Rute.beranda,
   double atasStatus = 24,
@@ -35,7 +36,7 @@ Future<void> pasangAplikasi(
   addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
   await t.pumpWidget(ProviderScope(
     overrides: [
-      profilRepositoryProvider.overrideWithValue(ProfilMemori()),
+      profilRepositoryProvider.overrideWithValue(repo ?? ProfilMemori()),
       ...overrides,
     ],
     child: SipadiApp(lokasiAwal: lokasiAwal),
