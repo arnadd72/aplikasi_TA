@@ -1,0 +1,94 @@
+# Riwayat sesi pengembangan SIPADI
+
+Dokumen ini merangkum percakapan pengembangan SIPADI bersama Claude, supaya pekerjaan bisa dilanjutkan tanpa membaca ulang chat. Isinya keputusan, status terakhir dan langkah berikutnya. Detail teknis tiap tugas ada di riwayat git dan di rencana `docs/superpowers/plans/`.
+
+## Dokumen acuan
+
+| Dokumen | Fungsi |
+|---|---|
+| `docs/PRD_SIPADI_Draf_0.11.md` | PRD yang mengikat. Perilaku aplikasi mengikuti dokumen ini (isi terakhir versi 0.12, nama berkas tetap). |
+| `docs/DESAIN_UIUX_SIPADI.md` | Desain UI/UX: token warna, tipografi, gerak, tiap layar. Tampilan mengikuti dokumen ini. |
+| `docs/mockup/sipadi-mockup.html` | Mockup HTML yang menjadi acuan visual. |
+| `docs/referensi/desain-referensi-1.png` | Gambar referensi pilihan pengguna ("bikin kek gini persis sama"). |
+| `docs/superpowers/plans/2026-12-16-fondasi-beranda.md` | Rencana 1 (sudah selesai). |
+| `PRODUCT.md` | Ringkasan produk dan pengguna. |
+
+`docs/PRD.md` bukan acuan. Pengguna menegaskan PRD yang dipakai adalah `PRD_SIPADI_Draf_0.11.md`.
+
+## Linimasa
+
+**14 Desember 2026.** Aplikasi lama di `D:\TUGAS AKHIR\aplikasi TA` ditinggalkan. Proyek dibangun ulang dari nol di `D:\TUGAS AKHIR\padi app` (paket `padi_scan`, org `id.ac.telkomuniversity`, Android saja). Kode dan aset lama tidak boleh disalin kecuali diminta.
+
+**15 Desember 2026.** Arah desain dipilih dari gambar referensi milik pengguna. Tiga arah buatan Claude ditolak. Desain lengkap ditulis di `DESAIN_UIUX_SIPADI.md` beserta mockup. Selisih antara referensi dan PRD diputuskan di tabel §2 dokumen desain.
+
+**16 Desember 2026.**
+
+- Logo baru (bulir padi emas di dalam bingkai pindai mint) dan animasi splash 1 detik selesai didesain.
+- Implementasi dibagi menjadi tujuh rencana. Rencana 1 (fondasi dan Beranda) dikerjakan langsung oleh Claude dalam tujuh tugas, masing-masing dengan tes yang ditulis lebih dulu.
+- Review akhir oleh reviewer independen menemukan 0 masalah kritis dan 4 masalah penting. Dua temuan kecil juga dinaikkan menjadi penting. Keenamnya diperbaiki dengan tes.
+- Branch di-merge ke `main`, lalu di-force push ke `github.com/arnadd72/aplikasi_TA`. Isi lama repo itu diganti seluruhnya atas permintaan pengguna.
+
+## Status saat ini (16 Desember 2026)
+
+- **Git:**
+  - `main` di `da88720`, sama dengan `origin/main` di GitHub.
+  - Semua commit atas nama `arnadd72`, tanpa trailer Claude.
+  - Isi lama GitHub (commit `708348b`) disimpan di ref lokal `refs/cadangan/aplikasi-ta-lama`.
+- **Tes:** 43 tes lulus dan `flutter analyze` bersih. APK debug berhasil dibangun.
+- **Sudah jadi:**
+  - Tema dan token desain, font Plus Jakarta Sans, ikon Material Symbols.
+  - Format tanggal, luas, cuaca dan sapaan.
+  - Basis data SQLite dengan tabel profil.
+  - Layar Sambutan (nama panggilan opsional, bisa dilewati).
+  - Kerangka navigasi bawah lima slot dengan tombol kamera di tengah.
+  - Beranda sesuai referensi: header foto sawah, kartu cuaca, menu utama, daftar lahan.
+  - Nama aplikasi SIPADI, ikon adaptif, dan splash Android 12+ beranimasi.
+  - Layar pesan bila data lokal gagal dibuka.
+- **Masih tiruan (stub):**
+  - Data cuaca selalu "tanpa lokasi"; diisi di rencana 6.
+  - Daftar lahan selalu kosong; diisi di rencana 3.
+  - Tab Lahan, Riwayat, Profil dan layar lain masih "Bagian ini sedang dibuat."
+- **Belum pernah dicoba di HP atau emulator Android.** Ini risiko terbesar saat ini, terutama:
+  - animasi splash;
+  - tombol Kembali di Android 16;
+  - kontras sapaan di atas foto.
+
+## Langkah berikutnya
+
+1. **Rencana 2: deteksi penyakit.**
+   - Model diambil dari `D:\TUGAS AKHIR\sempro1_1\colab\download colab\mobilenetv2_rice_leaf.tflite`.
+   - SHA-256 model: `4063fa01ec9e3c12f27c7dd9ca4cf72bceedfdb78a68316bbdb093e07a648328` (sudah diverifikasi).
+   - Ambil juga `labels.txt` dengan empat kelas: brown_spot, leaf_blast, leaf_blight, normal.
+   - Sebelum mulai, tulis rencananya dulu dengan writing-plans.
+2. **Rencana 3–7**, masing-masing perlu rencana tersendiri:
+   - lahan, riwayat dan statistik;
+   - pemantauan;
+   - info penyakit, suara (TTS) dan sinkronisasi;
+   - cuaca (WeatherAPI);
+   - profil, cadangan data dan admin.
+3. **Uji di perangkat.** Bila Android SDK meminta lisensi, jalankan `flutter doctor --android-licenses` secara interaktif.
+
+## Hal terbuka
+
+- **Folder `D:\TUGAS AKHIR\aplikasi TA` belum diputuskan:** dihapus atau disimpan. Folder itu masih punya perubahan yang belum di-commit dan tidak pernah sampai ke GitHub: README.md, AndroidManifest.xml dan assets/models/model_manifest.json.
+- **Ikon menu di `assets/gambar/ref`** perlu digambar ulang dalam resolusi tinggi.
+- **Perubahan PRD 0.11 → 0.12** (pembagian lima tahap di bagian 12) ikut masuk ke commit `940fea3` "feat: basis data lokal dan profil petani". Kemungkinan itu suntingan pengguna sendiri yang terbawa. Riwayat commit tidak diubah.
+- **Temuan kecil dari review yang ditunda:**
+  - Nama "Petani" berkedip sebentar sebelum nama asli muncul.
+  - `ProfilSqlite.simpan` diam saja kalau baris profil hilang.
+  - Foto header agak buram di HP 2x.
+  - Kartu cuaca sekitar 6% lebih abu dari mockup.
+  - Sapaan dan "Hari ke-N" tidak diperbarui saat aplikasi dilanjutkan.
+  - `formatLuas(9999.6)` menghasilkan "10.000 m²", bukan "1 ha".
+  - Belum ada tes Kembali dari Beranda, Riwayat dan Profil.
+  - Golden test dirender dengan font Windows, sehingga akan gagal di CI Linux.
+
+## Aturan kerja yang disepakati
+
+- **Perilaku dan tampilan:** perilaku mengikuti PRD, tampilan mengikuti dokumen desain dan referensi.
+- **Git:**
+  - Commit hanya atas nama `arnadd72`.
+  - Jangan menambahkan Co-Authored-By atau atribusi Claude. Pengguna tidak ingin Claude tercatat sebagai contributor.
+  - Push, force push dan penghapusan folder selalu dikonfirmasi dulu.
+- **Kredensial:** tidak ada kredensial yang ditulis langsung di kode.
+- **Gaya chat:** singkat, berbahasa Indonesia. Dokumen dan kode ditulis dengan kalimat lengkap.
