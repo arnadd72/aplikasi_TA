@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:padi_scan/app/rute.dart';
 import 'package:padi_scan/features/beranda/data_beranda.dart';
 import 'package:padi_scan/features/deteksi/alur_periksa.dart';
+import 'package:padi_scan/features/deteksi/kamera.dart';
 import 'package:padi_scan/features/deteksi/kelas_daun.dart';
 import 'package:padi_scan/features/deteksi/mutu_foto.dart';
 import 'package:padi_scan/features/pembuka/layar_pembuka.dart';
@@ -94,6 +95,22 @@ void main() {
       await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/periksa_$nama.png'));
     });
   }
+
+  testWidgets('kamera dan lembar panduan foto', (t) async {
+    await pasangAplikasi(t, lokasiAwal: Rute.periksa);
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/kamera.png'));
+    await t.tap(find.text('Panduan'));
+    await t.pumpAndSettle();
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/panduan_foto.png'));
+  });
+
+  testWidgets('kamera ditolak', (t) async {
+    await pasangAplikasi(t,
+        lokasiAwal: Rute.periksa,
+        kamera: KameraPalsu()..galatBuka = const KameraDitolak());
+    await muatGambar(t);
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/kamera_ditolak.png'));
+  });
 
   testWidgets('info penyakit', (t) async {
     await pasangAplikasi(t, lokasiAwal: Rute.penyakit);

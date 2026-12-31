@@ -1,21 +1,34 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/tema/tema.dart';
+import '../features/deteksi/kamera.dart';
 import 'rute.dart';
 
-class SipadiApp extends StatefulWidget {
+class SipadiApp extends ConsumerStatefulWidget {
   const SipadiApp({super.key, required this.lokasiAwal});
 
   final String lokasiAwal;
 
   @override
-  State<SipadiApp> createState() => _SipadiAppState();
+  ConsumerState<SipadiApp> createState() => _SipadiAppState();
 }
 
-class _SipadiAppState extends State<SipadiApp> {
+class _SipadiAppState extends ConsumerState<SipadiApp> {
   // Router dibuat sekali agar status tab tidak hilang saat app dibangun ulang.
   late final GoRouter _router = buatRouter(lokasiAwal: widget.lokasiAwal);
+
+  @override
+  void initState() {
+    super.initState();
+    _bukaFotoTertinggal();
+  }
+
+  Future<void> _bukaFotoTertinggal() async {
+    final foto = await ref.read(sumberFotoProvider).fotoTertinggal();
+    if (foto != null && mounted) _router.push(Rute.periksa, extra: foto);
+  }
 
   @override
   void dispose() {

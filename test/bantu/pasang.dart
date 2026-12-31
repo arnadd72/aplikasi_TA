@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/widgets.dart';
@@ -7,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:padi_scan/app/app.dart';
 import 'package:padi_scan/app/rute.dart';
 import 'package:padi_scan/core/jaringan/jaringan.dart';
+import 'package:padi_scan/features/deteksi/kamera.dart';
 import 'package:padi_scan/features/deteksi/kelas_daun.dart';
 import 'package:padi_scan/features/deteksi/pemeriksaan.dart';
 import 'package:padi_scan/features/panduan/panduan.dart';
@@ -64,11 +66,75 @@ class PemeriksaanMemori implements PemeriksaanRepository {
   Future<List<Pemeriksaan>> semua() async => isi.values.toList();
 }
 
+/// Kamera tiruan; pratinjaunya kotak gelap.
+class KameraPalsu implements Kamera {
+  KameraPalsu([File? foto]) : foto = foto ?? File('test/bantu/exif6.jpg');
+
+  final File foto;
+
+  /// Dilempar saat kamera dibuka.
+  Object? galatBuka;
+
+  /// Menahan pembukaan sampai selesai.
+  Completer<void>? tahan;
+  bool gagalAmbil = false;
+  bool tanpaLampu = false;
+  bool menyala = false;
+  int dibuka = 0;
+  int terbuka = 0;
+  int diambil = 0;
+
+  Future<Kamera?> buka(bool Function() perlu) async {
+    dibuka++;
+    await tahan?.future;
+    if (galatBuka case final e?) throw e;
+    if (!perlu()) return null;
+    terbuka++;
+    return this;
+  }
+
+  @override
+  Widget get pratinjau => const ColoredBox(color: Color(0xFF1B211D));
+
+  @override
+  Future<File> ambil() async {
+    if (gagalAmbil) throw const FileSystemException('penuh');
+    diambil++;
+    return foto;
+  }
+
+  @override
+  Future<void> lampu(bool nyala) async {
+    if (tanpaLampu) throw StateError('tanpa lampu');
+    menyala = nyala;
+  }
+
+  @override
+  Future<void> tutup() async => terbuka--;
+}
+
+class SumberFotoPalsu implements SumberFoto {
+  File? galeri;
+  File? tertinggal;
+  int panggilan = 0;
+
+  @override
+  Future<File?> dariGaleri() async {
+    panggilan++;
+    return galeri;
+  }
+
+  @override
+  Future<File?> fotoTertinggal() async => tertinggal;
+}
+
 /// Pasang aplikasi di layar acuan 360 × 760 dp (desain S01).
 Future<void> pasangAplikasi(
   WidgetTester t, {
   ProfilRepository? repo,
   PemeriksaanRepository? pemeriksaan,
+  KameraPalsu? kamera,
+  SumberFotoPalsu? sumberFoto,
   List<Override> overrides = const [],
   String lokasiAwal = Rute.beranda,
   double atasStatus = 24,
@@ -88,6 +154,8 @@ Future<void> pasangAplikasi(
       profilRepositoryProvider.overrideWithValue(repo ?? ProfilMemori()),
       panduanRepositoryProvider.overrideWithValue(PanduanMemori()),
       pemeriksaanRepositoryProvider.overrideWithValue(pemeriksaan ?? PemeriksaanMemori()),
+      bukaKameraProvider.overrideWithValue((kamera ?? KameraPalsu()).buka),
+      sumberFotoProvider.overrideWithValue(sumberFoto ?? SumberFotoPalsu()),
       offlineProvider.overrideWith((_) => Stream.value(offline)),
       ...overrides,
     ],

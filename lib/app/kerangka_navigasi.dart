@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/physics.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/tema/ikon.dart';
 import '../core/tema/tema.dart';
+import '../core/widget/pegas.dart';
 import '../core/widget/bilah_kaca.dart';
 import 'rute.dart';
 
@@ -203,30 +203,9 @@ class _Butir extends StatelessWidget {
   }
 }
 
-/// Tombol kamera yang mengecil ke 0,88 saat ditekan dan kembali dengan pegas
-/// tanpa memantul (desain 7.8).
-class _TombolKamera extends StatefulWidget {
+/// Tombol kamera di tengah navbar.
+class _TombolKamera extends StatelessWidget {
   const _TombolKamera();
-
-  @override
-  State<_TombolKamera> createState() => _TombolKameraState();
-}
-
-class _TombolKameraState extends State<_TombolKamera> with SingleTickerProviderStateMixin {
-  late final _skala = AnimationController.unbounded(vsync: this, value: 1);
-  static final _pegas =
-      SpringDescription.withDampingRatio(mass: 1, stiffness: 600, ratio: 1);
-
-  void _ke(double tujuan) {
-    if (MediaQuery.disableAnimationsOf(context)) return;
-    _skala.animateWith(SpringSimulation(_pegas, _skala.value, tujuan, _skala.velocity));
-  }
-
-  @override
-  void dispose() {
-    _skala.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -234,9 +213,8 @@ class _TombolKameraState extends State<_TombolKamera> with SingleTickerProviderS
       label: 'Periksa daun',
       button: true,
       excludeSemantics: true,
-      child: ScaleTransition(
-        scale: _skala,
-        child: Ink(
+      child: Pegas(
+        bangun: (tekan) => Ink(
           key: const Key('tombol-kamera'),
           width: _ukuranKamera,
           height: _ukuranKamera,
@@ -249,7 +227,7 @@ class _TombolKameraState extends State<_TombolKamera> with SingleTickerProviderS
           ),
           child: InkWell(
             customBorder: const CircleBorder(),
-            onHighlightChanged: (tekan) => _ke(tekan ? .88 : 1),
+            onHighlightChanged: tekan,
             onTap: () => context.push(Rute.periksa),
             child: const Icon(Ikon.photoCamera,
                 fill: 1, color: Warna.diAtasPrimer, size: 24),

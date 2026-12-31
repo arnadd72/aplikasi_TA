@@ -11,6 +11,7 @@ import '../panduan/isi_panduan.dart';
 import 'alur_periksa.dart';
 import 'kelas_daun.dart';
 import 'layar_pratinjau.dart';
+import 'lembar_panduan_foto.dart';
 
 const WarnaPasangan _galat = WarnaKondisi.galat;
 
@@ -280,6 +281,11 @@ class _BelumDikenali extends StatelessWidget {
               butir(Ikon.wbSunny, 'Cahaya terang, tanpa bayangan'),
             ],
           ),
+        ),
+        const SizedBox(height: 8),
+        TextButton(
+          onPressed: () => tampilkanPanduanFoto(context),
+          child: const Text('Lihat cara mengambil foto'),
         ),
       ],
     );

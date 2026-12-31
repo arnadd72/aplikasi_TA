@@ -1,9 +1,12 @@
+import 'dart:io';
+
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/beranda/layar_beranda.dart';
 import '../features/deteksi/kelas_daun.dart';
 import '../features/deteksi/layar_hasil.dart';
+import '../features/deteksi/layar_kamera.dart';
 import '../features/deteksi/layar_pratinjau.dart';
 import '../features/panduan/layar_detail_penyakit.dart';
 import '../features/panduan/layar_info_penyakit.dart';
@@ -22,7 +25,6 @@ abstract final class Rute {
   static const hasil = '/periksa/hasil';
   static const cuaca = '/cuaca';
   static const penyakit = '/penyakit';
-  static const panduanFoto = '/panduan-foto';
   static const tentang = '/tentang';
 }
 
@@ -53,7 +55,9 @@ GoRouter buatRouter({required String lokasiAwal}) {
         path: Rute.periksa,
         // Nama ini dicari `keluarDariPeriksa` untuk kembali ke kamera.
         name: Rute.periksa,
-        builder: (_, _) => const LayarSegera(key: Key('layar-periksa'), judul: 'Periksa daun'),
+        // `extra` berisi foto galeri yang tertinggal.
+        builder: (_, s) =>
+            LayarKamera(key: const Key('layar-periksa'), fotoAwal: s.extra as File?),
         routes: [
           GoRoute(path: 'pratinjau', builder: (_, _) => const LayarPratinjau()),
           GoRoute(path: 'hasil', builder: (_, _) => const LayarHasil()),
@@ -70,7 +74,6 @@ GoRouter buatRouter({required String lokasiAwal}) {
           ),
         ],
       ),
-      _segera(Rute.panduanFoto, 'Panduan foto'),
       _segera(Rute.tentang, 'Tentang aplikasi'),
     ],
   );

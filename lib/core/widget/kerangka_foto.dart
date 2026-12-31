@@ -205,7 +205,7 @@ class TombolBulat extends StatelessWidget {
 
 /// Bilah tombol di bawah layar. Bertumpuk pada teks besar supaya tidak terpotong.
 class BilahAksi extends StatelessWidget {
-  const BilahAksi({super.key, required this.anak, this.keterangan});
+  const BilahAksi({super.key, required this.anak, this.keterangan, this.tumpuk = false});
 
   /// Dari sekunder ke utama.
   final List<Widget> anak;
@@ -213,9 +213,12 @@ class BilahAksi extends StatelessWidget {
   /// Di atas tombol, misalnya pesan gagal menyimpan.
   final Widget? keterangan;
 
+  /// Selalu bertumpuk, bukan hanya pada teks besar.
+  final bool tumpuk;
+
   @override
   Widget build(BuildContext context) {
-    final tumpuk = MediaQuery.textScalerOf(context).scale(1) > 1.15;
+    final tumpuk = this.tumpuk || MediaQuery.textScalerOf(context).scale(1) > 1.15;
     return DecoratedBox(
       decoration: const BoxDecoration(
         color: Warna.permukaan,

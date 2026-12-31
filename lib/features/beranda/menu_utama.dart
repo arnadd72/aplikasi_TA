@@ -5,6 +5,7 @@ import '../../app/rute.dart';
 import '../../core/tema/ikon.dart';
 import '../../core/tema/tema.dart';
 import '../../core/widget/kerangka_foto.dart';
+import '../deteksi/lembar_panduan_foto.dart';
 
 const _gayaLabel = TextStyle(
   fontSize: 13.5,
@@ -97,14 +98,14 @@ Future<void> tampilkanLembarLainnya(BuildContext context) {
     context: context,
     useRootNavigator: true,
     builder: (lembar) {
-      Widget butir(IconData ikon, String label, String rute) => ListTile(
+      Widget butir(IconData ikon, String label, VoidCallback buka) => ListTile(
             minTileHeight: 56,
             contentPadding: const EdgeInsets.symmetric(horizontal: 20),
             leading: Icon(ikon, color: Warna.tinta),
             title: Text(label, style: Theme.of(lembar).textTheme.bodyLarge),
             onTap: () {
               Navigator.of(lembar).pop();
-              router.push(rute);
+              buka();
             },
           );
       return SafeArea(
@@ -112,8 +113,8 @@ Future<void> tampilkanLembarLainnya(BuildContext context) {
           mainAxisSize: MainAxisSize.min,
           children: [
             const Pegangan(),
-            butir(Ikon.photoCamera, 'Panduan foto', Rute.panduanFoto),
-            butir(Ikon.info, 'Tentang aplikasi', Rute.tentang),
+            butir(Ikon.photoCamera, 'Panduan foto', () => tampilkanPanduanFoto(context)),
+            butir(Ikon.info, 'Tentang aplikasi', () => router.push(Rute.tentang)),
             const SizedBox(height: 12),
           ],
         ),

@@ -19,6 +19,14 @@ abstract final class Warna {
   static const galat = Color(0xFFB3261E);
   static const langitAtas = Color(0xFFBFDDF5);
   static const langitBawah = Color(0xFFEAF3FB);
+  /// Peneduh S02: gelap di atas dan bawah, bening di tengah.
+  static const gelapKamera = [
+    Color(0xB31B211D),
+    Color(0x001B211D),
+    Color(0x001B211D),
+    Color(0x9E1B211D),
+    Color(0xE61B211D),
+  ];
   static const bingkai = Color(0xFF5BE584);
 
   /// Lingkaran "Lainnya" di menu utama.
