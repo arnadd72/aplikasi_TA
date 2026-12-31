@@ -35,4 +35,9 @@ abstract final class Ikon {
   static const settingsBackupRestore = IconData(0xe8ba, fontFamily: 'IkonSipadi');
   static const chevronRight = IconData(0xe5cc, fontFamily: 'IkonSipadi');
   static const delete = IconData(0xe92e, fontFamily: 'IkonSipadi');
+  static const add = IconData(0xe145, fontFamily: 'IkonSipadi');
+  static const moreVert = IconData(0xe5d4, fontFamily: 'IkonSipadi');
+  static const search = IconData(0xef7a, fontFamily: 'IkonSipadi');
+  static const calendarMonth = IconData(0xebcc, fontFamily: 'IkonSipadi');
+  static const addAPhoto = IconData(0xe439, fontFamily: 'IkonSipadi');
 }

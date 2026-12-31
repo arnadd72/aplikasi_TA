@@ -4,6 +4,7 @@ import 'dart:isolate';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../lahan/lahan.dart';
 import '../panduan/panduan.dart';
 import 'gambar_model.dart';
 import 'kelas_daun.dart';
@@ -176,6 +177,7 @@ class AlurPeriksa extends Notifier<StatusPeriksa> {
             versiPanduan: s.panduan.versi,
             skor: s.skor,
             waktu: s.waktu,
+            lahanId: ref.read(lahanTerpilihProvider)?.id,
           );
       hasil = StatusSimpan.tersimpan;
       ref.invalidate(riwayatProvider);

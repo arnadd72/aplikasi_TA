@@ -18,5 +18,9 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   final ikon = FontLoader('IkonSipadi')
     ..addFont(rootBundle.load('assets/fonts/IkonSipadi.ttf'));
   await ikon.load();
+  // Ikon bawaan Flutter, dipakai kalender.
+  final bawaan = FontLoader('MaterialIcons')
+    ..addFont(rootBundle.load('fonts/MaterialIcons-Regular.otf'));
+  await bawaan.load();
   await testMain();
 }

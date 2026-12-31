@@ -49,4 +49,24 @@ void main() {
     expect(formatHari(DateTime(2026, 12, 30), kini), '30 Des 2026');
     expect(formatHari(DateTime(2027, 1, 2), kini), '2 Jan 2027');
   });
+
+  test('luas yang diketik menjadi m²', () {
+    for (final (isi, ha, m2) in [
+      ('3000', false, 3000.0),
+      ('3.000', false, 3000.0),
+      ('12.500', false, 12500.0),
+      (' 350,5 ', false, 350.5),
+      ('1,2', true, 12000.0),
+      ('1.2', true, 12000.0),
+      ('0,25', true, 2500.0),
+      ('', false, null),
+      ('0', false, null),
+      ('-5', true, null),
+      ('dua', false, null),
+      ('1,2,3', true, null),
+      ('1e400', false, null),
+    ]) {
+      expect(uraiLuas(isi, ha: ha), m2 == null ? isNull : closeTo(m2, 1e-6), reason: isi);
+    }
+  });
 }

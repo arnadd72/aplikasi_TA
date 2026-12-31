@@ -17,6 +17,7 @@ class Pemeriksaan {
     required this.foto,
     required this.skor,
     required this.waktu,
+    this.lahanId,
   });
 
   final String id;
@@ -29,6 +30,9 @@ class Pemeriksaan {
   final File foto;
   final double skor;
   final DateTime waktu;
+
+  /// Null bila tidak dikaitkan ke lahan.
+  final String? lahanId;
 }
 
 abstract interface class PemeriksaanRepository {
@@ -41,7 +45,11 @@ abstract interface class PemeriksaanRepository {
     required int versiPanduan,
     required double skor,
     required DateTime waktu,
+    String? lahanId,
   });
+
+  /// Mengaitkan hasil ke lahan, atau melepasnya bila [lahanId] null.
+  Future<void> aturLahan(Pemeriksaan p, String? lahanId);
 
   /// Dari yang terbaru.
   Future<List<Pemeriksaan>> semua();
@@ -64,6 +72,7 @@ class PemeriksaanSqlite implements PemeriksaanRepository {
     required int versiPanduan,
     required double skor,
     required DateTime waktu,
+    String? lahanId,
   }) async {
     final ada = await _db.query('pemeriksaan', where: 'id = ?', whereArgs: [id]);
     if (ada.isNotEmpty) return _baca(ada.single);
@@ -74,6 +83,7 @@ class PemeriksaanSqlite implements PemeriksaanRepository {
       await foto.copy(salinan.path);
       await _db.insert('pemeriksaan', {
         'id': id,
+        'lahan_id': lahanId,
         'kelas': kelas.id,
         'versi_panduan': versiPanduan,
         'foto': nama,
@@ -86,8 +96,19 @@ class PemeriksaanSqlite implements PemeriksaanRepository {
       rethrow;
     }
     return Pemeriksaan(
-        id: id, kelas: kelas, versiPanduan: versiPanduan, foto: salinan, skor: skor, waktu: waktu);
+        id: id,
+        kelas: kelas,
+        versiPanduan: versiPanduan,
+        foto: salinan,
+        skor: skor,
+        waktu: waktu,
+        lahanId: lahanId);
   }
+
+  @override
+  Future<void> aturLahan(Pemeriksaan p, String? lahanId) => _db.update(
+      'pemeriksaan', {'lahan_id': lahanId},
+      where: 'id = ?', whereArgs: [p.id]);
 
   @override
   Future<List<Pemeriksaan>> semua() async =>
@@ -111,6 +132,7 @@ class PemeriksaanSqlite implements PemeriksaanRepository {
         foto: File(join(_folderFoto.path, b['foto']! as String)),
         skor: b['skor']! as double,
         waktu: DateTime.fromMillisecondsSinceEpoch(b['waktu_ms']! as int),
+        lahanId: b['lahan_id'] as String?,
       );
 }
 

@@ -6,7 +6,7 @@ import '../../features/profil/profil.dart' show Avatar, UkuranTeks;
 
 /// Versi skema. Rencana berikutnya menaikkan angka ini dan menambah tabel
 /// lewat `onUpgrade` (PRD bagian 7).
-const int versiSkema = 4;
+const int versiSkema = 5;
 
 /// [panduanAwal] adalah isi aset [asetPanduan], dipakai saat tabelnya dibuat.
 Future<Database> bukaBasisData({
@@ -32,11 +32,13 @@ Future<Database> bukaBasisData({
         await _skema2(db, panduanAwal);
         await _skema3(db);
         await _skema4(db);
+        await _skema5(db);
       },
       onUpgrade: (db, lama, _) async {
         if (lama < 2) await _skema2(db, panduanAwal);
         if (lama < 3) await _skema3(db);
         if (lama < 4) await _skema4(db);
+        if (lama < 5) await _skema5(db);
       },
     ),
   );
@@ -50,6 +52,19 @@ Future<void> _skema3(Database db) => db.execute(
 /// Avatar yang dipilih. Nilainya nama [Avatar].
 Future<void> _skema4(Database db) =>
     db.execute("ALTER TABLE profil ADD COLUMN avatar TEXT NOT NULL DEFAULT 'caping'");
+
+/// Lahan petani. `pemeriksaan.lahan_id` menunjuk ke sini tanpa kunci asing,
+/// karena SQLite tidak bisa menambahkannya ke kolom yang sudah ada.
+Future<void> _skema5(Database db) => db.execute('''
+    CREATE TABLE lahan (
+      id TEXT PRIMARY KEY,
+      nama TEXT NOT NULL CHECK (trim(nama) <> ''),
+      varietas TEXT,
+      luas_m2 REAL CHECK (luas_m2 > 0),
+      tanggal_tanam TEXT,
+      catatan TEXT,
+      foto TEXT
+    )''');
 
 /// Panduan dan hasil pemeriksaan. `onCreate` dan `onUpgrade` berjalan dalam
 /// transaksi, jadi isi yang gagal dibaca membatalkan semuanya.

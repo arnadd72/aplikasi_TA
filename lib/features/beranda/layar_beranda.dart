@@ -10,12 +10,13 @@ import '../../core/format/format.dart';
 import '../../core/jaringan/jaringan.dart';
 import '../../core/tema/ikon.dart';
 import '../../core/tema/tema.dart';
+import '../lahan/kartu_lahan.dart';
+import '../lahan/lahan.dart';
 import '../profil/profil.dart';
 import '../sambutan/logo_sipadi.dart';
 import 'data_beranda.dart';
 import 'header_beranda.dart';
 import 'kartu_cuaca.dart';
-import 'kartu_lahan.dart';
 import 'menu_utama.dart';
 
 /// S01 Beranda. Jarak di bawah ini membuat posisi pada skala teks 1,0 sama
@@ -266,7 +267,7 @@ class _DaftarLahan extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final isi = ref.watch(lahanBerandaProvider).when(
+    final isi = ref.watch(lahanProvider).when(
           data: (daftar) => daftar.isEmpty
               ? const KartuDaftarkanLahan()
               : Column(
@@ -289,7 +290,7 @@ class _DaftarLahan extends ConsumerWidget {
               children: [
                 const Expanded(child: Text('Lahan belum bisa dimuat.')),
                 TextButton(
-                  onPressed: () => ref.invalidate(lahanBerandaProvider),
+                  onPressed: () => ref.invalidate(lahanProvider),
                   child: const Text('Coba lagi'),
                 ),
               ],

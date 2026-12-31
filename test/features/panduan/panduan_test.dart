@@ -52,6 +52,7 @@ void main() {
     await lama.update('profil', {'nama': 'Sari', 'sudah_sambutan': 1});
     await lama.execute('ALTER TABLE profil DROP COLUMN ukuran_teks');
     await lama.execute('ALTER TABLE profil DROP COLUMN avatar');
+    await lama.execute('DROP TABLE lahan');
     await lama.setVersion(2);
     await lama.close();
     final db = await buka(panduanAwal);
@@ -66,6 +67,7 @@ void main() {
     final lama = await buka(panduanAwal);
     await lama.update('profil', {'nama': 'Sari', 'ukuran_teks': 'besar'});
     await lama.execute('ALTER TABLE profil DROP COLUMN avatar');
+    await lama.execute('DROP TABLE lahan');
     await lama.setVersion(3);
     await lama.close();
     final db = await buka(panduanAwal);
@@ -82,6 +84,21 @@ void main() {
     final db = await buka(panduanAwal);
     addTearDown(db.close);
     expect(await PanduanSqlite(db).semuaAktif(), hasLength(4));
+  });
+
+  test('pembaruan dari skema 4 menambah tabel lahan tanpa menyentuh riwayat', () async {
+    final lama = await buka(panduanAwal);
+    await lama.insert('pemeriksaan', {
+      'id': 'a', 'kelas': 'blas_daun', 'versi_panduan': 0, 'foto': 'a.jpg',
+      'skor': .9, 'model_id': 'm', 'waktu_ms': 1,
+    });
+    await lama.execute('DROP TABLE lahan');
+    await lama.setVersion(4);
+    await lama.close();
+    final db = await buka(panduanAwal);
+    addTearDown(db.close);
+    expect(await db.query('lahan'), isEmpty);
+    expect((await db.query('pemeriksaan')).single['lahan_id'], isNull);
   });
 
   test('hanya satu versi aktif per kelas', () async {

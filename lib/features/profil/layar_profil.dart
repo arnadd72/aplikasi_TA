@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import '../../app/rute.dart';
 import '../../core/tema/ikon.dart';
 import '../../core/tema/tema.dart';
+import '../../core/widget/segmen.dart';
 import '../beranda/header_beranda.dart';
 import 'lembar_avatar.dart';
 import 'lembar_ubah_nama.dart';
@@ -127,7 +128,13 @@ class _LayarProfilState extends ConsumerState<LayarProfil> {
                                     style:
                                         teks.labelLarge!.copyWith(fontWeight: FontWeight.w600)),
                                 const SizedBox(height: 10),
-                                _PilihanUkuran(terpilih: profil.ukuranTeks, pilih: _pilihUkuran),
+                                Segmen(
+                                  pilihan: [for (final u in UkuranTeks.values) (u, u.label)],
+                                  terpilih: profil.ukuranTeks,
+                                  pilih: _pilihUkuran,
+                                  // Tiga label tidak muat sebaris pada teks yang sangat besar.
+                                  bertumpuk: mq.textScaler.scale(1) > 1.45,
+                                ),
                                 const SizedBox(height: 12),
                                 Text('Contoh: periksa daun padi pagi ini.',
                                     style: teks.bodyLarge),
@@ -339,75 +346,6 @@ class _Baris extends StatelessWidget {
                 const Icon(Ikon.chevronRight, color: Warna.tintaLembut),
               ],
             ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _PilihanUkuran extends StatelessWidget {
-  const _PilihanUkuran({required this.terpilih, required this.pilih});
-
-  final UkuranTeks terpilih;
-  final ValueChanged<UkuranTeks> pilih;
-
-  @override
-  Widget build(BuildContext context) {
-    // Tiga label tidak muat sebaris pada teks yang sangat besar.
-    final bertumpuk = MediaQuery.textScalerOf(context).scale(1) > 1.45;
-    final butir = [
-      for (final u in UkuranTeks.values)
-        _ButirUkuran(ukuran: u, aktif: u == terpilih, ketuk: () => pilih(u)),
-    ];
-    return Material(
-      color: Warna.kartuTegas,
-      borderRadius: BorderRadius.circular(Bentuk.lembar),
-      child: Padding(
-        padding: const EdgeInsets.all(4),
-        child: bertumpuk
-            ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: butir)
-            : Row(children: [for (final b in butir) Expanded(child: b)]),
-      ),
-    );
-  }
-}
-
-class _ButirUkuran extends StatelessWidget {
-  const _ButirUkuran({required this.ukuran, required this.aktif, required this.ketuk});
-
-  final UkuranTeks ukuran;
-  final bool aktif;
-  final VoidCallback ketuk;
-
-  @override
-  Widget build(BuildContext context) {
-    final sudut = BorderRadius.circular(24);
-    return MergeSemantics(
-      child: Semantics(
-        button: true,
-        selected: aktif,
-        inMutuallyExclusiveGroup: true,
-        child: InkWell(
-          onTap: ketuk,
-          borderRadius: sudut,
-          child: AnimatedContainer(
-            duration: Gerak.crossfade(context),
-            constraints: const BoxConstraints(minHeight: 48),
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: aktif ? Warna.permukaan : Warna.permukaan.withValues(alpha: 0),
-              borderRadius: sudut,
-              boxShadow: [
-                if (aktif)
-                  const BoxShadow(
-                      color: Warna.bayanganKaca, blurRadius: 3, offset: Offset(0, 1)),
-              ],
-            ),
-            child: Text(ukuran.label,
-                maxLines: 1,
-                style: Theme.of(context).textTheme.labelLarge!.copyWith(
-                    fontSize: 14, color: aktif ? Warna.tinta : Warna.tintaLembut)),
           ),
         ),
       ),

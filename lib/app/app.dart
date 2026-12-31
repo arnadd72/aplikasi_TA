@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -44,6 +45,10 @@ class _SipadiAppState extends ConsumerState<SipadiApp> {
       title: 'SIPADI',
       debugShowCheckedModeBanner: false,
       theme: buatTema(),
+      // Untuk kalender dan teks bawaan Flutter.
+      locale: const Locale('id'),
+      supportedLocales: const [Locale('id')],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
       routerConfig: _router,
       builder: (context, anak) {
         final sistem = MediaQuery.textScalerOf(context);

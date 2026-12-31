@@ -11,6 +11,7 @@ import 'package:padi_scan/core/jaringan/jaringan.dart';
 import 'package:padi_scan/features/deteksi/kamera.dart';
 import 'package:padi_scan/features/deteksi/kelas_daun.dart';
 import 'package:padi_scan/features/deteksi/pemeriksaan.dart';
+import 'package:padi_scan/features/lahan/lahan.dart';
 import 'package:padi_scan/features/panduan/panduan.dart';
 import 'package:padi_scan/features/profil/profil.dart';
 
@@ -67,6 +68,7 @@ class PemeriksaanMemori implements PemeriksaanRepository {
     required int versiPanduan,
     required double skor,
     required DateTime waktu,
+    String? lahanId,
   }) async {
     if (gagal) throw const FileSystemException('penuh');
     return isi[id] = Pemeriksaan(
@@ -75,7 +77,21 @@ class PemeriksaanMemori implements PemeriksaanRepository {
         versiPanduan: versiPanduan,
         foto: foto,
         skor: skor,
-        waktu: waktu);
+        waktu: waktu,
+        lahanId: lahanId);
+  }
+
+  @override
+  Future<void> aturLahan(Pemeriksaan p, String? lahanId) async {
+    if (gagal) throw const FileSystemException('rusak');
+    isi[p.id] = Pemeriksaan(
+        id: p.id,
+        kelas: p.kelas,
+        versiPanduan: p.versiPanduan,
+        foto: p.foto,
+        skor: p.skor,
+        waktu: p.waktu,
+        lahanId: lahanId);
   }
 
   @override
@@ -88,6 +104,29 @@ class PemeriksaanMemori implements PemeriksaanRepository {
   Future<void> hapus(Pemeriksaan p) async {
     if (gagal) throw const FileSystemException('rusak');
     isi.remove(p.id);
+  }
+}
+
+/// Lahan di memori. [gagal] meniru penyimpanan penuh.
+class LahanMemori implements LahanRepository {
+  LahanMemori([List<Lahan> awal = const []]) : isi = {for (final l in awal) l.id: l};
+
+  final Map<String, Lahan> isi;
+  bool gagal = false;
+
+  @override
+  Future<List<Lahan>> semua() async => isi.values.toList();
+
+  @override
+  Future<void> simpan(Lahan l) async {
+    if (gagal) throw const FileSystemException('penuh');
+    isi[l.id] = l;
+  }
+
+  @override
+  Future<void> hapus(Lahan l) async {
+    if (gagal) throw const FileSystemException('rusak');
+    isi.remove(l.id);
   }
 }
 
@@ -150,6 +189,12 @@ class SumberFotoPalsu implements SumberFoto {
   }
 
   @override
+  Future<File?> dariKamera() async {
+    panggilan++;
+    return galeri;
+  }
+
+  @override
   Future<File?> fotoTertinggal() async => tertinggal;
 }
 
@@ -159,6 +204,7 @@ Future<void> pasangAplikasi(
   ProfilRepository? repo,
   PemeriksaanRepository? pemeriksaan,
   PanduanRepository? panduan,
+  LahanRepository? lahan,
   KameraPalsu? kamera,
   SumberFotoPalsu? sumberFoto,
   List<Override> overrides = const [],
@@ -180,6 +226,7 @@ Future<void> pasangAplikasi(
       profilRepositoryProvider.overrideWithValue(repo ?? ProfilMemori()),
       panduanRepositoryProvider.overrideWithValue(panduan ?? PanduanMemori()),
       pemeriksaanRepositoryProvider.overrideWithValue(pemeriksaan ?? PemeriksaanMemori()),
+      lahanRepositoryProvider.overrideWithValue(lahan ?? LahanMemori()),
       bukaKameraProvider.overrideWithValue((kamera ?? KameraPalsu()).buka),
       sumberFotoProvider.overrideWithValue(sumberFoto ?? SumberFotoPalsu()),
       offlineProvider.overrideWith((_) => Stream.value(offline)),

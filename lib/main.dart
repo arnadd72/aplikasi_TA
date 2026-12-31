@@ -10,6 +10,7 @@ import 'app/layar_gagal_mulai.dart';
 import 'app/rute.dart';
 import 'core/db/basis_data.dart';
 import 'features/deteksi/pemeriksaan.dart';
+import 'features/lahan/lahan.dart';
 import 'features/panduan/panduan.dart';
 import 'features/pembuka/layar_pembuka.dart';
 import 'features/profil/profil.dart';
@@ -33,6 +34,7 @@ typedef DataLokal = ({
   ProfilRepository profil,
   PanduanRepository panduan,
   PemeriksaanRepository pemeriksaan,
+  LahanRepository lahan,
 });
 
 /// Membuka data lokal selagi [LayarPembuka] tampil.
@@ -49,6 +51,7 @@ Future<Widget> siapkanAplikasi({
         profilRepositoryProvider.overrideWithValue(data.profil),
         panduanRepositoryProvider.overrideWithValue(data.panduan),
         pemeriksaanRepositoryProvider.overrideWithValue(data.pemeriksaan),
+        lahanRepositoryProvider.overrideWithValue(data.lahan),
       ],
       child: SipadiApp(
         lokasiAwal: profil.sudahSambutan ? Rute.beranda : Rute.sambutan,
@@ -62,9 +65,11 @@ Future<Widget> siapkanAplikasi({
 
 Future<DataLokal> _bukaDataSqlite() async {
   final db = await bukaBasisData(panduanAwal: await rootBundle.loadString(asetPanduan));
+  final foto = Directory(join(dirname(db.path), 'foto'));
   return (
     profil: ProfilSqlite(db),
     panduan: PanduanSqlite(db),
-    pemeriksaan: PemeriksaanSqlite(db, Directory(join(dirname(db.path), 'foto'))),
+    pemeriksaan: PemeriksaanSqlite(db, foto),
+    lahan: LahanSqlite(db, foto),
   );
 }

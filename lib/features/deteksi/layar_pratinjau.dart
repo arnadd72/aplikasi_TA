@@ -6,6 +6,10 @@ import '../../app/rute.dart';
 import '../../core/tema/ikon.dart';
 import '../../core/tema/tema.dart';
 import '../../core/widget/kerangka_foto.dart';
+import '../beranda/data_beranda.dart' show jamProvider;
+import '../lahan/kartu_lahan.dart';
+import '../lahan/lahan.dart';
+import '../lahan/pilih_lahan.dart';
 import 'alur_periksa.dart';
 import 'mutu_foto.dart';
 
@@ -108,6 +112,7 @@ class _LayarPratinjauState extends ConsumerState<LayarPratinjau> {
             ],
           ),
         ),
+        const _SimpanKeLahan(),
         const SizedBox(height: 12),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
@@ -120,6 +125,65 @@ class _LayarPratinjauState extends ConsumerState<LayarPratinjau> {
               Text('Sebelum diperiksa', style: teks.labelLarge),
               butir(Ikon.eco, 'Pastikan satu daun padi terlihat jelas dan memenuhi bingkai.'),
               butir(Ikon.centerFocusStrong, 'Bagian yang bergejala tidak buram.'),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+/// Lahan untuk hasil pemeriksaan ini. Tidak tampil bila belum ada lahan.
+class _SimpanKeLahan extends ConsumerWidget {
+  const _SimpanKeLahan();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final semua = ref.watch(lahanProvider).value ?? const [];
+    if (semua.isEmpty) return const SizedBox();
+    final teks = Theme.of(context).textTheme;
+    final lembut = teks.labelMedium!.copyWith(color: Warna.tintaLembut);
+    final l = ref.watch(lahanTerpilihProvider);
+    final keterangan =
+        l == null ? '' : [?l.varietas, ?l.umur(ref.watch(jamProvider)())].join(' · ');
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const SizedBox(height: 14),
+        Text('Simpan ke lahan (opsional)', style: lembut),
+        const SizedBox(height: 8),
+        Container(
+          constraints: const BoxConstraints(minHeight: 64),
+          padding: const EdgeInsets.fromLTRB(12, 8, 4, 8),
+          decoration: BoxDecoration(
+            border: Border.all(color: Warna.garis),
+            borderRadius: BorderRadius.circular(Bentuk.kartu),
+          ),
+          child: Row(
+            spacing: 12,
+            children: [
+              if (l != null)
+                GambarLahan(l.foto, lebar: 52, tinggi: 44, radius: Bentuk.kecil),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(l?.nama ?? 'Tanpa lahan',
+                        maxLines: 2, overflow: TextOverflow.ellipsis, style: teks.titleMedium),
+                    if (keterangan.isNotEmpty) Text(keterangan, style: lembut),
+                  ],
+                ),
+              ),
+              TextButton(
+                onPressed: () async {
+                  final id = await tampilkanPilihLahan(context, semua,
+                      terpilih: l?.id ?? tanpaLahan);
+                  if (id == null || !context.mounted) return;
+                  ref.read(pilihanLahanProvider.notifier).pilih(id == tanpaLahan ? null : id);
+                },
+                child: Text(l == null ? 'Pilih' : 'Ganti',
+                    semanticsLabel: l == null ? 'Pilih lahan' : 'Ganti lahan'),
+              ),
             ],
           ),
         ),

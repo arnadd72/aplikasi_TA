@@ -8,6 +8,8 @@ import '../../core/tema/ikon.dart';
 import '../../core/tema/tema.dart';
 import '../../core/widget/kerangka_foto.dart';
 import '../../core/widget/kilau.dart';
+import '../../core/widget/tanya.dart';
+import '../lahan/lahan.dart';
 import '../panduan/isi_panduan.dart';
 import '../panduan/panduan.dart';
 import 'alur_periksa.dart';
@@ -49,18 +51,11 @@ class _LayarHasilState extends ConsumerState<LayarHasil> {
   Future<void> _kembali() async {
     final s = ref.read(alurPeriksaProvider);
     if (s is Dikenali && s.simpan != StatusSimpan.tersimpan) {
-      final buang = await showDialog<bool>(
-        context: context,
-        builder: (c) => AlertDialog(
-          title: const Text('Buang hasil ini?'),
-          content: const Text('Hasil pemeriksaan ini belum disimpan.'),
-          actions: [
-            TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Batal')),
-            TextButton(onPressed: () => Navigator.pop(c, true), child: const Text('Buang')),
-          ],
-        ),
-      );
-      if (buang != true || !mounted) return;
+      final buang = await tanya(context,
+          judul: 'Buang hasil ini?',
+          isi: 'Hasil pemeriksaan ini belum disimpan.',
+          aksi: 'Buang');
+      if (!buang || !mounted) return;
     }
     _keluar();
   }
@@ -97,7 +92,8 @@ class _LayarHasilState extends ConsumerState<LayarHasil> {
     final (judul, isi, bilah) = switch (s) {
       Dikenali() => (
           s.kelas.nama,
-          IsiHasil(kelas: s.kelas, skor: s.skor, waktu: s.waktu, panduan: s.panduan),
+          IsiHasil(kelas: s.kelas, skor: s.skor, waktu: s.waktu, panduan: s.panduan,
+              lahan: ref.watch(lahanTerpilihProvider)?.nama),
           _bilahHasil(s)
         ),
       BelumDikenali() => (
@@ -220,12 +216,18 @@ class IsiHasil extends StatelessWidget {
     required this.skor,
     required this.waktu,
     required this.panduan,
+    this.lahan,
+    this.aksiLahan,
   });
 
   final KelasDaun kelas;
   final double skor;
   final DateTime waktu;
   final Panduan panduan;
+  final String? lahan;
+
+  /// Tombol untuk mengganti [lahan], di bawah waktunya.
+  final Widget? aksiLahan;
 
   @override
   Widget build(BuildContext context) {
@@ -248,8 +250,12 @@ class IsiHasil extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 4),
-        Text('${formatTanggal(waktu)}, ${formatJam(waktu)}', style: lembut),
-        const SizedBox(height: 16),
+        Text([?lahan, '${formatTanggal(waktu)}, ${formatJam(waktu)}'].join(' · '),
+            style: lembut),
+        if (aksiLahan case final a?)
+          Align(alignment: AlignmentDirectional.centerStart, child: a)
+        else
+          const SizedBox(height: 16),
         MergeSemantics(
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),

@@ -9,19 +9,22 @@ import 'package:padi_scan/features/beranda/data_beranda.dart';
 import 'package:padi_scan/features/deteksi/alur_periksa.dart';
 import 'package:padi_scan/features/deteksi/kelas_daun.dart';
 import 'package:padi_scan/features/deteksi/pemeriksaan.dart';
+import 'package:padi_scan/features/lahan/lahan.dart';
 
 import '../bantu/pasang.dart';
 import 'aksesibilitas_test.dart' show periksa;
 import 'deteksi/layar_periksa_test.dart' show AlurTetap, dikenali;
 
-Pemeriksaan hasil(String id, KelasDaun kelas, double skor, DateTime waktu, {int versi = 0}) =>
+Pemeriksaan hasil(String id, KelasDaun kelas, double skor, DateTime waktu,
+        {int versi = 0, String? lahan}) =>
     Pemeriksaan(
         id: id,
         kelas: kelas,
         versiPanduan: versi,
         foto: File('assets/panduan/gambar/bercak.webp'),
         skor: skor,
-        waktu: waktu);
+        waktu: waktu,
+        lahanId: lahan);
 
 /// Lima hasil dilihat pada 15 Des 2026 pukul 09.05.
 List<Pemeriksaan> contohRiwayat() => [
@@ -58,7 +61,7 @@ void main() {
   Finder baris(String id) => find.byKey(Key('riwayat-$id'));
 
   Future<void> saring(WidgetTester t, String saringan, String pilihan) async {
-    await t.tap(find.text(saringan));
+    await t.tap(find.widgetWithText(OutlinedButton, saringan));
     await t.pumpAndSettle();
     await t.tap(find.descendant(of: find.byType(BottomSheet), matching: find.text(pilihan)));
     await t.pumpAndSettle();
@@ -201,6 +204,117 @@ void main() {
     await t.tap(find.text('Coba lagi'));
     await t.pumpAndSettle();
     expect(baris('a'), findsOneWidget);
+  });
+
+  group('dengan lahan', () {
+    Future<void> pasangLahan(WidgetTester t, {double skala = 1}) async {
+      simpanan = PemeriksaanMemori([
+        hasil('a', KelasDaun.blasDaun, .92, DateTime(2026, 12, 15, 8, 14), lahan: 'lor'),
+        hasil('b', KelasDaun.daunSehat, .97, DateTime(2026, 12, 15, 7, 30), lahan: 'kidul'),
+        hasil('c', KelasDaun.bercakCokelat, .88, DateTime(2026, 11, 14, 16, 40)),
+        hasil('d', KelasDaun.blasDaun, .8, DateTime(2026, 11, 13, 16), lahan: 'sudah-dihapus'),
+      ]);
+      await pasangAplikasi(t,
+          lokasiAwal: Rute.riwayat,
+          pemeriksaan: simpanan,
+          lahan: LahanMemori(const [
+            Lahan(id: 'lor', nama: 'Sawah Lor'),
+            Lahan(id: 'kidul', nama: 'Sawah Kidul'),
+          ]),
+          skalaTeks: skala,
+          ukuran: const Size(360, 900),
+          overrides: [jamRiwayat]);
+    }
+
+    void hanya(List<String> id) {
+      for (final i in ['a', 'b', 'c', 'd']) {
+        expect(baris(i), id.contains(i) ? findsOneWidget : findsNothing, reason: i);
+      }
+    }
+
+    Future<void> cari(WidgetTester t, String isi) async {
+      await t.enterText(find.byType(TextField), isi);
+      await t.pumpAndSettle();
+    }
+
+    testWidgets('nama lahan tampil di baris', (t) async {
+      await pasangLahan(t);
+      expect(find.text('Sawah Lor · 08.14'), findsOneWidget);
+      expect(find.text('Tanpa lahan · 16.40'), findsOneWidget);
+      expect(find.text('Tanpa lahan · 16.00'), findsOneWidget);
+    });
+
+    testWidgets('saringan lahan dan tanpa lahan', (t) async {
+      await pasangLahan(t);
+      await saring(t, 'Lahan', 'Sawah Kidul');
+      hanya(['b']);
+      await t.tap(find.widgetWithText(OutlinedButton, 'Sawah Kidul'));
+      await t.pumpAndSettle();
+      await saring(t, 'Lahan', 'Tanpa lahan');
+      hanya(['c', 'd']);
+    });
+
+    testWidgets('cari nama lahan, kondisi atau tanggal; Kembali menutup pencarian', (t) async {
+      await pasangLahan(t);
+      await t.tap(find.byTooltip('Cari'));
+      await t.pumpAndSettle();
+      await cari(t, 'KIDUL');
+      hanya(['b']);
+      await cari(t, 'blas lor');
+      hanya(['a']);
+      await cari(t, 'nov 2026');
+      hanya(['c', 'd']);
+      await cari(t, 'jagung');
+      expect(find.text('Tidak ada hasil untuk "jagung"'), findsOneWidget);
+      await t.binding.handlePopRoute();
+      await t.pumpAndSettle();
+      expect(find.byType(TextField), findsNothing);
+      expect(find.byKey(const Key('layar-riwayat')), findsOneWidget);
+      hanya(['a', 'b', 'c', 'd']);
+    });
+
+    testWidgets('hasil dikaitkan ke lahan lain dari detail', (t) async {
+      await pasangLahan(t);
+      await t.tap(baris('c'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('Kaitkan ke lahan'));
+      await t.pumpAndSettle();
+      await t.tap(find.descendant(
+          of: find.byType(BottomSheet), matching: find.text('Sawah Lor')));
+      await t.pumpAndSettle();
+      expect(simpanan.isi['c']!.lahanId, 'lor');
+      expect(find.text('Sawah Lor · 14 Nov 2026, 16.40'), findsOneWidget);
+      expect(find.text('Ganti lahan'), findsOneWidget);
+      await t.tap(find.byTooltip('Kembali'));
+      await t.pumpAndSettle();
+      expect(find.text('Sawah Lor · 16.40'), findsOneWidget);
+    });
+
+    testWidgets('gagal mengaitkan: pesan, lahan tidak berubah', (t) async {
+      await pasangLahan(t);
+      await t.tap(baris('c'));
+      await t.pumpAndSettle();
+      simpanan.gagal = true;
+      await t.tap(find.text('Kaitkan ke lahan'));
+      await t.pumpAndSettle();
+      await t.tap(find.descendant(
+          of: find.byType(BottomSheet), matching: find.text('Sawah Lor')));
+      await t.pumpAndSettle();
+      expect(find.text('Gagal menyimpan. Coba lagi.'), findsOneWidget);
+      expect(find.text('Kaitkan ke lahan'), findsOneWidget);
+    });
+
+    for (final skala in [1.0, 2.0]) {
+      testWidgets('pencarian memenuhi pedoman pada teks $skala', (t) async {
+        await pasangLahan(t, skala: skala);
+        await t.tap(find.byTooltip('Cari'));
+        await t.pumpAndSettle();
+        await cari(t, 'lor');
+        t.view.physicalSize = const Size(360, 3000);
+        await t.pumpAndSettle();
+        await periksa(t, kontras: skala == 2);
+      });
+    }
   });
 
   testWidgets('hasil baru muncul lewat tombol Lihat walau Riwayat sudah pernah dibuka',

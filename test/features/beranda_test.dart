@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:padi_scan/core/widget/kilau.dart';
 import 'package:padi_scan/features/beranda/data_beranda.dart';
+import 'package:padi_scan/features/lahan/lahan.dart';
 import 'package:padi_scan/features/beranda/kartu_cuaca.dart';
 import 'package:padi_scan/features/profil/profil.dart';
 import 'package:padi_scan/features/sambutan/logo_sipadi.dart';
@@ -22,15 +23,15 @@ final contohCuaca = CuacaTersedia(
     anginKmj: 8);
 
 final contohLahan = [
-  RingkasanLahan(
+  Lahan(
       id: 'a', nama: 'Sawah Lor', varietas: 'IR64', luasM2: 3000,
       tanggalTanam: DateTime(2026, 11, 1)),
-  const RingkasanLahan(id: 'b', nama: 'Sawah Kidul', varietas: 'Ciherang'),
+  const Lahan(id: 'b', nama: 'Sawah Kidul', varietas: 'Ciherang'),
 ];
 
-List<Override> isi({CuacaBeranda? cuaca, List<RingkasanLahan>? lahan}) => [
+List<Override> isi({CuacaBeranda? cuaca, List<Lahan>? lahan}) => [
       cuacaBerandaProvider.overrideWithValue(cuaca ?? contohCuaca),
-      lahanBerandaProvider.overrideWith((_) async => lahan ?? contohLahan),
+      lahanProvider.overrideWith((_) async => lahan ?? contohLahan),
       jamProvider.overrideWithValue(() => DateTime(2026, 12, 15, 8)),
     ];
 
@@ -113,11 +114,11 @@ void main() {
   });
 
   testWidgets('lahan lama dimuat: skeleton berkilau setelah 300 ms', (t) async {
-    final muat = Completer<List<RingkasanLahan>>();
+    final muat = Completer<List<Lahan>>();
     await pasangAplikasi(t, overrides: [
       ...isi().take(1),
       jamProvider.overrideWithValue(() => DateTime(2026, 12, 15, 8)),
-      lahanBerandaProvider.overrideWith((_) => muat.future),
+      lahanProvider.overrideWith((_) => muat.future),
     ], tunggu: false);
     await t.pump(const Duration(milliseconds: 100));
     expect(find.bySemanticsLabel('Memuat lahan'), findsNothing);

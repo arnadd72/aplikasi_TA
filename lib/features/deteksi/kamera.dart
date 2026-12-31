@@ -104,6 +104,9 @@ abstract interface class SumberFoto {
   /// Null bila petani membatalkan.
   Future<File?> dariGaleri();
 
+  /// Lewat aplikasi kamera HP. Null bila petani membatalkan.
+  Future<File?> dariKamera();
+
   /// Foto galeri yang belum sempat diterima karena Android mematikan
   /// aplikasi selama galeri terbuka.
   Future<File?> fotoTertinggal();
@@ -117,9 +120,14 @@ class SumberFotoHp implements SumberFoto {
   static const double _sisi = 1600;
 
   @override
-  Future<File?> dariGaleri() async {
+  Future<File?> dariGaleri() => _pilih(ImageSource.gallery);
+
+  @override
+  Future<File?> dariKamera() => _pilih(ImageSource.camera);
+
+  Future<File?> _pilih(ImageSource sumber) async {
     final x = await ImagePicker().pickImage(
-      source: ImageSource.gallery,
+      source: sumber,
       maxWidth: _sisi,
       maxHeight: _sisi,
       requestFullMetadata: false,
@@ -127,6 +135,8 @@ class SumberFotoHp implements SumberFoto {
     return x == null ? null : File(x.path);
   }
 
+  // shortcut: foto dari form lahan yang tertinggal juga dibuka di Periksa;
+  // simpan asalnya bila Android sering mematikan aplikasi di form itu.
   @override
   Future<File?> fotoTertinggal() async {
     try {

@@ -8,6 +8,7 @@ import '../features/deteksi/kelas_daun.dart';
 import '../features/deteksi/layar_hasil.dart';
 import '../features/deteksi/layar_kamera.dart';
 import '../features/deteksi/layar_pratinjau.dart';
+import '../features/lahan/layar_lahan.dart';
 import '../features/panduan/layar_detail_penyakit.dart';
 import '../features/panduan/layar_info_penyakit.dart';
 import '../features/profil/layar_profil.dart';
@@ -51,7 +52,7 @@ GoRouter buatRouter({required String lokasiAwal}) {
             WadahCabang(indeks: shell.currentIndex, anak: anak),
         branches: [
           _cabang(Rute.beranda, const LayarBeranda()),
-          _cabang(Rute.lahan, const LayarSegera(judul: 'Lahan')),
+          _cabang(Rute.lahan, const LayarLahan()),
           _cabang(Rute.riwayat, const LayarRiwayat()),
           _cabang(Rute.profil, const LayarProfil()),
         ],

@@ -37,31 +37,8 @@ class CuacaTersedia extends CuacaBeranda {
   final double anginKmj;
 }
 
-/// Data satu kartu lahan di beranda (PRD P02).
-class RingkasanLahan {
-  const RingkasanLahan({
-    required this.id,
-    required this.nama,
-    this.varietas,
-    this.luasM2,
-    this.tanggalTanam,
-    this.fotoAset,
-  });
-
-  final String id;
-  final String nama;
-  final String? varietas;
-  final double? luasM2;
-  final DateTime? tanggalTanam;
-  final String? fotoAset;
-}
-
 // shortcut: belum ada fitur cuaca, ganti di rencana 6
 final cuacaBerandaProvider = Provider<CuacaBeranda>((_) => const CuacaTanpaLokasi());
-
-// shortcut: belum ada tabel lahan, ganti di rencana 3
-final lahanBerandaProvider =
-    FutureProvider<List<RingkasanLahan>>((_) async => const []);
 
 /// Jam sekarang; di-override di tes agar sapaan dan umur tanaman tetap.
 final jamProvider = Provider<DateTime Function()>((_) => DateTime.now);

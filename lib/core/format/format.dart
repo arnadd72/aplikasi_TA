@@ -48,6 +48,18 @@ String formatLuas(double m2) => m2 < 10000
     // Bulatkan ke 0,01 ha dari m² agar 15.550 m² menjadi 1,56, bukan 1,55.
     : '${_desimal((m2 / 100).round() / 100, 2)} ha';
 
+/// Angka luas yang diketik petani menjadi m², atau null bila tidak sah.
+/// "3.000" berarti tiga ribu untuk m², tetapi "1.2" berarti 1,2 untuk ha.
+double? uraiLuas(String isi, {required bool ha}) {
+  var s = isi.trim();
+  if (!ha && RegExp(r'^\d{1,3}(\.\d{3})+$').hasMatch(s)) s = s.replaceAll('.', '');
+  final n = double.tryParse(s.replaceFirst(',', '.'));
+  if (n == null) return null;
+  // Dibulatkan supaya 1,1 ha tidak menjadi 11000,000000000002 m².
+  final m2 = ha && n.isFinite ? (n * 10000).roundToDouble() : n;
+  return m2.isFinite && m2 > 0 ? m2 : null;
+}
+
 /// "27°C"
 String formatSuhu(double c) => '${_desimal(c, 0)}°C';
 

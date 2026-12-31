@@ -52,6 +52,11 @@ IKON = {
     'settings_backup_restore': 0xE8BA,
     'chevron_right': 0xE5CC,
     'delete': 0xE92E,
+    'add': 0xE145,
+    'more_vert': 0xE5D4,
+    'search': 0xEF7A,
+    'calendar_month': 0xEBCC,
+    'add_a_photo': 0xE439,
 }
 
 akar = Path(__file__).resolve().parent.parent
