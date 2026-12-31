@@ -20,7 +20,7 @@ void main() {
     await pasangAplikasi(t);
     await t.tap(find.bySemanticsLabel('Periksa daun'));
     await t.pumpAndSettle();
-    expect(find.text('Periksa daun'), findsWidgets);
+    expect(find.text('Arahkan satu daun ke dalam bingkai'), findsWidgets);
     expect(find.byKey(const Key('navigasi-bawah')), findsNothing);
   });
 
