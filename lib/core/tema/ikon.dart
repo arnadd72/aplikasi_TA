@@ -29,4 +29,9 @@ abstract final class Ikon {
   static const flashOn = IconData(0xe3e7, fontFamily: 'IkonSipadi');
   static const photoLibrary = IconData(0xe413, fontFamily: 'IkonSipadi');
   static const help = IconData(0xe8fd, fontFamily: 'IkonSipadi');
+  static const edit = IconData(0xf097, fontFamily: 'IkonSipadi');
+  static const sync = IconData(0xe627, fontFamily: 'IkonSipadi');
+  static const backup = IconData(0xe864, fontFamily: 'IkonSipadi');
+  static const settingsBackupRestore = IconData(0xe8ba, fontFamily: 'IkonSipadi');
+  static const chevronRight = IconData(0xe5cc, fontFamily: 'IkonSipadi');
 }

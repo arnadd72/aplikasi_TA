@@ -77,7 +77,7 @@ void main() {
         isSemantics(isButton: true, onTapHint: 'membuka profil', label: 'Selamat pagi\nPetani'));
     await t.tap(find.byKey(const Key('avatar-beranda')));
     await t.pumpAndSettle();
-    expect(find.widgetWithText(AppBar, 'Profil'), findsOneWidget);
+    expect(find.byKey(const Key('layar-profil')), findsOneWidget);
     s.dispose();
   });
 

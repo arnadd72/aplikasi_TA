@@ -17,6 +17,8 @@ abstract final class Warna {
   static const garis = Color(0xFFD5DDD7);
   static const tintaPekat = Color(0xFF1B211D);
   static const galat = Color(0xFFB3261E);
+  static const wadahPeringatan = Color(0xFFFFF4D6);
+  static const diAtasWadahPeringatan = Color(0xFF8C5A00);
   static const langitAtas = Color(0xFFBFDDF5);
   static const langitBawah = Color(0xFFEAF3FB);
   /// Peneduh S02: gelap di atas dan bawah, bening di tengah.

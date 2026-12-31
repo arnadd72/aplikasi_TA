@@ -2,10 +2,11 @@ import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 
 import '../../features/panduan/panduan.dart';
+import '../../features/profil/profil.dart' show UkuranTeks;
 
 /// Versi skema. Rencana berikutnya menaikkan angka ini dan menambah tabel
 /// lewat `onUpgrade` (PRD bagian 7).
-const int versiSkema = 2;
+const int versiSkema = 3;
 
 /// [panduanAwal] adalah isi aset [asetPanduan], dipakai saat tabelnya dibuat.
 Future<Database> bukaBasisData({
@@ -29,13 +30,20 @@ Future<Database> bukaBasisData({
           )''');
         await db.insert('profil', {'id': 1});
         await _skema2(db, panduanAwal);
+        await _skema3(db);
       },
       onUpgrade: (db, lama, _) async {
         if (lama < 2) await _skema2(db, panduanAwal);
+        if (lama < 3) await _skema3(db);
       },
     ),
   );
 }
+
+/// Pilihan ukuran teks. Nilainya nama [UkuranTeks].
+Future<void> _skema3(Database db) => db.execute(
+    "ALTER TABLE profil ADD COLUMN ukuran_teks TEXT NOT NULL DEFAULT 'normal' "
+    "CHECK (ukuran_teks IN ('normal', 'besar', 'terbesar'))");
 
 /// Panduan dan hasil pemeriksaan. `onCreate` dan `onUpgrade` berjalan dalam
 /// transaksi, jadi isi yang gagal dibaca membatalkan semuanya.

@@ -41,7 +41,22 @@ void main() {
     await lama.close();
     final db = await buka(panduanAwal);
     addTearDown(db.close);
-    expect((await ProfilSqlite(db).baca()).nama, 'Sari');
+    final p = await ProfilSqlite(db).baca();
+    expect((p.nama, p.sudahSambutan, p.ukuranTeks), ('Sari', true, UkuranTeks.normal));
+    expect(await PanduanSqlite(db).semuaAktif(), hasLength(4));
+  });
+
+  test('pembaruan dari skema 2 mempertahankan profil dan panduan', () async {
+    // Skema 2 = skema sekarang tanpa kolom ukuran_teks.
+    final lama = await buka(panduanAwal);
+    await lama.update('profil', {'nama': 'Sari', 'sudah_sambutan': 1});
+    await lama.execute('ALTER TABLE profil DROP COLUMN ukuran_teks');
+    await lama.setVersion(2);
+    await lama.close();
+    final db = await buka(panduanAwal);
+    addTearDown(db.close);
+    final p = await ProfilSqlite(db).baca();
+    expect((p.nama, p.sudahSambutan, p.ukuranTeks), ('Sari', true, UkuranTeks.normal));
     expect(await PanduanSqlite(db).semuaAktif(), hasLength(4));
   });
 

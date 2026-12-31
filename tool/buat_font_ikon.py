@@ -46,6 +46,11 @@ IKON = {
     'flash_on': 0xE3E7,
     'photo_library': 0xE413,
     'help': 0xE8FD,
+    'edit': 0xF097,
+    'sync': 0xE627,
+    'backup': 0xE864,
+    'settings_backup_restore': 0xE8BA,
+    'chevron_right': 0xE5CC,
 }
 
 akar = Path(__file__).resolve().parent.parent

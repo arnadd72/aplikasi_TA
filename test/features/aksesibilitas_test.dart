@@ -34,6 +34,18 @@ void main() {
     });
   }
 
+  for (final skala in [1.0, 2.0]) {
+    testWidgets('Profil dan lembar Ubah nama memenuhi pedoman pada teks $skala', (t) async {
+      // Layar tinggi: target yang terpotong tepi gulir terukur lebih kecil.
+      await pasangAplikasi(t,
+          lokasiAwal: Rute.profil, skalaTeks: skala, ukuran: const Size(360, 2400));
+      await periksa(t, kontras: skala == 2);
+      await t.tap(find.text('Ubah nama'));
+      await t.pumpAndSettle();
+      await periksa(t, kontras: skala == 2);
+    });
+  }
+
   testWidgets('Lembar Lainnya memenuhi pedoman', (t) async {
     await pasangAplikasi(t, overrides: isi());
     await t.tap(find.byKey(const Key('menu-lainnya')));

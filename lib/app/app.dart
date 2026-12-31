@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../core/tema/tema.dart';
 import '../features/deteksi/kamera.dart';
+import '../features/profil/profil.dart';
 import 'rute.dart';
 
 class SipadiApp extends ConsumerStatefulWidget {
@@ -38,13 +39,25 @@ class _SipadiAppState extends ConsumerState<SipadiApp> {
 
   @override
   Widget build(BuildContext context) {
+    final ukuran = ref.watch(profilProvider).value?.ukuranTeks ?? UkuranTeks.normal;
     return MaterialApp.router(
       title: 'SIPADI',
       debugShowCheckedModeBanner: false,
       theme: buatTema(),
       routerConfig: _router,
-      builder: (_, anak) =>
-          MediaQuery.withClampedTextScaling(maxScaleFactor: 2.0, child: anak!),
+      builder: (context, anak) {
+        final sistem = MediaQuery.textScalerOf(context);
+        return MediaQuery(
+          data: MediaQuery.of(context).copyWith(
+            textScaler: (ukuran == UkuranTeks.normal
+                    ? sistem
+                    // Skala Android 14 tidak lurus; diambil pada ukuran teks isi.
+                    : TextScaler.linear(sistem.scale(17) / 17 * ukuran.skala))
+                .clamp(maxScaleFactor: 2.0),
+          ),
+          child: anak!,
+        );
+      },
     );
   }
 }

@@ -19,12 +19,16 @@ class ProfilMemori implements ProfilRepository {
   ProfilMemori([this.profil = const Profil()]);
 
   Profil profil;
+  bool gagal = false;
 
   @override
   Future<Profil> baca() async => profil;
 
   @override
-  Future<void> simpan(Profil p) async => profil = p;
+  Future<void> simpan(Profil p) async {
+    if (gagal) throw const FileSystemException('penuh');
+    profil = p;
+  }
 }
 
 /// Panduan bawaan dari aset yang sama dengan aplikasi.

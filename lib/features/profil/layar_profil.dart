@@ -1,0 +1,406 @@
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../app/rute.dart';
+import '../../core/tema/ikon.dart';
+import '../../core/tema/tema.dart';
+import '../beranda/header_beranda.dart';
+import 'lembar_ubah_nama.dart';
+import 'profil.dart';
+
+/// S20 Profil dan pengaturan. Bagian "Suara" menyusul bersama fitur TTS.
+class LayarProfil extends ConsumerStatefulWidget {
+  const LayarProfil({super.key});
+
+  @override
+  ConsumerState<LayarProfil> createState() => _LayarProfilState();
+}
+
+class _LayarProfilState extends ConsumerState<LayarProfil> {
+  static const double _avatar = 96;
+  static const double _tepiPutih = 128;
+
+  /// Jarak gulir saat nama mulai masuk ke bawah bilah atas.
+  static const double _batasBilah = _tepiPutih + _avatar / 2 + 10 - 24 - kToolbarHeight;
+
+  late final _gulir = ScrollController()..addListener(_saatDigulir);
+  bool _bilahTampil = false;
+
+  void _saatDigulir() {
+    final tampil = _gulir.offset > _batasBilah;
+    if (tampil != _bilahTampil) setState(() => _bilahTampil = tampil);
+  }
+
+  @override
+  void dispose() {
+    _gulir.dispose();
+    super.dispose();
+  }
+
+  Future<void> _pilihUkuran(UkuranTeks u) async {
+    try {
+      await ref.read(profilProvider.notifier).ubahUkuranTeks(u);
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Gagal menyimpan. Coba lagi.')));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final mq = MediaQuery.of(context);
+    final teks = Theme.of(context).textTheme;
+    final geser = math.max(0.0, mq.padding.top - 24);
+    final profil = ref.watch(profilProvider).value ?? const Profil();
+    final pudar = teks.bodyMedium!.copyWith(color: Warna.tintaLembut);
+
+    return Scaffold(
+      key: const Key('layar-profil'),
+      backgroundColor: Warna.permukaan,
+      body: Stack(
+        children: [
+          SingleChildScrollView(
+            key: const Key('gulir-profil'),
+            controller: _gulir,
+            child: Stack(
+              alignment: Alignment.topCenter,
+              children: [
+                HeaderBeranda(tinggi: 176 + geser),
+                Container(
+                  margin: EdgeInsets.only(top: _tepiPutih + geser),
+                  padding: EdgeInsets.fromLTRB(Bentuk.margin, _avatar / 2 + 10,
+                      Bentuk.margin, mq.padding.bottom + 24),
+                  decoration: const BoxDecoration(
+                    color: Warna.permukaan,
+                    borderRadius: BorderRadius.vertical(top: Radius.circular(Bentuk.lembar)),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Semantics(
+                        header: true,
+                        child: Text(profil.nama,
+                            textAlign: TextAlign.center,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: teks.headlineSmall),
+                      ),
+                      const SizedBox(height: 4),
+                      Text('Tersimpan di HP ini saja, tanpa akun',
+                          textAlign: TextAlign.center, style: pudar),
+                      const SizedBox(height: 12),
+                      Center(
+                        child: FilledButton.icon(
+                          onPressed: () => tampilkanUbahNama(context),
+                          style: FilledButton.styleFrom(
+                            minimumSize: const Size(48, 48),
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            backgroundColor: Warna.wadahPrimer,
+                            foregroundColor: Warna.diAtasWadahPrimer,
+                          ),
+                          icon: const Icon(Ikon.edit, size: 20),
+                          label: const Text('Ubah nama'),
+                        ),
+                      ),
+                      const _LabelGrup('Tampilan'),
+                      _Grup(
+                        anak: [
+                          Padding(
+                            padding: const EdgeInsets.all(14),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                Text('Ukuran teks',
+                                    style:
+                                        teks.labelLarge!.copyWith(fontWeight: FontWeight.w600)),
+                                const SizedBox(height: 10),
+                                _PilihanUkuran(terpilih: profil.ukuranTeks, pilih: _pilihUkuran),
+                                const SizedBox(height: 12),
+                                Text('Contoh: periksa daun padi pagi ini.',
+                                    style: teks.bodyLarge),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                      const _LabelGrup('Panduan penyakit'),
+                      const _Grup(
+                        anak: [
+                          _Baris(
+                            ikon: Ikon.sync,
+                            wadah: Warna.wadahLangit,
+                            warna: Warna.diAtasWadahLangit,
+                            judul: 'Perbarui konten',
+                            isi: 'Panduan bawaan aplikasi',
+                            rute: Rute.konten,
+                          ),
+                        ],
+                      ),
+                      const _LabelGrup('Data Anda'),
+                      const _Grup(
+                        anak: [
+                          _Baris(
+                            ikon: Ikon.backup,
+                            wadah: Warna.wadahPrimer,
+                            warna: Warna.diAtasWadahPrimer,
+                            judul: 'Cadangkan data',
+                            isi: 'Belum pernah dicadangkan',
+                            rute: Rute.cadangkan,
+                          ),
+                          Divider(height: 1, indent: 14, endIndent: 14, color: Warna.garis),
+                          _Baris(
+                            ikon: Ikon.settingsBackupRestore,
+                            wadah: Warna.wadahPeringatan,
+                            warna: Warna.diAtasWadahPeringatan,
+                            judul: 'Pulihkan data',
+                            isi: 'Dari berkas ZIP SIPADI',
+                            rute: Rute.pulihkan,
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                      const _Grup(
+                        anak: [
+                          _Baris(
+                            ikon: Ikon.info,
+                            wadah: Warna.kartuTegas,
+                            warna: Warna.tintaLembut,
+                            judul: 'Tentang aplikasi',
+                            isi: 'Versi, sumber data dan lisensi',
+                            rute: Rute.tentang,
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                Positioned(
+                  top: _tepiPutih - _avatar / 2 + geser,
+                  child: const DecoratedBox(
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      boxShadow: [
+                        BoxShadow(
+                            color: Warna.bayanganKaca, blurRadius: 18, offset: Offset(0, 6)),
+                        BoxShadow(color: Warna.permukaan, spreadRadius: 4),
+                      ],
+                    ),
+                    child: _Avatar(_avatar),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          // Nama yang sama sudah dibacakan TalkBack di atas.
+          ExcludeSemantics(
+            child: IgnorePointer(
+              ignoring: !_bilahTampil,
+              child: AnimatedOpacity(
+                key: const Key('bilah-profil'),
+                opacity: _bilahTampil ? 1 : 0,
+                duration: Gerak.crossfade(context),
+                child: Container(
+                  color: Warna.permukaan,
+                  height: mq.padding.top + kToolbarHeight,
+                  padding: EdgeInsets.fromLTRB(Bentuk.margin, mq.padding.top, Bentuk.margin, 0),
+                  child: Row(
+                    children: [
+                      const _Avatar(36),
+                      const SizedBox(width: 10),
+                      // Dipasang hanya saat bilah tampil, agar nama tidak ada dua kali.
+                      if (_bilahTampil)
+                        Expanded(
+                          child: Text(profil.nama,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: teks.titleLarge),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Avatar extends StatelessWidget {
+  const _Avatar(this.ukuran);
+
+  final double ukuran;
+
+  @override
+  Widget build(BuildContext context) => Image.asset('assets/gambar/ref/avatar.webp',
+      width: ukuran,
+      height: ukuran,
+      cacheWidth: (ukuran * MediaQuery.devicePixelRatioOf(context)).round(),
+      excludeFromSemantics: true);
+}
+
+class _LabelGrup extends StatelessWidget {
+  const _LabelGrup(this.label);
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(top: 20, bottom: 4),
+        child: Semantics(
+          header: true,
+          child: Text(label,
+              style: Theme.of(context)
+                  .textTheme
+                  .labelLarge!
+                  .copyWith(fontSize: 14, height: 20 / 14, color: Warna.tintaLembut)),
+        ),
+      );
+}
+
+class _Grup extends StatelessWidget {
+  const _Grup({required this.anak});
+
+  final List<Widget> anak;
+
+  @override
+  Widget build(BuildContext context) => Material(
+        color: Warna.kartu,
+        borderRadius: BorderRadius.circular(Bentuk.kartu),
+        clipBehavior: Clip.antiAlias,
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: anak),
+      );
+}
+
+class _Baris extends StatelessWidget {
+  const _Baris({
+    required this.ikon,
+    required this.wadah,
+    required this.warna,
+    required this.judul,
+    required this.isi,
+    required this.rute,
+  });
+
+  final IconData ikon;
+  final Color wadah;
+  final Color warna;
+  final String judul;
+  final String isi;
+  final String rute;
+
+  @override
+  Widget build(BuildContext context) {
+    final teks = Theme.of(context).textTheme;
+    return MergeSemantics(
+      child: Semantics(
+        button: true,
+        child: InkWell(
+          onTap: () => context.push(rute),
+          child: Container(
+            constraints: const BoxConstraints(minHeight: 64),
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            child: Row(
+              spacing: 14,
+              children: [
+                Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(
+                      color: wadah, borderRadius: BorderRadius.circular(Bentuk.sedang)),
+                  child: Icon(ikon, size: 22, color: warna),
+                ),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(judul, style: teks.labelLarge!.copyWith(fontWeight: FontWeight.w600)),
+                      Text(isi,
+                          style: teks.bodyMedium!.copyWith(
+                              fontSize: 13.5, height: 20 / 13.5, color: Warna.tintaLembut)),
+                    ],
+                  ),
+                ),
+                const Icon(Ikon.chevronRight, color: Warna.tintaLembut),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _PilihanUkuran extends StatelessWidget {
+  const _PilihanUkuran({required this.terpilih, required this.pilih});
+
+  final UkuranTeks terpilih;
+  final ValueChanged<UkuranTeks> pilih;
+
+  @override
+  Widget build(BuildContext context) {
+    // Tiga label tidak muat sebaris pada teks yang sangat besar.
+    final bertumpuk = MediaQuery.textScalerOf(context).scale(1) > 1.45;
+    final butir = [
+      for (final u in UkuranTeks.values)
+        _ButirUkuran(ukuran: u, aktif: u == terpilih, ketuk: () => pilih(u)),
+    ];
+    return Material(
+      color: Warna.kartuTegas,
+      borderRadius: BorderRadius.circular(Bentuk.lembar),
+      child: Padding(
+        padding: const EdgeInsets.all(4),
+        child: bertumpuk
+            ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: butir)
+            : Row(children: [for (final b in butir) Expanded(child: b)]),
+      ),
+    );
+  }
+}
+
+class _ButirUkuran extends StatelessWidget {
+  const _ButirUkuran({required this.ukuran, required this.aktif, required this.ketuk});
+
+  final UkuranTeks ukuran;
+  final bool aktif;
+  final VoidCallback ketuk;
+
+  @override
+  Widget build(BuildContext context) {
+    final sudut = BorderRadius.circular(24);
+    return MergeSemantics(
+      child: Semantics(
+        button: true,
+        selected: aktif,
+        inMutuallyExclusiveGroup: true,
+        child: InkWell(
+          onTap: ketuk,
+          borderRadius: sudut,
+          child: AnimatedContainer(
+            duration: Gerak.crossfade(context),
+            constraints: const BoxConstraints(minHeight: 48),
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: aktif ? Warna.permukaan : Warna.permukaan.withValues(alpha: 0),
+              borderRadius: sudut,
+              boxShadow: [
+                if (aktif)
+                  const BoxShadow(
+                      color: Warna.bayanganKaca, blurRadius: 3, offset: Offset(0, 1)),
+              ],
+            ),
+            child: Text(ukuran.label,
+                maxLines: 1,
+                style: Theme.of(context).textTheme.labelLarge!.copyWith(
+                    fontSize: 14, color: aktif ? Warna.tinta : Warna.tintaLembut)),
+          ),
+        ),
+      ),
+    );
+  }
+}

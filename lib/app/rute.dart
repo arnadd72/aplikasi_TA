@@ -10,6 +10,7 @@ import '../features/deteksi/layar_kamera.dart';
 import '../features/deteksi/layar_pratinjau.dart';
 import '../features/panduan/layar_detail_penyakit.dart';
 import '../features/panduan/layar_info_penyakit.dart';
+import '../features/profil/layar_profil.dart';
 import '../features/sambutan/layar_sambutan.dart';
 import 'kerangka_navigasi.dart';
 import 'layar_segera.dart';
@@ -25,6 +26,9 @@ abstract final class Rute {
   static const hasil = '/periksa/hasil';
   static const cuaca = '/cuaca';
   static const penyakit = '/penyakit';
+  static const konten = '/perbarui-konten';
+  static const cadangkan = '/cadangkan';
+  static const pulihkan = '/pulihkan';
   static const tentang = '/tentang';
 }
 
@@ -48,7 +52,7 @@ GoRouter buatRouter({required String lokasiAwal}) {
           _cabang(Rute.beranda, const LayarBeranda()),
           _cabang(Rute.lahan, const LayarSegera(judul: 'Lahan')),
           _cabang(Rute.riwayat, const LayarSegera(judul: 'Riwayat')),
-          _cabang(Rute.profil, const LayarSegera(judul: 'Profil')),
+          _cabang(Rute.profil, const LayarProfil()),
         ],
       ),
       GoRoute(
@@ -74,6 +78,9 @@ GoRouter buatRouter({required String lokasiAwal}) {
           ),
         ],
       ),
+      _segera(Rute.konten, 'Perbarui konten'),
+      _segera(Rute.cadangkan, 'Cadangkan data'),
+      _segera(Rute.pulihkan, 'Pulihkan data'),
       _segera(Rute.tentang, 'Tentang aplikasi'),
     ],
   );

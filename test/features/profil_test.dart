@@ -30,6 +30,27 @@ void main() {
     expect((p.nama, p.sudahSambutan), ('Darto', true));
   });
 
+  test('ukuran teks tersimpan; mengubah nama tidak menghapusnya', () async {
+    final r = await baru();
+    expect((await r.baca()).ukuranTeks, UkuranTeks.normal);
+    await r.simpan(const Profil(ukuranTeks: UkuranTeks.terbesar, sudahSambutan: true));
+    final c = ProviderContainer(overrides: [profilRepositoryProvider.overrideWithValue(r)]);
+    addTearDown(c.dispose);
+    await c.read(profilProvider.future);
+    await c.read(profilProvider.notifier).ubahNama('  Sari ');
+    final p = await r.baca();
+    expect((p.nama, p.ukuranTeks, p.sudahSambutan), ('Sari', UkuranTeks.terbesar, true));
+  });
+
+  test('gagal menyimpan: profil di layar tidak berubah', () async {
+    final repo = ProfilMemori(const Profil(nama: 'Darto'))..gagal = true;
+    final c = ProviderContainer(overrides: [profilRepositoryProvider.overrideWithValue(repo)]);
+    addTearDown(c.dispose);
+    await c.read(profilProvider.future);
+    await expectLater(c.read(profilProvider.notifier).ubahNama('Sari'), throwsA(anything));
+    expect(c.read(profilProvider).value!.nama, 'Darto');
+  });
+
   test('normalisasi nama', () {
     expect(normalisasiNama(null), 'Petani');
     expect(normalisasiNama('   '), 'Petani');

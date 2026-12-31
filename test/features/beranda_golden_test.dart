@@ -10,6 +10,7 @@ import 'package:padi_scan/features/deteksi/kamera.dart';
 import 'package:padi_scan/features/deteksi/kelas_daun.dart';
 import 'package:padi_scan/features/deteksi/mutu_foto.dart';
 import 'package:padi_scan/features/pembuka/layar_pembuka.dart';
+import 'package:padi_scan/features/profil/profil.dart';
 
 import '../bantu/pasang.dart';
 import 'beranda_test.dart' show isi;
@@ -54,6 +55,25 @@ void main() {
         overrides: isi(cuaca: const CuacaTanpaLokasi(), lahan: const []), offline: true);
     await muatGambar(t);
     await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/beranda_offline.png'));
+  });
+
+  testWidgets('profil, digulir, dan ubah nama', (t) async {
+    await pasangAplikasi(t,
+        lokasiAwal: Rute.profil,
+        repo: ProfilMemori(const Profil(nama: 'Darto', sudahSambutan: true)));
+    await muatGambar(t);
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/profil.png'));
+    await t.tap(find.text('Ubah nama'));
+    await t.pumpAndSettle();
+    t.view.viewInsets = const FakeViewPadding(bottom: 236);
+    await t.pumpAndSettle();
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/profil_ubah_nama.png'));
+    t.view.viewInsets = FakeViewPadding.zero;
+    await t.tap(find.text('Batal'));
+    await t.pumpAndSettle();
+    await t.drag(find.byKey(const Key('gulir-profil')), const Offset(0, -900));
+    await t.pumpAndSettle();
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/profil_gulir.png'));
   });
 
   testWidgets('lembar lainnya', (t) async {
