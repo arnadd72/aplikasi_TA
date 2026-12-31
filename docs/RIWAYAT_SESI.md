@@ -50,7 +50,7 @@ Dokumen ini merangkum percakapan pengembangan SIPADI bersama Claude, supaya peke
   - `main` sama dengan `origin/main` di GitHub (31 Desember 2026).
   - Semua commit atas nama `arnadd72`, tanpa trailer Claude.
   - Isi lama GitHub (commit `708348b`) disimpan di ref lokal `refs/cadangan/aplikasi-ta-lama`.
-- **Tes:** 68 tes lulus dan `flutter analyze` bersih. APK profile berhasil dibangun dan dipasang di HP.
+- **Tes:** 77 tes lulus dan `flutter analyze` bersih. APK profile berhasil dibangun dan dipasang di HP.
 - **Sudah jadi:**
   - Tema dan token desain, font Plus Jakarta Sans, ikon Material Symbols.
   - Format tanggal, luas, cuaca dan sapaan.
@@ -66,17 +66,29 @@ Dokumen ini merangkum percakapan pengembangan SIPADI bersama Claude, supaya peke
   - Tab Lahan, Riwayat, Profil dan layar lain masih "Bagian ini sedang dibuat."
 - **Belum diuji:** HP RAM 2 GB, Android 16, dan navigasi tiga tombol di perangkat asli.
 
+## Sesi 31 Desember 2026, lanjutan: desain periksa, hasil, info penyakit dan Profil
+
+**Status:** sudah di-commit dan di-push ke `main`.
+
+- **Mockup:** S02–S08, S15, S16, S20 dan S21 dirancang ulang. S02 dan S04 mengikuti contoh layar dari pengguna. Isi panduan memakai Tabel 2.2 proposal, dan judul sumber karangan sudah dihapus.
+- **Info penyakit tanpa memeriksa daun:** pengguna meminta panduan dari admin bisa dibaca tanpa memotret daun. Jalurnya menu Penyakit di Beranda. Pengerjaannya dipindah dari rencana 5 ke rencana 2.
+- **Aplikasi:** avatar baru yang tajam, dan avatar beserta nama bisa diketuk untuk membuka Profil. Sudah dipasang dan dicoba di HP. Isi layar Profil di aplikasi masih "Bagian ini sedang dibuat."
+- **Audit tampilan (diperbaiki):** judul "Menu utama" kini dikenali pembaca layar sebagai judul, dan kartu cuaca sebagai tombol.
+- **Audit tampilan (belum diperbaiki):**
+  - Ikon menu Lahan dan Penyakit serta ikon hujan dan angin buram.
+  - Kartu lahan terlihat bisa diketuk tetapi belum membuka apa pun (rencana 3).
+  - Garis tepi tombol dan kolom isian terlalu tipis kontrasnya, sekitar 1,4:1 dari anjuran 3:1.
+  - Teks "Perlu internet dan lokasi" di kartu cuaca berkontras 4,46:1, sedikit di bawah 4,5:1.
+  - Teks navigasi bawah berhenti membesar pada skala 1,3.
+- **Sisa di mockup:** daun gambar CSS masih dipakai di Riwayat, Detail lahan dan admin. Contoh pemeriksaan 15 Desember di sana masih tertulis Blas daun, sedangkan S05 memakai Bercak cokelat.
+
 ## Langkah berikutnya
 
-1. **Rencana 2: deteksi penyakit.**
-   - Model diambil dari `D:\TUGAS AKHIR\sempro1_1\colab\download colab\mobilenetv2_rice_leaf.tflite`.
-   - SHA-256 model: `4063fa01ec9e3c12f27c7dd9ca4cf72bceedfdb78a68316bbdb093e07a648328` (sudah diverifikasi).
-   - Ambil juga `labels.txt` dengan empat kelas: brown_spot, leaf_blast, leaf_blight, normal.
-   - Sebelum mulai, tulis rencananya dulu dengan writing-plans.
+1. **Rencana 2: deteksi penyakit dan info penyakit.** Sudah ditulis di `docs/superpowers/plans/2026-12-31-deteksi-penyakit.md`, disetujui pengguna pada 31 Desember 2026, dan mulai dikerjakan di cabang `deteksi-penyakit`.
 2. **Rencana 3–7**, masing-masing perlu rencana tersendiri:
    - lahan, riwayat dan statistik;
    - pemantauan;
-   - info penyakit, suara (TTS) dan sinkronisasi;
+   - suara (TTS) dan sinkronisasi panduan;
    - cuaca (WeatherAPI);
    - profil, cadangan data dan admin.
 3. **Uji di perangkat.** Bila Android SDK meminta lisensi, jalankan `flutter doctor --android-licenses` secara interaktif.

@@ -36,7 +36,7 @@ Referensi diikuti untuk tata letak, warna, bentuk kartu, ikon 3D dan navigasi. B
 | Menu Utama berisi lima ikon | Empat ikon: Lahan, Penyakit, Cuaca, Lainnya | PRD 0.13 hanya memuat tiga fitur tambahan |
 | Kartu lahan menampilkan tanggal | Kartu lahan menampilkan umur tanaman: "Hari ke-45" | PRD P02 menghitung umur tanaman dari tanggal tanam |
 | Kamera dengan bingkai pindai dan garis bercahaya | Bingkai sudut statis tanpa garis pindai. Tombol rana di tengah, galeri di kiri, panduan foto di kanan | Aplikasi memeriksa satu foto, bukan memindai langsung. Garis pindai memberi kesan palsu |
-| Tombol "Periksa Daun" langsung di layar kamera | Pratinjau dengan "Ganti foto" dan "Ya, periksa daun padi ini" | PRD 3.1: konfirmasi sebelum inferensi |
+| Tombol "Periksa Daun" langsung di layar kamera | Pratinjau dengan "Foto ulang" dan "Periksa daun ini" | PRD 3.1: konfirmasi sebelum inferensi |
 | Hasil dibuka dengan foto sawah | Hasil dibuka dengan foto daun yang diperiksa | Petani perlu memastikan foto yang dinilai. Foto sawah tidak memberi informasi |
 | Tile Skor model, Varietas, Luas lahan | Tile Skor model, Lahan, Umur tanaman. Jika belum ada lahan, tile kedua berisi "Pilih lahan" | Varietas dan luas hanya tersedia jika lahan sudah terhubung |
 | Hasil tanpa tombol simpan | Bilah bawah berisi "Foto ulang" dan "Simpan hasil" | PRD 3.1: hasil disimpan hanya atas pilihan petani |
@@ -147,7 +147,7 @@ Aturan:
   - **Ikon aplikasi (adaptive icon):** malai dan daun menjadi lapisan depan, warna `#F4F9F1` menjadi lapisan belakang. Ikon monokrom Android 13 memakai siluet malai yang sama.
 - **Ikon menu dan avatar (revisi 16 Des 2026, sama persis dengan referensi):** ikon menu beranda dan avatar petani dipotong langsung dari gambar referensi pengguna (`docs/referensi/desain-referensi-1.png`), karena ikon itu tidak ada di library mana pun. Berkasnya ada di `docs/mockup/aset/ref/`:
   - Menu: `menu-lahan` (ikat padi) dan `menu-penyakit` (daun), masing-masing lingkaran 46 dp dengan latar pucat bawaan gambar. "Cuaca" adalah lingkaran `wadahLangit` berisi ilustrasi Fluent `cerah_berawan`. "Lainnya" adalah lingkaran krem `#F6F5EE` berisi ikon Material `more_horiz`.
-  - Avatar: petani bercaping kerucut di lingkaran ungu muda (`avatar.png`), 44 dp di header dan 52 dp di Profil.
+  - Avatar: petani bercaping kerucut di lingkaran ungu muda, 44 dp di header dan 96 dp di Profil. Sejak 31 Desember 2026 memakai gambar vektor buatan sendiri (`avatar.svg`, di aplikasi `avatar.webp` 384 px), bukan potongan referensi. Avatar beserta sapaan bisa diketuk untuk membuka Profil, dengan area sentuh minimal 48 dp.
   - Tile cuaca: `tile-hujan` (payung) dan `tile-angin` (daun) 22 dp.
   - **Penting untuk aplikasi:** potongan ini hanya berukuran sekitar 46 px asli, sehingga akan buram di layar HP (46 dp × 3 = 138 px). Sebelum implementasi, ikon harus dibuat ulang dalam resolusi tinggi dengan gaya yang sama, atau diekspor ulang dari sumber asli gambar referensi.
 - **Ikon cuaca dan ilustrasi lain:** Microsoft Fluent Emoji 3D (MIT, `docs/mockup/aset/fluent/`). Kartu cuaca memakai awan-matahari 76 dp; gambar ini memang sama dengan referensi. Set ini juga dipakai di layar Cuaca, butir pemeliharaan (tunas, tetes air) dan keadaan kosong. Aturannya: ikon selalu ditemani label teks dan disimpan sebagai PNG paling besar 128 px.
@@ -228,7 +228,7 @@ Aturan navigasi:
 - Kembali dari S05 Hasil yang belum disimpan menampilkan dialog "Buang hasil ini?".
 - Setelah Keluar dari admin, tumpukan halaman admin dihapus dan Kembali tidak bisa membuka dasbor (PRD 2, BB06).
 - Navigasi bawah hanya tampil di lima layar akar.
-- Dari tombol kamera, petani mencapai hasil dalam tiga ketukan: rana, "Ya, periksa daun padi ini", hasil tampil.
+- Dari tombol kamera, petani mencapai hasil dalam tiga ketukan: rana, "Periksa daun ini", hasil tampil.
 
 ---
 
@@ -274,7 +274,7 @@ Posisi berikut diukur dari gambar referensi. Layar referensi lebarnya 366 px, ha
 |---|---|---|---|
 | Header foto | 0 | tinggi 380 | Bidang putih bersudut 28 naik ke atas foto mulai 350 |
 | Logo SIPADI | 24 | tanda 38, tulisan setinggi 34 | Di tengah |
-| Avatar dan sapaan | 72 | avatar 44, tinggi baris 46 | Kiri. Penanda "Offline" di kanan bila perlu |
+| Avatar dan sapaan | 72 | avatar 44, tinggi baris 48 | Kiri. Penanda "Offline" di kanan bila perlu |
 | Kartu cuaca | 126 | margin 16, tinggi 122, sudut 14 | Putih 86%, bayangan tipis |
 | Dua tile cuaca | 258 | masing-masing 160 × 86, jarak 8 | Berada penuh di dalam header, 6 dp di atas bidang putih |
 | Judul "Menu utama" | 376 | 20 sp tebal | — |
@@ -299,75 +299,48 @@ Posisi berikut diukur dari gambar referensi. Layar referensi lebarnya 366 px, ha
 5. **Navigasi bawah** dengan tombol kamera.
 
 ### S02 Kamera
-- Pratinjau kamera layar penuh.
-- Bingkai sudut hijau `bingkai` di tengah dengan rasio 3:4.
-- Tombol kembali di kiri atas. Pilih lahan di kanan atas berupa chip putih "Lahan: Sawah Lor ▾", opsional.
-- Kartu putih melayang di atas rana: "Pastikan satu daun padi terlihat jelas dan memenuhi bingkai."
-- Baris bawah: Galeri di kiri (ikon dan label), rana di tengah, "Panduan" di kanan.
-- **Izin kamera ditolak:** layar berganti menjadi keadaan kosong "Izin kamera ditolak" dengan tombol utama "Pilih dari galeri" dan tombol teks "Buka pengaturan" (PRD 5.3).
+Direvisi 31 Desember 2026 mengikuti contoh layar dari pengguna.
+- Pratinjau kamera layar penuh. Bingkai sudut hijau di tengah dengan rasio 3:4.
+- Baris atas: tombol Kembali bulat 48 dp, chip putih lahan "Sawah Lor · IR64" (opsional), dan tombol lampu kilat.
+- Pil gelap di atas bingkai: "Arahkan satu daun ke dalam bingkai".
+- Baris bawah: Galeri, rana 76 dp, dan Panduan.
+- **Izin kamera ditolak:** "Kamera belum diizinkan" dengan tombol utama "Pilih dari galeri" dan tombol teks "Buka pengaturan" (PRD 5.3).
 
 ### S03 Panduan foto (bottom sheet)
-Tiga butir dengan ilustrasi:
-1. "Pilih satu daun."
-2. "Pastikan bagian bercak terlihat."
-3. "Tahan HP sampai foto tajam, hindari bayangan."
-
-Ditutup dengan tombol "Mengerti".
+Tiga kartu bernomor: pilih satu daun, pastikan bagian bercak terlihat, lalu tahan HP sampai foto tajam dan hindari bayangan. Ditutup dengan tombol "Mengerti".
 
 ### S04 Pratinjau dan konfirmasi
-- Foto layar penuh.
-- **Banner mutu** di atas, bila ada masalah: "Foto agak gelap. Cari tempat lebih terang." disertai aksi "Ambil ulang". Banner hanya memperingatkan, tidak memblokir (PRD 3.1).
-- **Kartu melayang:** thumbnail lahan (jika dipilih), nama lahan, dan teks "Pastikan satu daun padi terlihat jelas dan memenuhi bingkai."
-- **Dua tombol bawah:**
-  - "Ganti foto" (tombol putih bergaris).
-  - "Ya, periksa daun padi ini" (tombol utama hijau).
-- **Saat memeriksa:**
-  - Foto langsung pindah ke tempatnya di layar hasil, dan bagian di bawahnya tampil sebagai skeleton layar S05.
-  - Satu tombol nonaktif bertuliskan "Memeriksa daun…" di bawah, untuk mencegah ketukan ganda.
-  - Tombol kembali membatalkan pemeriksaan. Tidak ada progres buatan.
-- **Foto rusak atau kosong:** dialog "Foto tidak terbaca atau kosong. Ambil foto lain." dengan tombol "Ambil foto lain".
+Direvisi 31 Desember 2026 mengikuti contoh layar dari pengguna.
+- Halaman putih dengan bilah atas "Periksa foto daun". Foto berada di dalam kartu, dengan satu baris mutu di bawahnya.
+- **Baris mutu:** "Cahaya cukup · Foto tidak buram". Aplikasi tidak menulis "bercak terlihat jelas" karena hal itu tidak bisa dipastikan. Bila ada masalah, baris berubah menjadi peringatan, misalnya "Foto agak gelap. Cari tempat lebih terang." Peringatan tidak memblokir (PRD 3.1).
+- Baris "Simpan ke lahan (opsional)" dengan aksi "Ganti".
+- Kartu "Sebelum diperiksa, pastikan:" yang memuat "Pastikan satu daun padi terlihat jelas dan memenuhi bingkai."
+- **Tombol bawah:** "Foto ulang" dan "Periksa daun ini".
+- **Saat memeriksa:** foto pindah ke tempatnya di layar hasil, dan bagian di bawahnya tampil sebagai skeleton S05. Satu tombol nonaktif "Memeriksa daun…" mencegah ketukan ganda. Kembali membatalkan pemeriksaan. Tidak ada progres buatan.
+- **Foto rusak atau kosong:** "Foto tidak terbaca atau kosong. Ambil foto lain." tanpa tombol periksa.
 
 ### S05 Hasil (penyakit dikenali)
-- **Kepala:** foto daun yang diperiksa, tinggi 300 dp, dengan tombol kembali dan "Perbesar foto".
-- **Kartu hasil** naik menutupi 24 dp bagian bawah foto:
-  - Chip kondisi.
-  - Nama kondisi "Blas daun" (`judulLayar`).
-  - Chip lahan dan waktu "15 Des 2026, 08.00".
-- **Peringatan tetap** dalam satu baris `isiKecil` dengan ikon info: "Ini dugaan dari foto, bukan diagnosis pasti. Pemeriksaan hanya untuk daun padi."
-- **Hasil pemeriksaan:** tiga tile, yaitu Skor model 92%, Lahan Sawah Lor (IR64), dan Umur tanaman Hari ke-45. Di bawah tile tertulis "Skor menunjukkan keyakinan model terhadap foto ini, bukan tingkat keparahan."
-- **Penanganan:**
-  - Judul bagian dengan tombol "Dengarkan" (ikon speaker dan label) di kanan.
-  - Langkah bernomor dengan tautan sumber.
-- **Bagian yang bisa dibuka-tutup:**
-  - Gejala.
-  - Kemungkinan penyebab. Khusus Hawar Daun ditambah catatan "Penyebab perlu dipastikan di lapangan".
-  - Pencegahan.
-  - Kapan minta bantuan penyuluh.
-  - Pengendalian kimia, hanya bila admin mengisinya. Ditampilkan terpisah dengan sumber resmi, dan tidak masuk daftar centang.
-- **Galeri** contoh gambar kondisi, paling banyak 3.
-- **"Panduan versi 3 · diperbarui 10 Des 2026"** dalam `mikro`.
-- **Bilah aksi bawah (sebelum disimpan):** "Foto ulang" (tombol kedua) dan "Simpan hasil" (tombol utama).
-- **Bilah aksi bawah (sesudah disimpan):** snackbar "Hasil tersimpan" muncul, lalu bilah berganti menjadi "Periksa daun lain" (tombol kedua) dan "Selesai" (tombol utama).
-- **Simpan gagal:** pratinjau tetap tampil dan snackbar "Gagal menyimpan. Coba lagi." disertai aksi "Coba lagi".
+- **Kepala:** foto daun yang diperiksa setinggi 290 dp, dengan tombol Kembali dan "Perbesar foto". Bidang putih bersudut 28 naik menutupinya mulai 252 dp, seperti di Beranda.
+- Chip "Dugaan penyakit", nama kondisi 26 sp, lalu lahan dan waktu.
+- **Tiga tile:** Skor, Varietas, dan Umur. Varietas dan Umur hanya tampil bila lahan dipilih. Di bawahnya: "Skor menunjukkan keyakinan model terhadap foto ini, bukan tingkat keparahan."
+- **Peringatan tetap:** "Ini dugaan dari foto, bukan diagnosis pasti. Pemeriksaan hanya untuk daun padi."
+- **Penanganan:** tombol "Dengarkan" di kanan judul, lalu langkah bernomor dengan sumbernya.
+- **Bagian yang bisa dibuka-tutup:** Pencegahan, Gejala, Kemungkinan penyebab, dan Kapan minta bantuan penyuluh. Pengendalian kimia hanya tampil bila admin mengisinya, terpisah dan dengan sumber resmi.
+- **Digulir:** nama kondisi pindah ke bilah atas.
+- **Bilah aksi:** "Foto ulang" dan "Simpan hasil". Sesudah disimpan, muncul snackbar "Hasil tersimpan" dan bilah menjadi "Periksa lagi" dan "Selesai".
+- **Simpan gagal:** hasil tetap tampil, disertai "Belum tersimpan" dan aksi "Coba lagi".
 
 ### S06 Hasil daun sehat
-- Struktur sama dengan S05, dengan chip hijau "Daun sehat".
-- Bagian Penanganan diganti "Pemeliharaan", yang memuat ciri daun sehat, pemeliharaan dan pencegahan.
-- Bagian penyebab dan pengendalian kimia disembunyikan (PRD 3.2).
+- Struktur sama dengan S05, dengan chip hijau "Tidak tampak gejala" dan nama "Daun sehat".
+- Bagian Penanganan diganti "Pemeliharaan". Penyebab dan pengendalian kimia disembunyikan (PRD 3.2).
 
 ### S07 Belum dapat dikenali (skor di bawah ambang)
-- Foto tetap di atas. Kartu menggunakan warna "Belum dikenali" dengan ilustrasi kaca pembesar.
-- Judul: "Gambar belum dapat dikenali".
-- Isi: "Coba foto ulang satu daun padi dengan lebih jelas."
-- Tiga tips singkat.
-- Satu tombol utama: "Foto ulang".
-- Tidak menampilkan skor besar, rekomendasi, maupun tombol simpan.
-- Tidak menyatakan "bukan daun padi" (PRD 3.1).
+- Judul "Gambar belum dapat dikenali", isi "Coba foto ulang satu daun padi dengan lebih jelas.", tiga tips singkat, dan satu tombol "Foto ulang".
+- Tidak menampilkan skor, rekomendasi, maupun tombol simpan. Tidak menyatakan "bukan daun padi" (PRD 3.1).
 
 ### S08 Model gagal berjalan
-- Kartu galat: "Pemeriksaan gagal dijalankan. Coba lagi."
-- Tombol utama "Coba lagi" dan tombol kedua "Ganti foto".
-- Pesan ini dibedakan dari skor rendah (PRD 5.3).
+- Judul "Pemeriksaan gagal dijalankan", isi "Foto Anda masih ada. Coba lagi, atau ganti dengan foto lain."
+- Tombol "Ganti foto" dan "Coba lagi". Pesan ini dibedakan dari skor rendah (PRD 5.3).
 
 ### S12 Riwayat
 - **Bilah atas:** judul "Riwayat", ikon cari dan menu "Ekspor PDF".
@@ -384,14 +357,15 @@ Ditutup dengan tombol "Mengerti".
 - **Keadaan:** lokasi ditolak (pilih wilayah manual), offline (data berlaku dengan jam), dan kuota habis ("Cuaca belum tersedia. Pemeriksaan daun tetap bisa dipakai.").
 
 ### S15 Info penyakit
-- Kisi 2 × 2 berisi empat kartu: foto referensi pertama, nama kondisi dan satu ciri pembeda. Contoh: "Bercak lonjong dengan tepi cokelat".
-- Di atas kisi ada baris "Panduan diperbarui 10 Des 2026".
+- Dibuka dari menu Penyakit di Beranda, tanpa pemeriksaan dan tanpa internet (PRD P04). Isinya panduan yang sama dengan yang diterbitkan admin.
+- Kalimat pembuka: "Kenali cirinya dan baca cara menanganinya. Tidak perlu memotret daun."
+- Kisi 2 × 2 berisi empat kartu: foto referensi pertama, nama kondisi dan satu ciri pembeda. Menjadi satu kolom pada teks besar.
+- Di bawah kisi: "Panduan diperbarui 10 Des 2026".
 
 ### S16 Detail penyakit
-- Galeri gambar referensi (paling banyak 3) dengan indikator titik.
-- Nama kondisi dan tombol "Dengarkan".
-- Bagian: deskripsi, gejala, penyebab, penanganan, pencegahan, dan pengendalian kimia (hanya bila diisi).
-- **Sumber:** daftar berisi judul, penulis atau lembaga dan tahun, dengan tombol "Buka tautan" yang nonaktif saat offline dan berketerangan "Perlu internet untuk membuka tautan". Identitas sumber tetap terbaca saat offline.
+- Susunan sama dengan S05, tanpa skor dan tombol simpan: foto referensi (paling banyak 3), nama kondisi, tanggal panduan, Gejala, Penanganan, Pencegahan, Kemungkinan penyebab, dan Kapan minta bantuan penyuluh.
+- Hawar Daun selalu disertai catatan "Nama ini menjelaskan gejalanya. Penyebab pastinya perlu diperiksa di sawah."
+- **Sumber:** setiap anjuran membawa nama sumbernya. Ketukan membuka lembar berisi judul, penulis atau lembaga dan tahun, dengan tombol "Buka tautan" yang nonaktif saat offline dan berketerangan "Perlu internet untuk membuka tautan".
 
 ### S17 Lahan
 - Daftar kartu lahan dengan tombol FAB biasa "Tambah lahan" di kanan bawah. Layar ini memakai bilah atas, dan navigasi bawah tetap tampil.
@@ -408,16 +382,14 @@ Ditutup dengan tombol "Mengerti".
 - Tombol utama "Simpan lahan" menempel di bawah dan tetap terjangkau saat keyboard muncul.
 
 ### S20 Profil dan pengaturan
-- **Kartu profil:** avatar, nama panggilan, tombol "Ubah".
-- **Grup "Tampilan":** Ukuran teks (tiga pilihan dengan pratinjau kalimat contoh).
-- **Grup "Suara":** Kecepatan bicara dan tombol "Coba suara". Jika suara lokal belum tersedia: "Suara bahasa Indonesia belum terpasang. Teks tetap bisa dibaca."
-- **Grup "Panduan":**
-  - "Perbarui konten" disertai status "Terakhir berhasil: 15 Des 08.10".
-  - Jika ada pembaruan tertunda: "1 panduan menunggu unduhan".
-- **Grup "Data":**
-  - "Cadangkan data" dengan keterangan "Terakhir: 10 Des 2026 · 4,2 MB".
-  - "Pulihkan data".
-- **Grup "Tentang":** Tentang aplikasi.
+Direvisi 31 Desember 2026.
+- **Kepala:** foto sawah, avatar 96 dp yang menumpang di tepi bidang putih, nama panggilan, "Tersimpan di HP ini saja, tanpa akun", dan tombol "Ubah nama" yang membuka lembar di atas keyboard.
+- Dibuka dari tab Profil atau dengan mengetuk avatar di Beranda. Saat digulir, avatar mengecil ke bilah atas.
+- **Tampilan:** Ukuran teks Normal, Besar, atau Terbesar, dengan kalimat contoh.
+- **Suara:** Kecepatan bicara dan "Coba suara". Jika suara lokal belum tersedia: "Suara bahasa Indonesia belum terpasang. Teks tetap bisa dibaca."
+- **Panduan penyakit:** "Perbarui konten" dengan waktu terakhir berhasil, atau "1 panduan menunggu unduhan".
+- **Data Anda:** "Cadangkan data" dengan tanggal dan ukuran terakhir, serta "Pulihkan data".
+- **Tentang:** Tentang aplikasi.
 
 ### S21 Cadangkan data
 - Dialog privasi dengan teks PRD 5.2 apa adanya. Tombol: "Batal" dan "Lanjutkan".
@@ -596,7 +568,7 @@ Semuanya memakai widget bawaan Flutter, tanpa paket tambahan.
 
   Kata "konten" hanya dipakai di layar admin.
 - Nama kondisi selalu persis: **Bercak cokelat, Blas daun, Hawar Daun, Daun sehat**.
-- Tombol berbentuk kata kerja + benda: "Simpan hasil", "Tambah lahan", "Foto ulang". Jangan "OK" atau "Ya" saja, kecuali "Ya, periksa daun padi ini" yang berasal dari PRD.
+- Tombol berbentuk kata kerja + benda: "Simpan hasil", "Tambah lahan", "Foto ulang". Jangan "OK" atau "Ya" saja.
 - Pesan galat terdiri dari dua bagian: masalahnya, lalu jalan keluarnya. Contoh: "Foto tidak terbaca. Ambil foto lain."
 - Sapa petani dengan netral. Hindari "Pak" atau "Bu" yang mengandaikan jenis kelamin.
 
@@ -648,8 +620,8 @@ Semuanya memakai widget bawaan Flutter, tanpa paket tambahan.
 | Foto beranda (header, lahan, thumbnail) | Sudah ada untuk mockup di `docs/mockup/aset/foto/` | Unsplash dan Wikimedia Commons; sumber di bawah tabel ini. Sebelum masuk APK, unduh ulang dalam ukuran 1080 px |
 | Logo SIPADI | Sudah ada di `docs/mockup/aset/logo/`: `logo-sipadi.svg`, `tanda-sipadi.svg`, `tulisan-sipadi.svg`, `tulisan-sipadi-putih.svg` | Perlu diekspor ke adaptive icon Android (lapisan depan, lapisan belakang dan monokrom) |
 | Splash | Sudah ada di `docs/mockup/aset/splash/`: `langit.webp`, `sawah.webp`, `kabut.webp` | Sudah disalin ke `assets/gambar/splash/` |
-| Gambar referensi 4 kondisi | **Belum ada** | Dari admin atau sumber resmi, paling banyak 3 per kondisi |
-| Konten panduan awal | **Belum ada** | Teks pada mockup hanya contoh dan bukan anjuran agronomis |
+| Gambar referensi 4 kondisi | Satu per kondisi di `docs/mockup/aset/foto/` | Foto blas hanya 163 × 252 piksel, perlu diganti dengan foto berlisensi yang lebih besar |
+| Konten panduan awal | Disusun dari Tabel 2.2 proposal | Sebaiknya dibaca penyuluh sebelum dipakai petani |
 
 **Sumber foto dan ikon.** Atribusi ini ditampilkan di S23 Tentang aplikasi. Unsplash License tidak mewajibkan atribusi, tetapi nama fotografer tetap dicantumkan sebagai sopan santun. Fluent Emoji (MIT) wajib menyertakan teks lisensinya.
 
@@ -660,6 +632,11 @@ Semuanya memakai widget bawaan Flutter, tanpa paket tambahan.
 | `lahan-sawah-lor.webp` | unsplash.com/photos/k5xKNM10CKE | Winston Chen | Unsplash License |
 | `lahan-sawah-kidul.webp` | unsplash.com/photos/gjXJO-hb2U0 | Deepavali Gaind | Unsplash License |
 | `aset/fluent/*.png` | Microsoft Fluent Emoji 3D | Microsoft | MIT |
+| `daun-bercak.webp` | commons.wikimedia.org, "File:Bipolaris oryzae.jpg" | GarryMann | Domain publik |
+| `daun-blas.webp` | commons.wikimedia.org, "File:Rice blast.jpg" | USDA | Domain publik |
+| `daun-hawar.webp` | commons.wikimedia.org, "File:Bacterial blight of rice.jpeg" | Donald Groth, LSU AgCenter, Bugwood.org | CC BY 3.0 US. Wajib menyebut nama dan bahwa foto dipotong |
+| `daun-sehat.webp` | commons.wikimedia.org, "File:Oryza sativa at Kadavoor.jpg" | © 2009 Jee & Rani Nature Photography | CC BY-SA 4.0. Wajib menyebut nama dan bahwa foto dipotong |
+| `aset/ref/avatar.svg` | Gambar sendiri | Pemilik proyek | Bebas dipakai |
 | `aset/ref/*.png` | Potongan dari gambar referensi pengguna | Pengguna | Hanya untuk mockup; untuk aplikasi perlu versi resolusi tinggi |
 
 Referensi dari Dribbble tidak bisa diambil karena situs itu menolak akses otomatis. Flutter Library juga tidak punya template pertanian atau cuaca; satu-satunya yang relevan adalah komponen BottomNavBar gratis.

@@ -347,13 +347,62 @@ section.grp>p{margin:0 0 22px;color:var(--tinta-lembut);font-size:15px}
 .nav .cam{width:48px;height:48px;margin-top:0;box-shadow:0 3px 8px rgba(27,33,29,.28)}
 .nav .cam .ms{font-size:24px;text-shadow:none}
 .nav[style]{box-shadow:none;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;height:auto}
+
+/* pemeriksaan: foto asli, bidang putih bersudut seperti Beranda */
+.foto{background:#5E8C31 url(aset/foto/daun-bercak.webp) 37% 45%/auto 100%;position:absolute}
+.foto.dekat{background-size:auto 480px;background-position:31% 42%}
+.foto.sehat{background:#6E9A3A url(aset/foto/daun-sehat.webp) center 30%/cover}
+.foto.hawar{background:#35562F url(aset/foto/daun-hawar.webp) center/cover}
+.foto.blas{background:#5B6B35 url(aset/foto/daun-blas.webp) center/cover}
+.foto.kartu{position:relative;height:112px;background-size:cover;background-position:center}
+.foto.gelap{filter:brightness(.42)}
+.foto.buram{filter:blur(9px) saturate(.8);inset:-20px!important;height:auto!important}
+.lapis-foto:after{content:"";position:absolute;inset:0 0 auto;height:96px;background:linear-gradient(rgba(27,33,29,.62),transparent)}
+.lapis-foto{position:absolute;left:0;right:0;top:0;height:290px;overflow:hidden}
+.naik{position:absolute;left:0;right:0;top:252px;bottom:0;background:#fff;border-radius:28px 28px 0 0;padding:20px 16px 0;overflow:hidden}
+.bulat{width:48px;height:48px;border-radius:50%;background:#fff;color:var(--tinta);display:flex;align-items:center;justify-content:center;box-shadow:var(--bay-kartu);flex:none}
+.bulat.kaca{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35);color:#fff;box-shadow:none}
+.atas{position:absolute;top:36px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:3}
+.sudut i{position:absolute;width:36px;height:36px;border:0 solid var(--bingkai)}
+.sudut i:nth-child(1){left:0;top:0;border-width:4px 0 0 4px;border-radius:12px 0 0 0}
+.sudut i:nth-child(2){right:0;top:0;border-width:4px 4px 0 0;border-radius:0 12px 0 0}
+.sudut i:nth-child(3){left:0;bottom:0;border-width:0 0 4px 4px;border-radius:0 0 0 12px}
+.sudut i:nth-child(4){right:0;bottom:0;border-width:0 4px 4px 0;border-radius:0 0 12px 0}
+.pil-gelap{background:rgba(27,33,29,.75);color:#fff;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600}
+.dok{position:absolute;left:24px;right:24px;bottom:34px;display:flex;justify-content:space-between;align-items:center;z-index:3;color:#fff}
+.dok>div{width:72px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;font-weight:600}
+.dok .rana{width:76px;height:76px;border-radius:50%;border:4px solid #fff;padding:4px}
+.dok .rana:before{content:"";display:block;width:100%;height:100%;border-radius:50%;background:#fff}
+.butir{display:flex;gap:12px;align-items:flex-start;background:var(--kartu);border-radius:16px;padding:12px}
+.butir .n{width:28px;height:28px;border-radius:50%;background:var(--wadah-primer);color:var(--di-wadah-primer);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;flex:none}
+.bidik{border-radius:16px;overflow:hidden;border:1px solid var(--garis)}
+.bidik .ft{position:relative;height:264px;overflow:hidden}
+.bidik .mutu{display:flex;align-items:center;gap:8px;padding:9px 12px;font-size:13.5px;font-weight:600;line-height:1.35}
+.pilih{display:flex;align-items:center;gap:12px;border:1px solid var(--garis);border-radius:16px;padding:10px 12px;min-height:64px}
+.pilih .th{width:52px;height:44px;border-radius:8px;flex:none}
+.bar .btn.kecil{flex:none;padding:0 22px}
+
+/* profil */
+.pf-atas{position:absolute;left:0;right:0;top:0;height:176px}
+.pf-lembar{position:absolute;left:0;right:0;top:128px;bottom:0;background:#fff;border-radius:28px 28px 0 0;padding:0 16px;overflow:visible}
+.pf-av{display:block;width:96px;height:96px;border-radius:50%;margin:-48px auto 0;box-shadow:0 0 0 4px #fff,0 6px 18px rgba(27,33,29,.18)}
+.pil-ubah{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 16px;border-radius:999px;background:var(--wadah-primer);color:var(--di-wadah-primer);font-weight:700;font-size:15px}
+.grup{background:var(--kartu);border-radius:16px;padding:0 14px}
+.grup .setrow{border-color:#DFE6E0}
+.grup .setrow .ic{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.grup .setrow .ic .ms{color:inherit;font-size:22px}
+.ic.h{background:var(--wadah-primer);color:var(--di-wadah-primer)}.ic.l{background:var(--wadah-langit);color:var(--di-wadah-langit)}.ic.k{background:var(--w-warn);color:var(--k-warn)}.ic.a{background:var(--kartu-tegas);color:var(--tinta-lembut)}
+.grouplb{letter-spacing:0}
+.ke-profil{color:inherit;text-decoration:none;min-height:48px;cursor:pointer}
+.ke-profil img{border-radius:50%;box-shadow:0 0 0 2px #fff,0 2px 6px rgba(27,33,29,.16)}
+.ke-profil:focus-visible{outline:3px solid var(--primer);outline-offset:3px;border-radius:24px}
 </style>
 </head>
 <body>
 <div class="page">
 <header>
   <h1>SIPADI · Mockup UI/UX v1.1</h1>
-  <p>Mockup semua layar sesuai <b>PRD Draf 0.11</b> dan referensi desain pengguna. Aturan lengkap tema, komponen, animasi dan konsistensi ada di <b>docs/DESAIN_UIUX_SIPADI.md</b>. Foto di mockup digambar dengan CSS sebagai pengganti foto asli. Ikon 3D: Microsoft Fluent Emoji (MIT).</p>
+  <p>Mockup semua layar sesuai <b>PRD Draf 0.11</b> dan referensi desain pengguna. Aturan lengkap tema, komponen, animasi dan konsistensi ada di <b>docs/DESAIN_UIUX_SIPADI.md</b>. Foto di mockup digambar dengan CSS sebagai pengganti foto asli. Contoh foto daun: GarryMann (domain publik) dan © 2009 Jee &amp; Rani Nature Photography, Wikimedia Commons, CC BY-SA 4.0 (dipotong). Foto hawar daun: Donald Groth, LSU AgCenter, Bugwood.org, CC BY 3.0 US (dipotong). Foto blas: USDA (domain publik). Ikon 3D: Microsoft Fluent Emoji (MIT).</p>
   <span class="badge-contoh">Semua nama lahan, skor, tanggal dan teks panduan adalah data contoh, bukan hasil uji atau anjuran agronomis.</span>
 </header>
 
@@ -499,7 +548,7 @@ section.grp>p{margin:0 0 22px;color:var(--tinta-lembut);font-size:15px}
   <div class="sb on-photo"><span>08.12</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
   <div class="abs" style="top:24px;left:0;right:0"><div class="brand hdr-txt" style="font-size:22px"><img src="aset/logo/tanda-sipadi.svg" width="38" height="38" alt=""><img src="aset/logo/tulisan-sipadi.svg" height="34" alt="sipadi"></div></div>
   <div class="abs flex ac jb" style="top:72px;left:16px;right:16px;height:46px">
-    <div class="flex ac g10 hdr-txt"><img src="aset/ref/avatar.png" width="44" height="44" alt=""><div><div class="small" style="font-weight:500">Selamat pagi</div><div class="t17">Darto</div></div></div>
+    <a class="flex ac g10 hdr-txt ke-profil" href="#S20" aria-label="Buka profil"><img src="aset/ref/avatar.svg" width="44" height="44" alt=""><div><div class="small" style="font-weight:500">Selamat pagi</div><div class="t17">Darto</div></div></a>
   </div>
   <div class="abs wcard" style="top:126px;left:16px;right:16px;height:122px">
     <span class="chip wloc"><span class="ms s18">location_on</span>Kec. Sukamaju</span>
@@ -541,7 +590,7 @@ section.grp>p{margin:0 0 22px;color:var(--tinta-lembut);font-size:15px}
   <div class="sb on-photo"><span>08.12</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
   <div class="abs" style="top:24px;left:0;right:0"><div class="brand hdr-txt" style="font-size:22px"><img src="aset/logo/tanda-sipadi.svg" width="38" height="38" alt=""><img src="aset/logo/tulisan-sipadi.svg" height="34" alt="sipadi"></div></div>
   <div class="abs flex ac jb" style="top:72px;left:16px;right:16px;height:46px">
-    <div class="flex ac g10 hdr-txt"><img src="aset/ref/avatar.png" width="44" height="44" alt=""><div><div class="small" style="font-weight:500">Selamat pagi</div><div class="t17">Darto</div></div></div>
+    <a class="flex ac g10 hdr-txt ke-profil" href="#S20" aria-label="Buka profil"><img src="aset/ref/avatar.svg" width="44" height="44" alt=""><div><div class="small" style="font-weight:500">Selamat pagi</div><div class="t17">Darto</div></div></a>
   </div>
   <div class="abs wcard" style="top:126px;left:16px;right:16px;height:122px">
     <span class="chip wloc"><span class="ms s18">location_on</span>Kec. Sukamaju</span>
@@ -589,7 +638,7 @@ section.grp>p{margin:0 0 22px;color:var(--tinta-lembut);font-size:15px}
   <div class="sb on-photo"><span>08.12</span><span><span class="ms">signal_cellular_off</span><span class="ms">battery_5_bar</span></span></div>
   <div class="abs" style="top:24px;left:0;right:0"><div class="brand hdr-txt" style="font-size:22px"><img src="aset/logo/tanda-sipadi.svg" width="38" height="38" alt=""><img src="aset/logo/tulisan-sipadi.svg" height="34" alt="sipadi"></div></div>
   <div class="abs flex ac jb" style="top:72px;left:16px;right:16px;height:46px">
-    <div class="flex ac g10 hdr-txt"><img src="aset/ref/avatar.png" width="44" height="44" alt=""><div><div class="small" style="font-weight:500">Selamat pagi</div><div class="t17">Petani</div></div></div><span class="chip wh"><span class="ms s18">cloud_off</span>Offline</span>
+    <a class="flex ac g10 hdr-txt ke-profil" href="#S20" aria-label="Buka profil"><img src="aset/ref/avatar.svg" width="44" height="44" alt=""><div><div class="small" style="font-weight:500">Selamat pagi</div><div class="t17">Petani</div></div></a><span class="chip wh"><span class="ms s18">cloud_off</span>Offline</span>
   </div>
   <div class="abs wcard" style="top:126px;left:16px;right:16px;height:130px">
     <div class="flex ac g12"><img src="aset/fluent/cerah_berawan.png" width="56" height="56" alt=""><div style="flex:1"><div class="t17">Lihat cuaca di sawah Anda</div><div class="small muted">Perlu internet dan lokasi</div></div></div>
@@ -621,81 +670,83 @@ section.grp>p{margin:0 0 22px;color:var(--tinta-lembut);font-size:15px}
 </section>
 
 <!-- ================= PEMERIKSAAN ================= -->
-<section class="grp">
+<section class="grp" id="periksa">
 <h2>2 · Memeriksa daun</h2>
 <p>Kamera → pratinjau dan konfirmasi → memeriksa. Foto tidak pernah hilang dari layar (momen khas).</p>
 <div class="row">
 
 <!-- S02 -->
 <div class="shot">
-<div class="phone" style="background:#000">
-  <div class="leafphoto" style="position:absolute;inset:0"><div class="blade"><i></i><i></i><i></i></div></div>
-  <div class="photo-dark" style="position:absolute;inset:0"></div>
+<div class="phone" style="background:#1B211D">
+  <div class="foto" style="inset:0;background-size:auto 135%;background-position:39.5% 40%"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(rgba(27,33,29,.7),transparent 21%,transparent 66%,rgba(27,33,29,.62) 82%,rgba(27,33,29,.9))"></div>
   <div class="sb on-photo light"><span>08.13</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
-  <div style="position:absolute;top:44px;left:14px;right:14px;display:flex;justify-content:space-between;z-index:3">
-    <div class="backbtn"><span class="ms">arrow_back</span></div>
-    <span class="chip wh" style="height:40px;border-radius:20px;padding:0 14px"><span class="ms s18">location_on</span>Lahan: Sawah Lor<span class="ms s18">expand_more</span></span>
-  </div>
-  <!-- frame -->
-  <div style="position:absolute;left:58px;right:58px;top:150px;height:320px">
-    <i style="position:absolute;left:0;top:0;width:34px;height:34px;border-left:4px solid var(--bingkai);border-top:4px solid var(--bingkai);border-radius:10px 0 0 0"></i>
-    <i style="position:absolute;right:0;top:0;width:34px;height:34px;border-right:4px solid var(--bingkai);border-top:4px solid var(--bingkai);border-radius:0 10px 0 0"></i>
-    <i style="position:absolute;left:0;bottom:0;width:34px;height:34px;border-left:4px solid var(--bingkai);border-bottom:4px solid var(--bingkai);border-radius:0 0 0 10px"></i>
-    <i style="position:absolute;right:0;bottom:0;width:34px;height:34px;border-right:4px solid var(--bingkai);border-bottom:4px solid var(--bingkai);border-radius:0 0 10px 0"></i>
-  </div>
-  <div class="float" style="position:absolute;left:24px;right:24px;bottom:176px;padding:12px 14px;font-size:15px;font-weight:600;text-align:center;z-index:3">Pastikan satu daun padi terlihat jelas dan memenuhi bingkai.</div>
-  <div style="position:absolute;left:0;right:0;bottom:40px;display:flex;justify-content:space-around;align-items:center;z-index:3;color:#fff">
-    <div class="flex col ac g8 small" style="font-weight:600"><span style="width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center"><span class="ms">photo_library</span></span>Galeri</div>
-    <div style="width:80px;height:80px;border-radius:50%;border:4px solid #fff;display:flex;align-items:center;justify-content:center"><div style="width:62px;height:62px;border-radius:50%;background:#fff"></div></div>
-    <div class="flex col ac g8 small" style="font-weight:600"><span style="width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center"><span class="ms">help</span></span>Panduan</div>
-  </div>
+  <div class="atas"><div class="bulat"><span class="ms">arrow_back</span></div><span class="chip" style="height:48px;border-radius:24px;padding:0 14px;background:#fff;box-shadow:var(--bay-kartu);font-size:14px"><span class="ms s18" style="color:var(--primer)">location_on</span>Sawah Lor · IR64<span class="ms s18 muted">expand_more</span></span><div class="bulat"><span class="ms">flash_off</span></div></div>
+  <div style="position:absolute;left:0;right:0;top:126px;text-align:center"><span class="pil-gelap">Arahkan satu daun ke dalam bingkai</span></div>
+  <div class="sudut" style="position:absolute;left:44px;right:44px;top:180px;height:362px"><i></i><i></i><i></i><i></i></div>
+  <div class="dok"><div><span class="bulat kaca"><span class="ms">photo_library</span></span>Galeri</div><div class="rana" role="img" aria-label="Ambil foto daun"></div><div><span class="bulat kaca"><span class="ms">help</span></span>Panduan</div></div>
   <div class="gesture light"></div>
 </div>
-<div class="cap"><b>S02 Kamera</b>Bingkai sudut statis seperti referensi, tanpa garis pindai. Pilihan lahan bersifat opsional. Rana 72 dp.</div>
+<div class="cap"><b>S02 Kamera</b>Tanpa kartu yang menutupi daun. Lahan opsional di tengah atas, lampu kilat di kanan atas, bingkai diam tanpa garis pindai.</div>
 </div>
 
 <!-- S03 -->
 <div class="shot">
-<div class="phone" style="background:#000">
-  <div class="leafphoto" style="position:absolute;inset:0"><div class="blade"><i></i><i></i><i></i></div></div>
+<div class="phone" style="background:#1B211D">
+  <div class="foto" style="inset:0;background-size:auto 135%;background-position:39.5% 40%"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(rgba(27,33,29,.7),transparent 21%,transparent 66%,rgba(27,33,29,.62) 82%,rgba(27,33,29,.9))"></div>
   <div class="sb on-photo light"><span>08.13</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
+  <div class="atas"><div class="bulat"><span class="ms">arrow_back</span></div><span class="chip" style="height:48px;border-radius:24px;padding:0 14px;background:#fff;box-shadow:var(--bay-kartu);font-size:14px"><span class="ms s18" style="color:var(--primer)">location_on</span>Sawah Lor · IR64<span class="ms s18 muted">expand_more</span></span><div class="bulat"><span class="ms">flash_off</span></div></div>
+  <div style="position:absolute;left:0;right:0;top:126px;text-align:center"><span class="pil-gelap">Arahkan satu daun ke dalam bingkai</span></div>
+  <div class="sudut" style="position:absolute;left:44px;right:44px;top:180px;height:362px"><i></i><i></i><i></i><i></i></div>
+  <div class="dok"><div><span class="bulat kaca"><span class="ms">photo_library</span></span>Galeri</div><div class="rana" role="img" aria-label="Ambil foto daun"></div><div><span class="bulat kaca"><span class="ms">help</span></span>Panduan</div></div>
   <div class="scrim"></div>
-  <div class="sheet">
-    <div class="hd"></div>
-    <div style="font-size:22px;font-weight:800">Cara mengambil foto</div>
-    <div class="flex col g12 mt16">
-      <div class="flex g12 ac"><span style="width:56px;height:56px;border-radius:16px;background:var(--kartu);display:flex;align-items:center;justify-content:center;flex:none"><img src="aset/fluent/daun.png" width="36" height="36" alt=""></span><div><div class="t17">1. Pilih satu daun</div><div class="small muted">Jangan beberapa daun sekaligus.</div></div></div>
-      <div class="flex g12 ac"><span style="width:56px;height:56px;border-radius:16px;background:var(--kartu);display:flex;align-items:center;justify-content:center;flex:none"><img src="aset/fluent/kaca_pembesar.png" width="36" height="36" alt=""></span><div><div class="t17">2. Tunjukkan bercaknya</div><div class="small muted">Bagian yang ingin diperiksa harus terlihat.</div></div></div>
-      <div class="flex g12 ac"><span style="width:56px;height:56px;border-radius:16px;background:var(--kartu);display:flex;align-items:center;justify-content:center;flex:none"><img src="aset/fluent/cerah.png" width="36" height="36" alt=""></span><div><div class="t17">3. Cahaya terang, tangan diam</div><div class="small muted">Hindari bayangan dan foto buram.</div></div></div>
-    </div>
-    <div class="btn p mt24">Mengerti</div>
+  <div class="sheet" style="padding-bottom:30px"><div class="hd"></div>
+    <div class="t20" style="margin-bottom:14px">Cara mengambil foto daun</div>
+    <div class="flex col g10"><div class="butir"><span class="n">1</span><div><div class="t17">Pilih satu daun saja</div><div class="muted" style="line-height:1.45;margin-top:2px">Pegang pangkalnya agar tidak goyang tertiup angin.</div></div></div><div class="butir"><span class="n">2</span><div><div class="t17">Tunjukkan bercaknya</div><div class="muted" style="line-height:1.45;margin-top:2px">Letakkan bagian yang sakit di tengah bingkai.</div></div></div><div class="butir"><span class="n">3</span><div><div class="t17">Cari cahaya terang</div><div class="muted" style="line-height:1.45;margin-top:2px">Jangan sampai bayangan tangan menutupi daun.</div></div></div></div>
+    <div class="btn p mt16">Mengerti</div>
   </div>
   <div class="gesture"></div>
 </div>
-<div class="cap"><b>S03 Panduan foto</b>Bottom sheet dari tombol "Panduan". Bisa ditutup dengan geser atau tombol Kembali.</div>
+<div class="cap"><b>S03 Panduan foto</b>Lembar bawah dari tombol "Panduan". Ditutup dengan geser, ketuk di luar, atau tombol Kembali.</div>
 </div>
 
 <!-- S04 -->
 <div class="shot">
-<div class="phone" style="background:#000">
-  <div class="leafphoto" style="position:absolute;inset:0"><div class="blade"><i></i><i></i><i></i></div></div>
-  <div class="photo-dark" style="position:absolute;inset:0"></div>
-  <div class="sb on-photo light"><span>08.13</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
-  <div style="position:absolute;top:44px;left:14px;right:14px;z-index:3">
-    <div class="backbtn"><span class="ms">arrow_back</span></div>
-    <div class="banner warn mt12" style="box-shadow:var(--bay-kartu)"><span class="ms s20">wb_sunny</span><div style="flex:1"><b>Foto agak gelap.</b> Cari tempat lebih terang agar hasil lebih baik.</div></div>
+<div class="phone">
+  <div class="sb "><span>08.13</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
+  <div class="appbar" style="padding-left:8px"><span class="ib"><span class="ms">arrow_back</span></span><h3>Periksa foto daun</h3></div>
+  <div class="body pad">
+    <div class="bidik"><div class="ft"><div class="foto dekat " style="inset:0"></div></div><div class="mutu k-sehat"><span class="ms s18">check_circle</span>Cahaya cukup · Foto tidak buram</div></div>
+    <div class="small muted" style="font-weight:600;margin:14px 0 8px">Simpan ke lahan (opsional)</div>
+    <div class="pilih"><div class="th sawah"></div><div style="flex:1"><div class="t17">Sawah Lor</div><div class="small muted num">IR64 · Hari ke-45</div></div><span class="tbtn">Ganti</span></div>
+    <div class="card mt12" style="padding:12px 14px"><div style="font-size:16px;font-weight:700">Sebelum diperiksa, pastikan:</div>
+      <div class="flex ac g8 mt8 muted"><span class="ms s20" style="color:var(--primer)">eco</span>Hanya satu helai daun padi di foto</div>
+      <div class="flex ac g8 mt8 muted"><span class="ms s20" style="color:var(--primer)">center_focus_strong</span>Bagian yang bergejala tidak buram</div></div>
   </div>
-  <div class="float" style="position:absolute;left:16px;right:16px;bottom:170px;padding:10px;display:flex;gap:12px;align-items:center;z-index:3">
-    <div class="sawah" style="width:84px;height:60px;border-radius:10px;flex:none"></div>
-    <div><div class="t17">Sawah Lor</div><div class="small muted" style="line-height:1.4">Pastikan satu daun padi terlihat jelas dan memenuhi bingkai.</div></div>
-  </div>
-  <div style="position:absolute;left:16px;right:16px;bottom:34px;display:flex;flex-direction:column;gap:10px;z-index:3">
-    <div class="btn p">Ya, periksa daun padi ini</div>
-    <div class="btn wh">Ganti foto</div>
-  </div>
-  <div class="gesture light"></div>
+  <div class="bar"><div class="btn o kecil">Foto ulang</div><div class="btn p">Periksa daun ini</div></div>
+  <div class="gesture"></div>
 </div>
-<div class="cap"><b>S04 Pratinjau dan konfirmasi</b>Tata letak seperti layar 2 referensi. Banner mutu hanya memperingatkan, tidak memblokir. Inferensi baru berjalan setelah konfirmasi (PRD 3.1).</div>
+<div class="cap"><b>S04 Pratinjau dan konfirmasi</b>Baris hijau hanya menilai cahaya dan ketajaman foto, bukan isi daunnya. Model baru berjalan setelah "Periksa daun ini" diketuk (PRD 3.1).</div>
+</div>
+
+<!-- S04 gelap -->
+<div class="shot">
+<div class="phone">
+  <div class="sb "><span>17.52</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
+  <div class="appbar" style="padding-left:8px"><span class="ib"><span class="ms">arrow_back</span></span><h3>Periksa foto daun</h3></div>
+  <div class="body pad">
+    <div class="bidik"><div class="ft"><div class="foto dekat gelap" style="inset:0"></div></div><div class="mutu" style="background:var(--w-warn);color:var(--k-warn)"><span class="ms s18">wb_sunny</span>Foto agak gelap. Coba ulangi di tempat yang lebih terang.</div></div>
+    <div class="small muted" style="font-weight:600;margin:14px 0 8px">Simpan ke lahan (opsional)</div>
+    <div class="pilih"><div class="th sawah"></div><div style="flex:1"><div class="t17">Sawah Lor</div><div class="small muted num">IR64 · Hari ke-45</div></div><span class="tbtn">Ganti</span></div>
+    <div class="card mt12" style="padding:12px 14px"><div style="font-size:16px;font-weight:700">Sebelum diperiksa, pastikan:</div>
+      <div class="flex ac g8 mt8 muted"><span class="ms s20" style="color:var(--primer)">eco</span>Hanya satu helai daun padi di foto</div>
+      <div class="flex ac g8 mt8 muted"><span class="ms s20" style="color:var(--primer)">center_focus_strong</span>Bagian yang bergejala tidak buram</div></div>
+  </div>
+  <div class="bar"><div class="btn o kecil">Foto ulang</div><div class="btn p">Periksa daun ini</div></div>
+  <div class="gesture"></div>
+</div>
+<div class="cap"><b>S04 · Foto kurang baik</b>Peringatan berada tepat di bawah foto dan tidak memblokir. Petani tetap boleh memeriksa.</div>
 </div>
 
 <!-- S04b: disalin dari S05 oleh skrip skeleton -->
@@ -704,15 +755,9 @@ section.grp>p{margin:0 0 22px;color:var(--tinta-lembut);font-size:15px}
 <!-- S02b izin ditolak -->
 <div class="shot">
 <div class="phone">
-  <div class="sb"><span>08.13</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
-  <div class="appbar"><span class="ib"><span class="ms">arrow_back</span></span><h3>Periksa daun</h3></div>
-  <div class="body pad">
-    <div class="empty" style="padding-top:90px">
-      <img src="aset/fluent/kamera.png" alt="">
-      <h5>Izin kamera ditolak</h5>
-      <p>Anda tetap bisa memeriksa daun dengan foto dari galeri.</p>
-    </div>
-  </div>
+  <div class="sb "><span>08.13</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
+  <div class="appbar" style="padding-left:8px"><span class="ib"><span class="ms">arrow_back</span></span><h3>Periksa daun</h3></div>
+  <div class="body pad"><div class="empty" style="padding-top:110px"><img src="aset/fluent/kamera.png" alt="" style="width:96px;height:96px"><h5 style="margin-top:18px">Kamera belum diizinkan</h5><p>Anda tetap bisa memeriksa daun dengan foto dari galeri.</p></div></div>
   <div class="bar stack"><div class="btn p">Pilih dari galeri</div><div class="tbtn" style="justify-content:center">Buka pengaturan</div></div>
   <div class="gesture"></div>
 </div>
@@ -722,156 +767,115 @@ section.grp>p{margin:0 0 22px;color:var(--tinta-lembut);font-size:15px}
 </section>
 
 <!-- ================= HASIL ================= -->
-<section class="grp">
+<section class="grp" id="hasil">
 <h2>3 · Hasil pemeriksaan</h2>
-<p>Tiga keadaan hasil: penyakit dikenali, daun sehat, dan belum dikenali. Hasil disimpan hanya bila petani memilih "Simpan hasil".</p>
+<p>Tiga keadaan hasil: penyakit dikenali, daun sehat, dan belum dikenali. Hasil disimpan hanya bila petani memilih "Simpan hasil". Isi penanganan memakai Tabel 2.2 proposal.</p>
 <div class="row">
 
 <!-- S05 -->
 <div class="shot">
 <div data-layar="S05" class="phone">
-  <div class="leafphoto" style="position:absolute;left:0;right:0;top:0;height:300px"><div class="blade"><i></i><i></i><i></i></div></div>
+  <div class="lapis-foto"><div class="foto dekat " style="inset:0"></div></div>
   <div class="sb on-photo light"><span>08.14</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
-  <div style="position:absolute;top:44px;left:14px;right:14px;display:flex;justify-content:space-between;z-index:3"><div class="backbtn"><span class="ms">arrow_back</span></div><div class="backbtn"><span class="ms">zoom_out_map</span></div></div>
-  <div class="body" style="z-index:2">
-    <div style="margin-top:236px;background:#fff;border-radius:24px 24px 0 0;padding:16px 16px 0;min-height:600px">
-      <div class="float solid" style="margin-top:-46px;padding:14px;border:1px solid var(--garis)">
-        <span class="chip k-blas"><span class="dot"></span>Blas daun</span>
-        <div class="title-lg mt8">Blas daun</div>
-        <div class="flex ac g8 mt8"><span class="chip g">Sawah Lor</span><span class="small muted num">15 Des 2026, 08.14</span></div>
-      </div>
-      <div class="flex g8 mt12 small muted" style="line-height:1.45"><span class="ms s20">info</span><span>Ini dugaan dari foto, bukan diagnosis pasti. Pemeriksaan hanya untuk daun padi.</span></div>
-      <div class="h-sec" style="margin-top:18px">Hasil pemeriksaan</div>
-      <div class="flex g8">
-        <div class="tile"><div class="lb"><img src="aset/fluent/statistik.png" alt="">Skor model</div><div class="v num">92%</div></div>
-        <div class="tile"><div class="lb"><img src="aset/fluent/padi.png" alt="">Lahan</div><div class="v sm">IR64</div></div>
-        <div class="tile"><div class="lb"><img src="aset/fluent/kalender.png" alt="">Umur</div><div class="v sm num">Hari 45</div></div>
-      </div>
+  <div class="atas"><div class="bulat"><span class="ms">arrow_back</span></div><div class="bulat"><span class="ms">zoom_out_map</span></div></div>
+  <div class="body" style="position:static"><div class="naik">
+      <div><span class="chip k-bercak"><span class="dot"></span>Dugaan penyakit</span><div style="font-size:26px;font-weight:800;letter-spacing:-.3px;line-height:1.25;margin-top:8px">Bercak cokelat</div><div class="flex ac small muted num" style="gap:4px;margin-top:4px"><span class="ms s18">location_on</span>Sawah Lor · 15 Des 2026, 08.14</div></div>
+      <div class="flex g8 mt16"><div class="tile"><div class="lb"><img src="aset/fluent/kaca_pembesar.png" alt="">Skor</div><div class="v sm num">92%</div></div><div class="tile"><div class="lb"><img src="aset/fluent/padi.png" alt="">Varietas</div><div class="v sm">IR64</div></div><div class="tile"><div class="lb"><img src="aset/fluent/kalender.png" alt="">Umur</div><div class="v sm num">Hari 45</div></div></div>
       <div class="mikro mt8" style="line-height:1.45">Skor menunjukkan keyakinan model terhadap foto ini, bukan tingkat keparahan.</div>
-      <div class="h-sec">Penanganan <span class="tbtn" style="color:var(--tinta)"><span class="ms">volume_up</span>Dengarkan</span></div>
-    </div>
-  </div>
+      <div class="banner info mt12" style="padding:10px 12px;font-size:13.5px"><span class="ms s20">info</span><span>Ini dugaan dari foto, bukan diagnosis pasti. Pemeriksaan hanya untuk daun padi.</span></div>
+      <div class="h-sec" style="margin-top:12px">Penanganan <span class="tbtn"><span class="ms">volume_up</span>Dengarkan</span></div>
+  </div></div>
   <div class="bar"><div class="btn o">Foto ulang</div><div class="btn p">Simpan hasil</div></div>
   <div class="gesture"></div>
 </div>
-<div class="cap"><b>S05 Hasil · atas</b>Foto daun yang diperiksa menjadi kepala halaman (berpindah dari pratinjau). Tile seperti referensi: Skor model, Lahan, Umur. Bilah bawah berisi Foto ulang dan Simpan hasil.</div>
+<div class="cap"><b>S05 Hasil · atas</b>Foto yang diperiksa menjadi kepala halaman, lalu bidang putih bersudut naik menutupinya, sama seperti Beranda. Nama kondisi cukup sekali.</div>
 </div>
 
 <!-- S05 scroll -->
 <div class="shot">
 <div class="phone">
-  <div class="sb"><span>08.14</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
+  <div class="sb "><span>08.14</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
+  <div class="appbar" style="padding-left:8px;border-bottom:1px solid var(--garis)"><span class="ib"><span class="ms">arrow_back</span></span><h3>Bercak cokelat</h3></div>
   <div class="body pad">
-    <div class="h-sec" style="margin-top:8px">Penanganan <span class="tbtn" style="color:var(--tinta)"><span class="ms">volume_up</span>Dengarkan</span></div>
-    <div class="step"><span class="n">1</span><div><div class="tt">Kurangi pupuk nitrogen</div><div class="dd">Tunda pemupukan urea susulan sampai gejala tidak bertambah.</div><span class="src"><span class="ms s18">menu_book</span>Sumber: Balai Besar Padi, 2023</span></div></div>
-    <div class="step"><span class="n">2</span><div><div class="tt">Atur pengairan</div><div class="dd">Jaga sawah tetap tergenang dangkal, jangan dibiarkan kering.</div><span class="src"><span class="ms s18">menu_book</span>Sumber: Balai Besar Padi, 2023</span></div></div>
-    <div class="step"><span class="n">3</span><div><div class="tt">Bersihkan gulma</div><div class="dd">Gulma di pematang bisa menjadi tempat jamur bertahan.</div><span class="src"><span class="ms s18">menu_book</span>Sumber: Dinas Pertanian, 2024</span></div></div>
-    <div class="acc mt8">Gejala<span class="ms">expand_more</span></div>
-    <div class="acc">Kemungkinan penyebab<span class="ms">expand_more</span></div>
-    <div class="acc">Pencegahan<span class="ms">expand_more</span></div>
-    <div class="acc">Kapan minta bantuan penyuluh<span class="ms">expand_more</span></div>
-    <div class="mikro">Panduan versi 3 · diperbarui 10 Des 2026</div>
+    <div class="h-sec" style="margin:8px 0 0">Penanganan <span class="tbtn"><span class="ms">volume_up</span>Dengarkan</span></div>
+    <div class="step"><span class="n">1</span><div><div class="tt">Sesuaikan pemupukan</div><div class="dd">Periksa kemungkinan kekurangan hara, lalu beri pupuk sesuai anjuran setempat.</div><span class="src"><span class="ms s18">menu_book</span>Jackson, Lucidcentral, 2025</span></div></div>
+    <div class="step"><span class="n">2</span><div><div class="tt">Pantau perubahan gejala</div><div class="dd">Amati lagi daunnya setelah pemupukan diperbaiki.</div><span class="src"><span class="ms s18">menu_book</span>Jackson, Lucidcentral, 2025</span></div></div>
+    <div class="acc" style="border-top:0">Pencegahan<span class="ms">expand_less</span></div>
+    <div class="flex col g8" style="padding-bottom:14px"><div class="flex g10" style="line-height:1.45"><span class="ms s20" style="color:var(--primer);margin-top:1px">check</span><span>Rendam benih di air panas 53–54 °C selama 10–12 menit.</span></div><div class="flex g10" style="line-height:1.45"><span class="ms s20" style="color:var(--primer);margin-top:1px">check</span><span>Gunakan varietas tahan.</span></div><div class="flex g10" style="line-height:1.45"><span class="ms s20" style="color:var(--primer);margin-top:1px">check</span><span>Benamkan atau musnahkan jerami dan singgang setelah panen.</span></div><span class="src"><span class="ms s18">menu_book</span>Jackson, Lucidcentral, 2025</span></div>
+    <div class="acc">Gejala<span class="ms">expand_more</span></div>
   </div>
   <div class="bar"><div class="btn o">Foto ulang</div><div class="btn p">Simpan hasil</div></div>
   <div class="gesture"></div>
 </div>
-<div class="cap"><b>S05 Hasil · digulir</b>Langkah bernomor dengan sumber. Teks langkah hanya contoh.</div>
+<div class="cap"><b>S05 Hasil · digulir</b>Setelah foto tergulir, nama kondisi pindah ke bilah atas. Setiap langkah membawa sumbernya. Pencegahan terbuka sebagai contoh. Di bawahnya masih ada Kemungkinan penyebab dan Kapan minta bantuan penyuluh.</div>
 </div>
 
-<!-- S05c tersimpan -->
+<!-- S05 tersimpan -->
 <div class="shot">
 <div class="phone">
-  <div class="leafphoto" style="position:absolute;left:0;right:0;top:0;height:300px"><div class="blade"><i></i><i></i><i></i></div></div>
+  <div class="lapis-foto"><div class="foto dekat " style="inset:0"></div></div>
   <div class="sb on-photo light"><span>08.15</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
-  <div style="position:absolute;top:44px;left:14px;z-index:3"><div class="backbtn"><span class="ms">arrow_back</span></div></div>
-  <div class="body" style="z-index:2">
-    <div style="margin-top:236px;background:#fff;border-radius:24px 24px 0 0;padding:16px 16px 0;min-height:600px">
-      <div class="float solid" style="margin-top:-46px;padding:14px;border:1px solid var(--garis)">
-        <span class="chip k-blas"><span class="dot"></span>Blas daun</span>
-        <div class="title-lg mt8">Blas daun</div>
-        <div class="flex ac g8 mt8"><span class="chip g">Sawah Lor</span><span class="small muted num">15 Des 2026, 08.14</span></div>
-      </div>
-      <div class="h-sec" style="margin-top:22px">Hasil pemeriksaan</div>
-      <div class="flex g8">
-        <div class="tile"><div class="lb"><img src="aset/fluent/statistik.png" alt="">Skor model</div><div class="v num">92%</div></div>
-        <div class="tile"><div class="lb"><img src="aset/fluent/padi.png" alt="">Lahan</div><div class="v sm">IR64</div></div>
-        <div class="tile"><div class="lb"><img src="aset/fluent/kalender.png" alt="">Umur</div><div class="v sm num">Hari 45</div></div>
-      </div>
-    </div>
-  </div>
+  <div class="atas"><div class="bulat"><span class="ms">arrow_back</span></div><div class="bulat"><span class="ms">zoom_out_map</span></div></div>
+  <div class="body" style="position:static"><div class="naik">
+      <div><span class="chip k-bercak"><span class="dot"></span>Dugaan penyakit</span><div style="font-size:26px;font-weight:800;letter-spacing:-.3px;line-height:1.25;margin-top:8px">Bercak cokelat</div><div class="flex ac small muted num" style="gap:4px;margin-top:4px"><span class="ms s18">location_on</span>Sawah Lor · 15 Des 2026, 08.14</div></div>
+      <div class="flex g8 mt16"><div class="tile"><div class="lb"><img src="aset/fluent/kaca_pembesar.png" alt="">Skor</div><div class="v sm num">92%</div></div><div class="tile"><div class="lb"><img src="aset/fluent/padi.png" alt="">Varietas</div><div class="v sm">IR64</div></div><div class="tile"><div class="lb"><img src="aset/fluent/kalender.png" alt="">Umur</div><div class="v sm num">Hari 45</div></div></div>
+      <div class="mikro mt8" style="line-height:1.45">Skor menunjukkan keyakinan model terhadap foto ini, bukan tingkat keparahan.</div>
+      <div class="banner info mt12" style="padding:10px 12px;font-size:13.5px"><span class="ms s20">info</span><span>Ini dugaan dari foto, bukan diagnosis pasti. Pemeriksaan hanya untuk daun padi.</span></div>
+  </div></div>
   <div class="snack"><span class="flex ac g8"><span class="ms s20" style="color:#9BE09F">check_circle</span>Hasil tersimpan</span><span class="a">Lihat</span></div>
-  <div class="bar"><div class="btn o">Periksa daun lain</div><div class="btn p">Selesai</div></div>
+  <div class="bar"><div class="btn o">Periksa lagi</div><div class="btn p">Selesai</div></div>
   <div class="gesture"></div>
 </div>
-<div class="cap"><b>S05 Hasil · tersimpan</b>Snackbar muncul, lalu bilah aksi berganti menjadi "Periksa daun lain" dan "Selesai" dengan crossfade 200 ms.</div>
+<div class="cap"><b>S05 Hasil · tersimpan</b>Snackbar muncul, lalu bilah aksi berganti menjadi "Periksa lagi" dan "Selesai" dengan crossfade 200 ms.</div>
 </div>
 
 <!-- S06 sehat -->
 <div class="shot">
 <div class="phone">
-  <div class="leafphoto sehat" style="position:absolute;left:0;right:0;top:0;height:300px"><div class="blade"><i></i></div></div>
+  <div class="lapis-foto"><div class="foto dekat sehat" style="inset:0"></div></div>
   <div class="sb on-photo light"><span>08.20</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
-  <div style="position:absolute;top:44px;left:14px;z-index:3"><div class="backbtn"><span class="ms">arrow_back</span></div></div>
-  <div class="body" style="z-index:2">
-    <div style="margin-top:236px;background:#fff;border-radius:24px 24px 0 0;padding:16px 16px 0;min-height:600px">
-      <div class="float solid" style="margin-top:-46px;padding:14px;border:1px solid var(--garis)">
-        <span class="chip k-sehat"><span class="dot"></span>Daun sehat</span>
-        <div class="title-lg mt8">Daun sehat</div>
-        <div class="flex ac g8 mt8"><span class="chip g">Sawah Kidul</span><span class="small muted num">15 Des 2026, 08.20</span></div>
-      </div>
-      <div class="flex g8 mt16">
-        <div class="tile"><div class="lb"><img src="aset/fluent/statistik.png" alt="">Skor model</div><div class="v num">97%</div></div>
-        <div class="tile"><div class="lb"><img src="aset/fluent/padi.png" alt="">Lahan</div><div class="v sm">Ciherang</div></div>
-        <div class="tile"><div class="lb"><img src="aset/fluent/kalender.png" alt="">Umur</div><div class="v sm num">Hari 12</div></div>
-      </div>
-      <div class="h-sec">Pemeliharaan <span class="tbtn" style="color:var(--tinta)"><span class="ms">volume_up</span>Dengarkan</span></div>
-      <div class="check"><img src="aset/fluent/tetes.png" alt=""><div style="flex:1"><div class="t17">Jaga pengairan teratur</div><div class="small muted">Periksa saluran air seminggu sekali.</div></div></div>
-      <div class="check mt8"><img src="aset/fluent/tunas.png" alt=""><div style="flex:1"><div class="t17">Amati daun secara berkala</div><div class="small muted">Periksa lagi bila muncul bercak.</div></div></div>
-    </div>
-  </div>
+  <div class="atas"><div class="bulat"><span class="ms">arrow_back</span></div><div class="bulat"><span class="ms">zoom_out_map</span></div></div>
+  <div class="body" style="position:static"><div class="naik">
+      <div><span class="chip k-sehat"><span class="dot"></span>Tidak tampak gejala</span><div style="font-size:26px;font-weight:800;letter-spacing:-.3px;line-height:1.25;margin-top:8px">Daun sehat</div><div class="flex ac small muted num" style="gap:4px;margin-top:4px"><span class="ms s18">location_on</span>Sawah Kidul · 15 Des 2026, 08.20</div></div>
+      <div class="flex g8 mt16"><div class="tile"><div class="lb"><img src="aset/fluent/kaca_pembesar.png" alt="">Skor</div><div class="v sm num">97%</div></div><div class="tile"><div class="lb"><img src="aset/fluent/padi.png" alt="">Varietas</div><div class="v sm">Ciherang</div></div><div class="tile"><div class="lb"><img src="aset/fluent/kalender.png" alt="">Umur</div><div class="v sm num">Hari 12</div></div></div>
+      <div class="mikro mt8" style="line-height:1.45">Skor menunjukkan keyakinan model terhadap foto ini, bukan tingkat keparahan.</div>
+      <div class="banner info mt12" style="padding:10px 12px;font-size:13.5px"><span class="ms s20">info</span><span>Ini dugaan dari foto, bukan diagnosis pasti. Pemeriksaan hanya untuk daun padi.</span></div>
+      <div class="h-sec" style="margin-top:12px">Pemeliharaan <span class="tbtn"><span class="ms">volume_up</span>Dengarkan</span></div>
+  </div></div>
   <div class="bar"><div class="btn o">Foto ulang</div><div class="btn p">Simpan hasil</div></div>
   <div class="gesture"></div>
 </div>
-<div class="cap"><b>S06 Daun sehat</b>Bagian "Penanganan" diganti "Pemeliharaan". Bagian penyebab dan pengendalian kimia disembunyikan (PRD 3.2).</div>
+<div class="cap"><b>S06 Daun sehat</b>Bagian "Penanganan" diganti "Pemeliharaan", isinya ajakan memantau daun secara berkala. Penyebab dan pengendalian kimia disembunyikan (PRD 3.2).</div>
 </div>
 
-<!-- S07 tidak dikenali -->
+<!-- S07 belum dikenali -->
 <div class="shot">
 <div class="phone">
-  <div class="leafphoto bunga" style="position:absolute;left:0;right:0;top:0;height:300px"><div class="blade"></div></div>
+  <div class="lapis-foto"><div class="foto dekat buram" style="inset:0"></div></div>
   <div class="sb on-photo light"><span>08.22</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
-  <div style="position:absolute;top:44px;left:14px;z-index:3"><div class="backbtn"><span class="ms">arrow_back</span></div></div>
-  <div class="body" style="z-index:2">
-    <div style="margin-top:236px;background:#fff;border-radius:24px 24px 0 0;padding:16px 16px 0;min-height:600px">
-      <div class="float solid" style="margin-top:-46px;padding:16px;border:1px solid var(--garis)">
-        <div class="flex g12 ac"><img src="aset/fluent/kaca_pembesar.png" width="48" height="48" alt=""><div><span class="chip k-ragu"><span class="dot"></span>Belum dikenali</span><div style="font-size:21px;font-weight:800;margin-top:6px;line-height:1.25">Gambar belum dapat dikenali</div></div></div>
-      </div>
-      <p class="p17" style="margin:18px 0 6px">Coba foto ulang satu daun padi dengan lebih jelas.</p>
-      <div class="flex col g10 mt12">
-        <div class="flex g10 ac"><span class="ms" style="color:var(--primer)">check_circle</span><span>Satu daun memenuhi bingkai</span></div>
-        <div class="flex g10 ac"><span class="ms" style="color:var(--primer)">check_circle</span><span>Bercak atau bagian daun terlihat</span></div>
-        <div class="flex g10 ac"><span class="ms" style="color:var(--primer)">check_circle</span><span>Cahaya terang, foto tidak buram</span></div>
-      </div>
-      <div class="tbtn mt12">Lihat cara mengambil foto</div>
-    </div>
-  </div>
+  <div class="atas"><div class="bulat"><span class="ms">arrow_back</span></div></div>
+  <div class="body" style="position:static"><div class="naik">
+      <div class="flex g12 ac"><img src="aset/fluent/kaca_pembesar.png" width="56" height="56" alt=""><div style="font-size:22px;font-weight:800;line-height:1.25">Gambar belum dapat dikenali</div></div>
+      <p class="p17 muted" style="margin:12px 0 16px">Coba foto ulang satu daun padi dengan lebih jelas.</p>
+      <div class="card flex col g12"><div class="flex g10 ac"><span class="ms" style="color:var(--primer)">eco</span>Satu daun memenuhi bingkai</div><div class="flex g10 ac"><span class="ms" style="color:var(--primer)">center_focus_strong</span>Bercak terlihat dan tidak buram</div><div class="flex g10 ac"><span class="ms" style="color:var(--primer)">wb_sunny</span>Cahaya terang, tanpa bayangan</div></div>
+      <div class="tbtn mt8">Lihat cara mengambil foto</div>
+  </div></div>
   <div class="bar"><div class="btn p">Foto ulang</div></div>
   <div class="gesture"></div>
 </div>
-<div class="cap"><b>S07 Belum dikenali</b>Skor di bawah ambang (contoh: foto bunga). Tanpa rekomendasi, skor besar, maupun tombol simpan. Aplikasi tidak menyatakan "bukan daun padi" (PRD 3.1).</div>
+<div class="cap"><b>S07 Belum dikenali</b>Skor di bawah ambang. Tanpa rekomendasi, skor, maupun tombol simpan. Aplikasi tidak menyatakan "bukan daun padi" (PRD 3.1).</div>
 </div>
 
 <!-- S08 gagal -->
 <div class="shot">
 <div class="phone">
-  <div class="leafphoto" style="position:absolute;left:0;right:0;top:0;height:300px"><div class="blade"><i></i><i></i></div></div>
+  <div class="lapis-foto"><div class="foto dekat " style="inset:0"></div></div>
   <div class="sb on-photo light"><span>08.24</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
-  <div style="position:absolute;top:44px;left:14px;z-index:3"><div class="backbtn"><span class="ms">arrow_back</span></div></div>
-  <div class="body" style="z-index:2">
-    <div style="margin-top:236px;background:#fff;border-radius:24px 24px 0 0;padding:16px 16px 0;min-height:600px">
-      <div class="banner err"><span class="ms s20">error</span><div><b>Pemeriksaan gagal dijalankan.</b><br>Coba lagi. Foto Anda masih ada.</div></div>
-    </div>
-  </div>
+  <div class="atas"><div class="bulat"><span class="ms">arrow_back</span></div></div>
+  <div class="body" style="position:static"><div class="naik">
+      <div class="flex g12 ac"><span style="width:56px;height:56px;border-radius:50%;background:#FCE8E6;color:var(--galat);display:flex;align-items:center;justify-content:center;flex:none"><span class="ms" style="font-size:30px">error</span></span><div style="font-size:22px;font-weight:800;line-height:1.25">Pemeriksaan gagal dijalankan</div></div>
+      <p class="p17 muted" style="margin:12px 0 0">Foto Anda masih ada. Coba lagi, atau ganti dengan foto lain.</p>
+  </div></div>
   <div class="bar"><div class="btn o">Ganti foto</div><div class="btn p">Coba lagi</div></div>
   <div class="gesture"></div>
 </div>
@@ -952,49 +956,83 @@ section.grp>p{margin:0 0 22px;color:var(--tinta-lembut);font-size:15px}
 <!-- S15 info -->
 <div class="shot">
 <div data-layar="S15" class="phone">
-  <div class="sb"><span>09.10</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
+  <div class="sb "><span>09.10</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
   <div class="appbar"><span class="ib"><span class="ms">arrow_back</span></span><h3>Info penyakit</h3></div>
   <div class="body pad">
-    <div class="mikro">Panduan diperbarui 10 Des 2026</div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
-      <div class="card" style="padding:0;overflow:hidden"><div class="leafphoto" style="height:110px"><div class="blade"><i></i><i></i></div></div><div style="padding:10px 12px 14px"><span class="chip k-bercak" style="height:22px;font-size:12px"><span class="dot"></span>Penyakit</span><div class="t17 mt4">Bercak cokelat</div><div class="small muted" style="line-height:1.4">Bercak bulat cokelat, tengah keabuan</div></div></div>
-      <div class="card" style="padding:0;overflow:hidden"><div class="leafphoto" style="height:110px"><div class="blade"><i></i><i></i><i></i></div></div><div style="padding:10px 12px 14px"><span class="chip k-blas" style="height:22px;font-size:12px"><span class="dot"></span>Penyakit</span><div class="t17 mt4">Blas daun</div><div class="small muted" style="line-height:1.4">Bercak belah ketupat, ujung runcing</div></div></div>
-      <div class="card" style="padding:0;overflow:hidden"><div class="leafphoto" style="height:110px;filter:sepia(.35)"><div class="blade"><i></i></div></div><div style="padding:10px 12px 14px"><span class="chip k-hawar" style="height:22px;font-size:12px"><span class="dot"></span>Penyakit</span><div class="t17 mt4">Hawar Daun</div><div class="small muted" style="line-height:1.4">Mengering dari tepi daun</div></div></div>
-      <div class="card" style="padding:0;overflow:hidden"><div class="leafphoto sehat" style="height:110px"><div class="blade"></div></div><div style="padding:10px 12px 14px"><span class="chip k-sehat" style="height:22px;font-size:12px"><span class="dot"></span>Sehat</span><div class="t17 mt4">Daun sehat</div><div class="small muted" style="line-height:1.4">Hijau merata, tanpa bercak</div></div></div>
+    <p style="margin:0;line-height:1.45">Kenali cirinya dan baca cara menanganinya. Tidak perlu memotret daun.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px">
+      <div class="card" style="padding:0;overflow:hidden"><div class="foto kartu " role="img" aria-label="Contoh foto Bercak cokelat"></div><div style="padding:10px 12px 14px"><div class="t17">Bercak cokelat</div><div class="small muted" style="line-height:1.4;margin-top:2px">Bercak cokelat, tengahnya abu-abu</div></div></div>
+      <div class="card" style="padding:0;overflow:hidden"><div class="foto kartu blas" role="img" aria-label="Contoh foto Blas daun"></div><div style="padding:10px 12px 14px"><div class="t17">Blas daun</div><div class="small muted" style="line-height:1.4;margin-top:2px">Bercak berbentuk belah ketupat</div></div></div>
+      <div class="card" style="padding:0;overflow:hidden"><div class="foto kartu hawar" role="img" aria-label="Contoh foto Hawar Daun"></div><div style="padding:10px 12px 14px"><div class="t17">Hawar Daun</div><div class="small muted" style="line-height:1.4;margin-top:2px">Mengering dari ujung dan tepi daun</div></div></div>
+      <div class="card" style="padding:0;overflow:hidden"><div class="foto kartu sehat" role="img" aria-label="Contoh foto Daun sehat"></div><div style="padding:10px 12px 14px"><div class="t17">Daun sehat</div><div class="small muted" style="line-height:1.4;margin-top:2px">Untuk pembanding, tanpa gejala</div></div></div>
     </div>
+    <div class="mikro mt16">Panduan diperbarui 10 Des 2026</div>
   </div>
   <div class="gesture"></div>
 </div>
-<div class="cap"><b>S15 Info penyakit</b>Empat kondisi dalam kisi 2 × 2. Bisa dibuka tanpa pemeriksaan (PRD P04).</div>
+<div class="cap"><b>S15 Info penyakit</b>Dibuka dari menu Penyakit di Beranda, tanpa pemeriksaan dan tanpa internet (PRD P04). Isinya sama dengan panduan yang diterbitkan admin.</div>
 </div>
 
-<!-- S16 detail + sumber sheet -->
+<!-- S16 detail -->
 <div class="shot">
 <div class="phone">
-  <div class="leafphoto" style="position:absolute;left:0;right:0;top:0;height:250px"><div class="blade"><i></i><i></i><i></i></div></div>
+  <div class="lapis-foto"><div class="foto hawar" style="inset:0"></div></div>
+  <div class="sb on-photo light"><span>09.11</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
+  <div class="atas"><div class="bulat"><span class="ms">arrow_back</span></div><div class="bulat"><span class="ms">zoom_out_map</span></div></div>
+  <div class="body" style="position:static"><div class="naik">
+      <div style="font-size:26px;font-weight:800;letter-spacing:-.3px;line-height:1.25">Hawar Daun</div>
+      <div class="small muted num mt4">Panduan diperbarui 10 Des 2026</div>
+      <div class="banner info mt12" style="padding:10px 12px;font-size:13.5px"><span class="ms s20">info</span><span>Nama ini menjelaskan gejalanya. Penyebab pastinya perlu diperiksa di sawah.</span></div>
+      <div class="h-sec" style="margin-top:14px">Gejala <span class="tbtn"><span class="ms">volume_up</span>Dengarkan</span></div>
+      <p style="margin:0;line-height:1.5">Mula-mula muncul garis kekuningan seperti basah dari ujung daun, dengan tepi bergelombang. Lama-lama daun menjadi putih keabu-abuan.</p>
+  </div></div>
+  <div class="gesture"></div>
+</div>
+<div class="cap"><b>S16 Detail penyakit · atas</b>Susunannya sama dengan hasil pemeriksaan, tetapi tanpa skor dan tombol simpan. Foto referensi paling banyak tiga dan bisa digeser.</div>
+</div>
+
+<div class="shot">
+<div class="phone">
+  <div class="sb "><span>09.11</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
+  <div class="appbar" style="padding-left:8px;border-bottom:1px solid var(--garis)"><span class="ib"><span class="ms">arrow_back</span></span><h3>Hawar Daun</h3></div>
+  <div class="body pad">
+    <div class="h-sec" style="margin:8px 0 0">Penanganan <span class="tbtn"><span class="ms">volume_up</span>Dengarkan</span></div>
+    <div class="step"><span class="n">1</span><div><div class="tt">Pastikan penyebabnya</div><div class="dd">Minta penyuluh (PPL) atau petugas POPT memeriksa langsung di sawah.</div><span class="src"><span class="ms s18">menu_book</span>PhilRice, Rice bacterial blight</span></div></div>
+    <div class="step"><span class="n">2</span><div><div class="tt">Perbaiki drainase</div><div class="dd">Jangan menambah pupuk nitrogen berlebihan.</div><span class="src"><span class="ms s18">menu_book</span>PhilRice, Rice bacterial blight</span></div></div>
+    <div class="acc" style="border-top:0">Pencegahan<span class="ms">expand_less</span></div>
+    <div class="flex col g8" style="padding-bottom:14px"><span class="small muted">Bila sudah dipastikan hawar daun bakteri:</span><div class="flex g10" style="line-height:1.45"><span class="ms s20" style="color:var(--primer);margin-top:1px">check</span><span>Gunakan varietas tahan.</span></div><div class="flex g10" style="line-height:1.45"><span class="ms s20" style="color:var(--primer);margin-top:1px">check</span><span>Atur pemupukan dan jarak tanam.</span></div><div class="flex g10" style="line-height:1.45"><span class="ms s20" style="color:var(--primer);margin-top:1px">check</span><span>Bersihkan gulma dan sisa tanaman.</span></div><div class="flex g10" style="line-height:1.45"><span class="ms s20" style="color:var(--primer);margin-top:1px">check</span><span>Kelola pengairan.</span></div><span class="src"><span class="ms s18">menu_book</span>PhilRice, Rice bacterial blight</span></div>
+    <div class="acc">Kemungkinan penyebab<span class="ms">expand_more</span></div>
+  </div>
+  <div class="gesture"></div>
+</div>
+<div class="cap"><b>S16 Detail penyakit · digulir</b>Setiap anjuran membawa sumbernya. Pengendalian kimia hanya muncul bila admin mengisinya lengkap dengan sumber resmi.</div>
+</div>
+
+<!-- S16 sumber -->
+<div class="shot">
+<div class="phone">
+  <div class="lapis-foto"><div class="foto hawar" style="inset:0"></div></div>
   <div class="sb on-photo light"><span>09.11</span><span><span class="ms">signal_cellular_off</span><span class="ms">battery_5_bar</span></span></div>
-  <div style="position:absolute;top:44px;left:14px;z-index:3"><div class="backbtn"><span class="ms">arrow_back</span></div></div>
-  <div style="position:absolute;top:222px;left:0;right:0;display:flex;justify-content:center;gap:6px;z-index:3"><i style="width:8px;height:8px;border-radius:4px;background:#fff"></i><i style="width:8px;height:8px;border-radius:4px;background:rgba(255,255,255,.5)"></i><i style="width:8px;height:8px;border-radius:4px;background:rgba(255,255,255,.5)"></i></div>
-  <div class="body" style="z-index:2"><div style="margin-top:236px;background:#fff;border-radius:24px 24px 0 0;padding:18px 16px">
-    <div class="flex jb ac"><div class="title-lg">Blas daun</div><span class="tbtn" style="color:var(--tinta)"><span class="ms">volume_up</span>Dengarkan</span></div>
-    <p class="p17 muted" style="margin:6px 0 0">Penyakit jamur yang menyerang daun, ditandai bercak berbentuk belah ketupat.</p>
+  <div class="atas"><div class="bulat"><span class="ms">arrow_back</span></div><div class="bulat"><span class="ms">zoom_out_map</span></div></div>
+  <div class="body" style="position:static"><div class="naik">
+      <div style="font-size:26px;font-weight:800;letter-spacing:-.3px;line-height:1.25">Hawar Daun</div>
+      <div class="small muted num mt4">Panduan diperbarui 10 Des 2026</div>
+      <div class="banner info mt12" style="padding:10px 12px;font-size:13.5px"><span class="ms s20">info</span><span>Nama ini menjelaskan gejalanya. Penyebab pastinya perlu diperiksa di sawah.</span></div>
+      <div class="h-sec" style="margin-top:14px">Gejala <span class="tbtn"><span class="ms">volume_up</span>Dengarkan</span></div>
+      <p style="margin:0;line-height:1.5">Mula-mula muncul garis kekuningan seperti basah dari ujung daun, dengan tepi bergelombang. Lama-lama daun menjadi putih keabu-abuan.</p>
   </div></div>
   <div class="scrim"></div>
   <div class="sheet">
     <div class="hd"></div>
     <div style="font-size:20px;font-weight:800">Sumber</div>
-    <div class="mt16" style="border-bottom:1px solid var(--garis);padding-bottom:14px">
-      <div class="t17">Pedoman Pengendalian Penyakit Blas</div>
-      <div class="small muted mt4">Balai Besar Penelitian Tanaman Padi · 2023</div>
-      <div class="btn o mt12 dis" style="height:48px"><span class="ms s20">open_in_new</span>Buka tautan</div>
-      <div class="small muted mt8 flex g8 ac"><span class="ms s18">cloud_off</span>Perlu internet untuk membuka tautan</div>
-    </div>
-    <div class="mt12"><div class="t17">Rekomendasi Pemupukan Padi Sawah</div><div class="small muted mt4">Dinas Pertanian Kabupaten · 2024</div></div>
-    <div class="mikro mt12">Contoh sumber untuk mockup.</div>
+    <div class="t17 mt16">Rice bacterial blight</div>
+    <div class="small muted mt4">PhilRice · lembar informasi, tanpa tahun</div>
+    <div class="btn o mt12 dis" style="height:48px"><span class="ms s20">open_in_new</span>Buka tautan</div>
+    <div class="small muted mt8 flex g8 ac"><span class="ms s18">cloud_off</span>Perlu internet untuk membuka tautan</div>
   </div>
   <div class="gesture"></div>
 </div>
-<div class="cap"><b>S16 Detail penyakit · lembar sumber</b>Identitas sumber terbaca saat offline. Tautan dinonaktifkan dengan keterangan di dekat tombolnya.</div>
+<div class="cap"><b>S16 Lembar sumber</b>Muncul saat nama sumber diketuk. Identitas sumber terbaca saat offline, tautannya dinonaktifkan dengan keterangan.</div>
 </div>
 
 <!-- S14 cuaca -->
@@ -1093,21 +1131,15 @@ section.grp>p{margin:0 0 22px;color:var(--tinta-lembut);font-size:15px}
 
 <!-- S20 -->
 <div class="shot">
-<div class="phone">
-  <div class="sb"><span>09.20</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
-  <div class="appbar" style="padding-left:16px"><h3>Profil</h3></div>
-  <div class="body pad">
-    <div class="card flex ac g12"><img src="aset/ref/avatar.png" width="52" height="52" alt="" style="border-radius:50%"><div style="flex:1"><div class="t17">Darto</div><div class="small muted">Profil di HP ini saja</div></div><span class="tbtn">Ubah</span></div>
+<div class="phone" id="S20">
+  <div class="sky pf-atas"></div>
+  <div class="sb on-photo"><span>09.20</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
+  <div class="pf-lembar"><img class="pf-av" src="aset/ref/avatar.svg" alt="">
+    <div style="text-align:center"><div style="font-size:24px;font-weight:800;margin-top:10px">Darto</div><div class="small muted mt4">Tersimpan di HP ini saja, tanpa akun</div><span class="pil-ubah mt12"><span class="ms s20">edit</span>Ubah nama</span></div>
     <div class="grouplb">Tampilan</div>
-    <div class="small" style="font-weight:600;margin:6px 0 8px">Ukuran teks</div>
-    <div class="seg"><div>Normal</div><div class="on">Besar</div><div>Sangat besar</div></div>
-    <div class="grouplb">Panduan</div>
-    <div class="setrow"><span class="ms">sync</span><div class="tx"><b>Perbarui konten</b><span>Terakhir berhasil: 15 Des 08.10</span></div><span class="ms">chevron_right</span></div>
-    <div class="setrow"><span class="ms">record_voice_over</span><div class="tx"><b>Suara</b><span>Kecepatan sedang</span></div><span class="ms">chevron_right</span></div>
-    <div class="grouplb">Data</div>
-    <div class="setrow"><span class="ms">backup</span><div class="tx"><b>Cadangkan data</b><span>Terakhir: 10 Des 2026 · 4,2 MB</span></div><span class="ms">chevron_right</span></div>
-    <div class="setrow"><span class="ms">settings_backup_restore</span><div class="tx"><b>Pulihkan data</b><span>Dari berkas ZIP SIPADI</span></div><span class="ms">chevron_right</span></div>
-    <div class="setrow"><span class="ms">info</span><div class="tx"><b>Tentang aplikasi</b></div><span class="ms">chevron_right</span></div>
+    <div class="grup" style="padding:14px"><div style="font-size:16px;font-weight:600;margin-bottom:10px">Ukuran teks</div><div class="seg"><div style="height:48px">Normal</div><div class="on" style="height:48px">Besar</div><div style="height:48px">Terbesar</div></div><div style="font-size:18px;line-height:1.45;margin-top:12px">Contoh: periksa daun padi pagi ini.</div></div>
+    <div class="grouplb">Suara</div>
+    <div class="grup" style="padding:14px"><div class="flex ac jb" style="margin:-6px 0 4px"><div style="font-size:16px;font-weight:600">Kecepatan bicara</div><span class="tbtn"><span class="ms">volume_up</span>Coba suara</span></div><div class="seg"><div style="height:48px">Pelan</div><div class="on" style="height:48px">Sedang</div><div style="height:48px">Cepat</div></div></div>
   </div>
   <div class="nav">
     <div><span class="pill"><span class="ms">home</span></span>Beranda</div>
@@ -1118,16 +1150,64 @@ section.grp>p{margin:0 0 22px;color:var(--tinta-lembut);font-size:15px}
   </div>
   <div class="gesture"></div>
 </div>
-<div class="cap"><b>S20 Profil dan pengaturan</b>Ukuran teks tiga tingkat, dikalikan dengan skala sistem dan dibatasi paling tinggi 2,0. Status sinkronisasi tertulis di bawah "Perbarui konten".</div>
+<div class="cap"><b>S20 Profil · atas</b>Dibuka dari tab Profil atau dengan mengetuk avatar di Beranda. Foto sawah hanya di atas, bidang putihnya sama dengan Beranda. Ukuran teks langsung terlihat pada kalimat contoh.</div>
+</div>
+
+<!-- S20 digulir -->
+<div class="shot">
+<div class="phone">
+  <div class="sb "><span>09.20</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
+  <div class="appbar" style="padding-left:16px;gap:10px"><img src="aset/ref/avatar.svg" width="36" height="36" alt="" style="border-radius:50%"><h3>Darto</h3></div>
+  <div class="body pad">
+    <div class="grouplb" style="margin-top:6px">Suara</div>
+    <div class="grup" style="padding:14px"><div class="flex ac jb" style="margin:-6px 0 4px"><div style="font-size:16px;font-weight:600">Kecepatan bicara</div><span class="tbtn"><span class="ms">volume_up</span>Coba suara</span></div><div class="seg"><div style="height:48px">Pelan</div><div class="on" style="height:48px">Sedang</div><div style="height:48px">Cepat</div></div></div>
+    <div class="grouplb">Panduan penyakit</div>
+    <div class="grup"><div class="setrow"><span class="ic l"><span class="ms">sync</span></span><div class="tx"><b>Perbarui konten</b><span class="num">Terakhir berhasil: 15 Des, 08.10</span></div><span class="ms">chevron_right</span></div></div>
+    <div class="grouplb">Data Anda</div>
+    <div class="grup"><div class="setrow"><span class="ic h"><span class="ms">backup</span></span><div class="tx"><b>Cadangkan data</b><span class="num">Terakhir: 10 Des 2026 · 4,2 MB</span></div><span class="ms">chevron_right</span></div><div class="setrow"><span class="ic k"><span class="ms">settings_backup_restore</span></span><div class="tx"><b>Pulihkan data</b><span class="num">Dari berkas ZIP SIPADI</span></div><span class="ms">chevron_right</span></div></div>
+    <div class="grup mt12"><div class="setrow"><span class="ic a"><span class="ms">info</span></span><div class="tx"><b>Tentang aplikasi</b><span class="num">Versi, sumber data dan lisensi</span></div><span class="ms">chevron_right</span></div></div>
+  </div>
+  <div class="nav">
+    <div><span class="pill"><span class="ms">home</span></span>Beranda</div>
+    <div><span class="pill"><span class="ms">map</span></span>Lahan</div>
+    <div><span class="cam"><span class="ms">photo_camera</span></span></div>
+    <div><span class="pill"><span class="ms">history</span></span>Riwayat</div>
+    <div class="on"><span class="pill"><span class="ms f">person</span></span>Profil</div>
+  </div>
+  <div class="gesture"></div>
+</div>
+<div class="cap"><b>S20 Profil · digulir</b>Avatar mengecil ke bilah atas. Pengaturan dikelompokkan dalam kartu: suara, panduan penyakit, data, dan tentang.</div>
+</div>
+
+<!-- S20 ubah nama -->
+<div class="shot">
+<div class="phone">
+  <div class="sky pf-atas"></div>
+  <div class="sb on-photo"><span>09.20</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
+  <div class="pf-lembar"><img class="pf-av" src="aset/ref/avatar.svg" alt="">
+    <div style="text-align:center"><div style="font-size:24px;font-weight:800;margin-top:10px">Darto</div><div class="small muted mt4">Tersimpan di HP ini saja, tanpa akun</div><span class="pil-ubah mt12"><span class="ms s20">edit</span>Ubah nama</span></div>
+    <div class="grouplb">Tampilan</div>
+    <div class="grup" style="padding:14px"><div style="font-size:16px;font-weight:600;margin-bottom:10px">Ukuran teks</div><div class="seg"><div style="height:48px">Normal</div><div class="on" style="height:48px">Besar</div><div style="height:48px">Terbesar</div></div><div style="font-size:18px;line-height:1.45;margin-top:12px">Contoh: periksa daun padi pagi ini.</div></div>
+  </div>
+  <div class="scrim"></div>
+  <div class="sheet" style="bottom:236px;padding-bottom:20px"><div class="hd"></div><div class="t20">Ubah nama panggilan</div>
+    <div class="field" style="margin:14px 0 16px"><label>Nama panggilan</label><div class="input" style="border:2px solid var(--primer)">Darto<span style="width:2px;height:24px;background:var(--primer);margin-left:-4px"></span></div><div class="small muted mt8">Dipakai untuk sapaan di Beranda. Boleh dikosongkan.</div></div>
+    <div class="flex g10"><div class="btn o" style="flex:1">Batal</div><div class="btn p" style="flex:1">Simpan</div></div></div>
+  <div style="position:absolute;left:0;right:0;bottom:0;height:236px;background:#DDE3DE;z-index:42;display:flex;align-items:center;justify-content:center" class="muted small">Papan ketik HP</div>
+  <div class="gesture" style="z-index:43"></div>
+</div>
+<div class="cap"><b>S20 · Ubah nama</b>Lembar bawah naik di atas papan ketik. Nama kosong kembali menjadi "Petani".</div>
 </div>
 
 <!-- S21 cadangkan -->
 <div class="shot">
 <div class="phone">
-  <div class="sb"><span>09.22</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
-  <div class="appbar" style="padding-left:16px"><h3>Profil</h3></div>
-  <div class="body pad">
-    <div class="card flex ac g12"><img src="aset/ref/avatar.png" width="52" height="52" alt="" style="border-radius:50%"><div style="flex:1"><div class="t17">Darto</div></div></div>
+  <div class="sky pf-atas"></div>
+  <div class="sb on-photo"><span>09.20</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
+  <div class="pf-lembar"><img class="pf-av" src="aset/ref/avatar.svg" alt="">
+    <div style="text-align:center"><div style="font-size:24px;font-weight:800;margin-top:10px">Darto</div><div class="small muted mt4">Tersimpan di HP ini saja, tanpa akun</div><span class="pil-ubah mt12"><span class="ms s20">edit</span>Ubah nama</span></div>
+    <div class="grouplb">Tampilan</div>
+    <div class="grup" style="padding:14px"><div style="font-size:16px;font-weight:600;margin-bottom:10px">Ukuran teks</div><div class="seg"><div style="height:48px">Normal</div><div class="on" style="height:48px">Besar</div><div style="height:48px">Terbesar</div></div><div style="font-size:18px;line-height:1.45;margin-top:12px">Contoh: periksa daun padi pagi ini.</div></div>
   </div>
   <div class="scrim"></div>
   <div class="dialog">
@@ -1173,7 +1253,7 @@ section.grp>p{margin:0 0 22px;color:var(--tinta-lembut);font-size:15px}
     <div class="muted mt4">Sistem Identifikasi Penyakit Padi</div>
     <div class="card mt24" style="text-align:left"><div class="setrow" style="border:0;min-height:48px"><div class="tx"><b>Versi</b><span class="num">1.0.0 · model 4063fa01</span></div></div></div>
     <p class="small muted mt16" style="line-height:1.55;text-align:left">Tugas akhir: Sistem Deteksi Penyakit Padi Menggunakan MobileNetV2 dengan Rekomendasi Penanganan Berbasis Mobile.</p>
-    <p class="mikro" style="line-height:1.55;text-align:left">Foto pembuka: RahmadHimawan Photography, Wikimedia Commons, CC BY-SA 4.0 (diolah). Ikon 3D: Microsoft Fluent Emoji (MIT). Cuaca: WeatherAPI.com. Font: Plus Jakarta Sans (OFL).</p>
+    <p class="mikro" style="line-height:1.55;text-align:left">Foto pembuka: RahmadHimawan Photography, Wikimedia Commons, CC BY-SA 4.0 (diolah). Contoh foto daun: GarryMann (domain publik) dan © 2009 Jee &amp; Rani Nature Photography, Wikimedia Commons, CC BY-SA 4.0 (dipotong). Foto hawar daun: Donald Groth, LSU AgCenter, Bugwood.org, CC BY 3.0 US (dipotong). Foto blas: USDA (domain publik). Ikon 3D: Microsoft Fluent Emoji (MIT). Cuaca: WeatherAPI.com. Font: Plus Jakarta Sans (OFL).</p>
   </div>
   <div class="snack" style="bottom:40px"><span>2 ketukan lagi</span></div>
   <div class="gesture"></div>
