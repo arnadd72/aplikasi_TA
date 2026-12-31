@@ -82,9 +82,23 @@ Dokumen ini merangkum percakapan pengembangan SIPADI bersama Claude, supaya peke
   - Teks navigasi bawah berhenti membesar pada skala 1,3.
 - **Sisa di mockup:** daun gambar CSS masih dipakai di Riwayat, Detail lahan dan admin. Contoh pemeriksaan 15 Desember di sana masih tertulis Blas daun, sedangkan S05 memakai Bercak cokelat.
 
+## Sesi 31 Desember 2026, malam: deteksi penyakit (rencana 2)
+
+**Status:** ada di cabang lokal `deteksi-penyakit`, belum digabung ke `main` dan belum di-push. Tugas 1–7 selesai. Tugas 8 (mencoba alur di HP) belum, karena HP terkunci saat pengujian.
+
+- **Model di HP:** 928 foto uji dijalankan di Redmi Note 10S (Android 13, build profile). Hasilnya 900 benar (97,0%), rata-rata 136 ms per foto. Di laptop juga 900 benar. Kelas hasil HP sama dengan acuan pada 926 dari 928 foto, dan selisih skor terbesar 0,1674.
+- **Yang sudah jadi di aplikasi:** kamera, galeri, panduan foto, pratinjau dengan penilaian mutu foto, hasil pemeriksaan (penyakit, daun sehat, belum dikenali, gagal), simpan hasil, serta Info penyakit dan detailnya. Semuanya berjalan tanpa internet.
+- **Yang masih halaman "sedang dibuat":** Lahan, Riwayat, Profil, Cuaca dan Tentang aplikasi. Hasil yang disimpan belum bisa dilihat lagi sampai Riwayat dibuat.
+- **Ikon Beranda** diganti ilustrasi 3D Fluent yang tajam.
+- **Tes:** 197 tes lulus, satu dilewati (uji 928 foto, perlu variabel `SIPADI_FOTO_UJI`). `flutter analyze` bersih.
+- **APK:** sekitar 63,5 MB (build profile, arm64). Semua pustaka arm64 di dalamnya sudah selaras halaman memori 16 KB.
+- **Belum diuji di HP:** kamera, galeri, izin ditolak, simpan lalu buka ulang, dan membatalkan pemeriksaan di tengah jalan. Semuanya baru diuji lewat tes otomatis dengan kamera tiruan.
+- **Masih sementara:** batas foto gelap, terang dan buram. Perlu foto lapangan untuk menetapkannya.
+- **Sebelum dipakai petani:** keempat panduan sebaiknya dibaca penyuluh (PPL atau POPT).
+
 ## Langkah berikutnya
 
-1. **Rencana 2: deteksi penyakit dan info penyakit.** Sudah ditulis di `docs/superpowers/plans/2026-12-31-deteksi-penyakit.md`, disetujui pengguna pada 31 Desember 2026, dan mulai dikerjakan di cabang `deteksi-penyakit`.
+1. **Rencana 2: deteksi penyakit dan info penyakit.** Tinggal Tugas 8 di `docs/superpowers/plans/2026-12-31-deteksi-penyakit.md` (coba di HP), lalu gabung ke `main` bila pengguna setuju.
 2. **Rencana 3–7**, masing-masing perlu rencana tersendiri:
    - lahan, riwayat dan statistik;
    - pemantauan;
