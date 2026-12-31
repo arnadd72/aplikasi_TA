@@ -88,6 +88,7 @@ ThemeData buatTema() {
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
         minimumSize: ukuranTombol,
+        padding: const EdgeInsets.symmetric(horizontal: 14),
         shape: pil,
         textStyle: teks.labelLarge,
       ),
@@ -95,6 +96,7 @@ ThemeData buatTema() {
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         minimumSize: ukuranTombol,
+        padding: const EdgeInsets.symmetric(horizontal: 14),
         shape: pil,
         foregroundColor: Warna.tinta,
         backgroundColor: Warna.permukaan,

@@ -205,14 +205,17 @@ class TombolBulat extends StatelessWidget {
 
 /// Bilah tombol di bawah layar. Bertumpuk pada teks besar supaya tidak terpotong.
 class BilahAksi extends StatelessWidget {
-  const BilahAksi({super.key, required this.anak});
+  const BilahAksi({super.key, required this.anak, this.keterangan});
 
   /// Dari sekunder ke utama.
   final List<Widget> anak;
 
+  /// Di atas tombol, misalnya pesan gagal menyimpan.
+  final Widget? keterangan;
+
   @override
   Widget build(BuildContext context) {
-    final tumpuk = MediaQuery.textScalerOf(context).scale(1) > 1.3;
+    final tumpuk = MediaQuery.textScalerOf(context).scale(1) > 1.15;
     return DecoratedBox(
       decoration: const BoxDecoration(
         color: Warna.permukaan,
@@ -222,14 +225,21 @@ class BilahAksi extends StatelessWidget {
         top: false,
         child: Padding(
           padding: const EdgeInsets.all(12),
-          child: tumpuk
-              ? Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: 8,
-                  children: anak.reversed.toList(),
-                )
-              : Row(spacing: 10, children: [for (final a in anak) Expanded(child: a)]),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: 8,
+            children: [
+              ?keterangan,
+              if (tumpuk)
+                ...anak.reversed
+              else
+                Row(spacing: 10, children: [
+                  // Tombol utama lebih lebar, supaya labelnya tetap satu baris.
+                  for (final a in anak) Expanded(flex: a == anak.last ? 3 : 2, child: a),
+                ]),
+            ],
+          ),
         ),
       ),
     );

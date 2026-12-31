@@ -1,11 +1,15 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:path/path.dart' show dirname, join;
 
 import 'app/app.dart';
 import 'app/layar_gagal_mulai.dart';
 import 'app/rute.dart';
 import 'core/db/basis_data.dart';
+import 'features/deteksi/pemeriksaan.dart';
 import 'features/panduan/panduan.dart';
 import 'features/pembuka/layar_pembuka.dart';
 import 'features/profil/profil.dart';
@@ -25,7 +29,11 @@ void main() {
   ));
 }
 
-typedef DataLokal = ({ProfilRepository profil, PanduanRepository panduan});
+typedef DataLokal = ({
+  ProfilRepository profil,
+  PanduanRepository panduan,
+  PemeriksaanRepository pemeriksaan,
+});
 
 /// Membuka data lokal selagi [LayarPembuka] tampil.
 /// Bila gagal (penyimpanan penuh atau rusak), tampilkan pesan alih-alih
@@ -40,6 +48,7 @@ Future<Widget> siapkanAplikasi({
       overrides: [
         profilRepositoryProvider.overrideWithValue(data.profil),
         panduanRepositoryProvider.overrideWithValue(data.panduan),
+        pemeriksaanRepositoryProvider.overrideWithValue(data.pemeriksaan),
       ],
       child: SipadiApp(
         lokasiAwal: profil.sudahSambutan ? Rute.beranda : Rute.sambutan,
@@ -53,5 +62,9 @@ Future<Widget> siapkanAplikasi({
 
 Future<DataLokal> _bukaDataSqlite() async {
   final db = await bukaBasisData(panduanAwal: await rootBundle.loadString(asetPanduan));
-  return (profil: ProfilSqlite(db), panduan: PanduanSqlite(db));
+  return (
+    profil: ProfilSqlite(db),
+    panduan: PanduanSqlite(db),
+    pemeriksaan: PemeriksaanSqlite(db, Directory(join(dirname(db.path), 'foto'))),
+  );
 }

@@ -12,7 +12,7 @@ void main() {
 
   testWidgets('basis data terbuka: pemasangan pertama mulai di Sambutan', (t) async {
     final app = await siapkanAplikasi(
-        bukaData: () async => (profil: ProfilMemori(), panduan: PanduanMemori()));
+        bukaData: () async => (profil: ProfilMemori(), panduan: PanduanMemori(), pemeriksaan: PemeriksaanMemori()));
     await t.pumpWidget(app);
     await t.pumpAndSettle();
     expect(find.text('Daun sehat, panen selamat.'), findsOneWidget);

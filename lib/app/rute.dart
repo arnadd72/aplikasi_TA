@@ -3,6 +3,8 @@ import 'package:go_router/go_router.dart';
 
 import '../features/beranda/layar_beranda.dart';
 import '../features/deteksi/kelas_daun.dart';
+import '../features/deteksi/layar_hasil.dart';
+import '../features/deteksi/layar_pratinjau.dart';
 import '../features/panduan/layar_detail_penyakit.dart';
 import '../features/panduan/layar_info_penyakit.dart';
 import '../features/sambutan/layar_sambutan.dart';
@@ -16,6 +18,8 @@ abstract final class Rute {
   static const riwayat = '/riwayat';
   static const profil = '/profil';
   static const periksa = '/periksa';
+  static const pratinjau = '/periksa/pratinjau';
+  static const hasil = '/periksa/hasil';
   static const cuaca = '/cuaca';
   static const penyakit = '/penyakit';
   static const panduanFoto = '/panduan-foto';
@@ -45,7 +49,16 @@ GoRouter buatRouter({required String lokasiAwal}) {
           _cabang(Rute.profil, const LayarSegera(judul: 'Profil')),
         ],
       ),
-      _segera(Rute.periksa, 'Periksa daun'),
+      GoRoute(
+        path: Rute.periksa,
+        // Nama ini dicari `keluarDariPeriksa` untuk kembali ke kamera.
+        name: Rute.periksa,
+        builder: (_, _) => const LayarSegera(key: Key('layar-periksa'), judul: 'Periksa daun'),
+        routes: [
+          GoRoute(path: 'pratinjau', builder: (_, _) => const LayarPratinjau()),
+          GoRoute(path: 'hasil', builder: (_, _) => const LayarHasil()),
+        ],
+      ),
       _segera(Rute.cuaca, 'Cuaca'),
       GoRoute(
         path: Rute.penyakit,

@@ -1,13 +1,18 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:padi_scan/app/rute.dart';
 import 'package:padi_scan/features/beranda/data_beranda.dart';
+import 'package:padi_scan/features/deteksi/alur_periksa.dart';
+import 'package:padi_scan/features/deteksi/kelas_daun.dart';
+import 'package:padi_scan/features/deteksi/mutu_foto.dart';
 import 'package:padi_scan/features/pembuka/layar_pembuka.dart';
 
 import '../bantu/pasang.dart';
 import 'beranda_test.dart' show isi;
+import 'deteksi/layar_periksa_test.dart' show AlurTetap, dikenali;
 
 /// Pembanding visual dengan bagian "Beranda dan mulai" di mockup. Gambar ditinjau manusia;
 /// perbarui dengan `flutter test --update-goldens` setelah perubahan tampilan.
@@ -21,6 +26,15 @@ void main() {
     });
     await t.pumpAndSettle();
   }
+
+  // Dimuat sebelum layar dipasang: berkas yang mulai dibaca di waktu tiruan tidak pernah selesai.
+  Future<void> muatFoto(WidgetTester t, File foto) => t.runAsync(() {
+        final selesai = Completer<void>();
+        FileImage(foto).resolve(ImageConfiguration.empty).addListener(ImageStreamListener(
+            (_, _) => selesai.complete(),
+            onError: (e, _) => selesai.completeError(e)));
+        return selesai.future;
+      });
 
   testWidgets('beranda', (t) async {
     await pasangAplikasi(t, overrides: isi());
@@ -48,6 +62,38 @@ void main() {
     await t.pumpAndSettle();
     await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/lembar_lainnya.png'));
   });
+
+  // Foto uji diganti gambar panduan, supaya golden tidak memuat foto dari luar aset.
+  final fotoContoh = File('assets/panduan/gambar/bercak.webp');
+  final keadaan = <String, (String, StatusPeriksa)>{
+    'pratinjau': (Rute.pratinjau, Siap(fotoContoh, MutuFoto.baik)),
+    'pratinjau_gelap': (Rute.pratinjau, Siap(fotoContoh, MutuFoto.gelap)),
+    'memeriksa': (Rute.hasil, Memeriksa(fotoContoh)),
+    'hasil': (Rute.hasil, dikenali(KelasDaun.bercakCokelat, foto: fotoContoh)),
+    'hasil_gagal_simpan': (
+      Rute.hasil,
+      dikenali(KelasDaun.hawarDaun, foto: fotoContoh).denganSimpan(StatusSimpan.gagal)
+    ),
+    'hasil_sehat': (
+      Rute.hasil,
+      dikenali(KelasDaun.daunSehat, foto: fotoContoh).denganSimpan(StatusSimpan.tersimpan)
+    ),
+    'belum_dikenali': (Rute.hasil, BelumDikenali(fotoContoh)),
+    'gagal': (Rute.hasil, Gagal(fotoContoh)),
+  };
+  for (final MapEntry(key: nama, value: (jalur, status)) in keadaan.entries) {
+    testWidgets('periksa $nama', (t) async {
+      t.platformDispatcher.accessibilityFeaturesTestValue =
+          const FakeAccessibilityFeatures(disableAnimations: true);
+      addTearDown(t.platformDispatcher.clearAccessibilityFeaturesTestValue);
+      await muatFoto(t, fotoContoh);
+      await pasangAplikasi(t,
+          lokasiAwal: jalur,
+          overrides: [alurPeriksaProvider.overrideWith(() => AlurTetap(status))]);
+      await muatGambar(t);
+      await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/periksa_$nama.png'));
+    });
+  }
 
   testWidgets('info penyakit', (t) async {
     await pasangAplikasi(t, lokasiAwal: Rute.penyakit);
