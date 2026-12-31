@@ -120,15 +120,30 @@ Cabang lokal `layar-riwayat`, bertumpu di atas `layar-profil`. Belum digabung ke
 - **Detail hasil lama** memakai versi panduan saat hasil disimpan, bukan panduan terbaru (PRD bagian panduan). Foto membesar dari baris ke kepala layar.
 - **Hapus** ada di detail, dengan konfirmasi. Salinan foto di aplikasi ikut terhapus; foto di galeri tidak disentuh.
 - **Setelah "Simpan hasil"**, pesan "Hasil tersimpan" sekarang punya tombol "Lihat" ke Riwayat.
-- **Belum ada:** pencarian, saringan Lahan, mengaitkan lahan (menunggu fitur Lahan) dan ekspor PDF.
+- **Belum ada saat itu:** pencarian dan saringan Lahan (menyusul di cabang `layar-lahan`) serta ekspor PDF.
 - **Tes:** 251 tes lulus, satu dilewati. `flutter analyze` bersih. Skema basis data tidak berubah.
 - **Belum diuji di HP** karena HP belum bisa dicolok.
+
+## Sesi 1 Januari 2027: halaman Lahan (S17 sampai S19)
+
+Cabang lokal `layar-lahan`, bertumpu di atas `layar-riwayat`. Belum digabung ke `main` dan belum di-push.
+
+- **Lahan:** daftar kartu, detail, form tambah dan ubah, serta hapus dengan konfirmasi. Hanya nama yang wajib. Foto bisa dari kamera atau galeri.
+- **Beranda:** kartu lahan membuka detail, dan "Tambah lahan" langsung membuka form.
+- **Pemeriksaan:** di pratinjau foto, petani bisa memilih lahan (opsional). Pilihan itu diingat selama aplikasi terbuka.
+- **Riwayat:** nama lahan di baris, saringan Lahan, pencarian, dan mengaitkan atau mengganti lahan dari detail hasil.
+- **Menghapus lahan tidak menghapus pemeriksaannya.** Hasilnya menjadi "Tanpa lahan".
+- **Basis data naik ke skema 5:** tabel `lahan` baru. Pembaruan 4 ke 5 baru lewat tes otomatis.
+- **Bahasa:** teks bawaan Flutter, misalnya kalender, sekarang berbahasa Indonesia (`flutter_localizations`).
+- **Belum ada:** lokasi lahan (menunggu Cuaca) dan ekspor PDF.
+- **Batas yang diketahui:** bila Android mematikan aplikasi saat petani memotret dari form lahan, foto itu dibuka di layar Periksa saat aplikasi dibuka lagi.
+- **Tes:** 293 tes lulus, satu dilewati. `flutter analyze` bersih. Jalankan `beranda_golden_test.dart` utuh dalam satu proses, karena gambar "lahan kosong" bisa bergeser satu piksel bila urutan tesnya berubah.
+- **Belum diuji di HP.** HP sudah dicolok tetapi layarnya masih terkunci.
 
 ## Langkah berikutnya
 
 1. **Rencana 2: deteksi penyakit dan info penyakit.** Selesai di cabang `deteksi-penyakit`; gabung ke `main` bila pengguna setuju.
-2. **Rencana 3–7**, masing-masing perlu rencana tersendiri:
-   - lahan, lalu pencarian dan saringan lahan di Riwayat (statistik dan pemantauan dihapus dari cakupan);
+2. **Rencana 4–7** (lahan sudah selesai), masing-masing perlu rencana tersendiri:
    - ekspor PDF riwayat;
    - suara (TTS) dan sinkronisasi panduan;
    - cuaca (WeatherAPI);

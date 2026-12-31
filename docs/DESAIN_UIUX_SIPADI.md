@@ -349,7 +349,9 @@ Direvisi 31 Desember 2026 mengikuti contoh layar dari pengguna.
 - **Hasil saring kosong:** "Tidak ada hasil untuk saringan ini" dengan tombol teks "Hapus saringan".
 - **Saringan aktif:** chip berwarna hijau dengan ikon silang; mengetuknya menghapus saringan. Pilihan Tanggal: Hari ini, 7 hari terakhir, 30 hari terakhir.
 - **Detail hasil lama:** susunan S05 tanpa tombol simpan, dengan panduan versi saat hasil disimpan. Tombol Hapus di kanan atas meminta konfirmasi.
-- **Menyusul:** pencarian, saringan Lahan dan nama lahan di baris dikerjakan bersama fitur Lahan. Ekspor PDF dikerjakan terpisah. Ikonnya belum ditampilkan.
+- **Pencarian** mencocokkan nama lahan, kondisi dan tanggal. Tombol Kembali menutupnya.
+- **Lahan:** nama lahan di baris dan saringan Lahan hanya tampil bila sudah ada lahan. Di detail, tombol "Kaitkan ke lahan" atau "Ganti lahan" ada di bawah waktu pemeriksaan.
+- **Menyusul:** ekspor PDF. Ikonnya belum ditampilkan.
 
 ### S14 Cuaca
 - **Kondisi kini:** suhu besar, kondisi, kelembapan, curah hujan dan angin.
@@ -371,7 +373,7 @@ Direvisi 31 Desember 2026 mengikuti contoh layar dari pengguna.
 
 ### S17 Lahan
 - Daftar kartu lahan dengan tombol FAB biasa "Tambah lahan" di kanan bawah. Layar ini memakai bilah atas, dan navigasi bawah tetap tampil.
-- Keadaan kosong: "Belum ada lahan."
+- Keadaan kosong: "Belum ada lahan" dengan satu tombol "Tambah lahan". Tombol FAB baru tampil setelah ada lahan.
 
 ### S18 Detail lahan
 - Foto atau ilustrasi lahan, nama, chip varietas dan luas, "Ditanam 1 Nov 2026 · Hari ke-45", dan catatan.
@@ -382,6 +384,8 @@ Direvisi 31 Desember 2026 mengikuti contoh layar dari pengguna.
 - "Nama lahan" wajib.
 - Opsional: Foto, Lokasi ("Pakai lokasi sekarang"), Luas (angka dengan satuan m² atau ha, disimpan dalam m²), Varietas (saran IR64, Ciherang, Inpari 32 dan isian bebas), Tanggal tanam (date picker) dan Catatan.
 - Tombol utama "Simpan lahan" menempel di bawah dan tetap terjangkau saat keyboard muncul.
+- Menutup form yang sudah diisi meminta konfirmasi: "Buang isian ini?".
+- **Menyusul:** Lokasi, dikerjakan bersama fitur Cuaca.
 
 ### S20 Profil dan pengaturan
 Direvisi 31 Desember 2026.
