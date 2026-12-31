@@ -133,17 +133,17 @@ Aturan:
 - Kartu di atas latar putih memakai warna `kartu` tanpa bayangan, seperti di referensi.
 - Kartu yang melayang di atas foto memakai putih 94% dengan bayangan lembut `0 4 16 rgba(27,33,29,0.10)`.
 - Tombol kamera memakai bayangan `0 3 8 rgba(27,33,29,0.28)`, tanpa cincin.
-- Navigasi bawah melayang: berjarak 12 dp dari tepi kiri, kanan dan bawah (ditambah area aman), sudut penuh, bayangan `0 8 22 rgba(27,33,29,0.18)`. Bahannya kaca cair: putih 38 sampai 62 persen, isi di belakang diburamkan tipis dan saturasinya dinaikkan, tepinya membiaskan, dengan garis kilap putih di dalam. Di Flutter: `BackdropFilter` untuk buram, fragment shader (hanya Impeller) untuk pembiasan. Cadangan bila HP tidak kuat atau kontras tinggi aktif: putih 94 persen tanpa buram. Bilah aksi bawah memakai garis atas `garis` tanpa bayangan.
+- Navigasi bawah melayang: berjarak 12 dp dari tepi kiri, kanan dan bawah (ditambah area aman), sudut penuh, bayangan `0 8 22 rgba(27,33,29,0.18)`. Bahannya kaca cair: putih 38 sampai 62 persen, isi di belakang diburamkan tipis dan saturasinya dinaikkan, tepinya membiaskan, dengan garis kilap putih di dalam. Di Flutter: `BackdropFilter` untuk buram, sedangkan pembiasan di tepi hanya ada di mockup (perlu fragment shader dan belum dikerjakan). Cadangan saat kontras tinggi aktif: putih 94 persen tanpa buram. Bilah aksi bawah memakai garis atas `garis` tanpa bayangan.
 
 ### 3.4. Ikon, ilustrasi dan foto
 
-- **Ikon antarmuka:** Material Symbols Rounded, bobot 400, ukuran 24 dp, gaya garis. Ikon navigasi yang aktif memakai versi terisi. Disimpan sebagai font lokal agar berjalan offline.
+- **Ikon antarmuka:** Material Symbols Rounded, bobot 400, ukuran 24 dp, gaya garis. Ikon navigasi yang aktif memakai versi terisi. Disimpan sebagai font lokal `assets/fonts/IkonSipadi.ttf` agar berjalan offline. Isinya hanya ikon yang dipakai dan sumbu FILL; tambah ikon lewat `tool/buat_font_ikon.py`. Jangan memakai paket `material_symbols_icons` langsung: font variabelnya rusak saat dipangkas `flutter build` profile atau release, sehingga sebagian ikon hilang di HP.
 - **Logo SIPADI (revisi kelima, 28 Des 2026):**
   - **Bentuk:** malai padi yang melengkung ke kiri dengan dua belas bulir runcing berjarak dari tangkai. Tangkainya menyatu ke daun pita bercelah, dan dua daun pita dua warna mengapit di kiri. Tidak ada bingkai pindai di sudut.
   - **Dasar:** gaya mengikuti gambar referensi pengguna (`ref logo padi.jpeg`). Yang diubah: gunung dan titik pada daun dihapus, daun diperkecil, dan malai diperbesar supaya padi menjadi pusat perhatian. Semua bentuk digambar ulang, tidak ada bagian yang disalin dari berkas referensi.
   - **Warna:** bulir `#FFC52A` di pucuk sampai `#E87F0C` di bawah, daun `#4BE07C` sampai `#0A4F4C`, kotak ikon `#F4F9F1` bersudut 26/96.
   - **Tulisan logo:** "sipadi" huruf kecil, digambar khusus (bukan font) dengan garis setebal 122/1000 dan ujung bulat. Perut huruf p, a dan d memakai lingkaran yang sama, dan titik kedua huruf i berupa bulir padi. Ada dua versi: `tulisan-sipadi.svg` (huruf `primer` #2E7D32, bulir #F9A21A) untuk latar terang dan `tulisan-sipadi-putih.svg` (huruf putih, bulir #FFC83A) untuk latar gelap. Tinggi berkas: 34 dp di header Beranda, 50 dp di S00, 56 dp di S23. Nama aplikasi di dalam kalimat tetap ditulis SIPADI.
-  - **Berkas:** `logo-sipadi.svg` (dengan kotak, untuk ikon aplikasi dan S23) dan `tanda-sipadi.svg` (tanpa kotak, 38 dp di header Beranda dan 58 dp di S00), keduanya di `docs/mockup/aset/logo/`. Aplikasi masih memakai logo lama sampai mockup disetujui.
+  - **Berkas:** `logo-sipadi.svg` (dengan kotak, untuk ikon aplikasi dan S23) dan `tanda-sipadi.svg` (tanpa kotak, 38 dp di header Beranda dan 58 dp di S00), keduanya di `docs/mockup/aset/logo/`. Aplikasi sudah memakai logo ini sejak 31 Desember 2026 (salinannya di `assets/logo/`).
   - **Ikon aplikasi (adaptive icon):** malai dan daun menjadi lapisan depan, warna `#F4F9F1` menjadi lapisan belakang. Ikon monokrom Android 13 memakai siluet malai yang sama.
 - **Ikon menu dan avatar (revisi 16 Des 2026, sama persis dengan referensi):** ikon menu beranda dan avatar petani dipotong langsung dari gambar referensi pengguna (`docs/referensi/desain-referensi-1.png`), karena ikon itu tidak ada di library mana pun. Berkasnya ada di `docs/mockup/aset/ref/`:
   - Menu: `menu-lahan` (ikat padi) dan `menu-penyakit` (daun), masing-masing lingkaran 46 dp dengan latar pucat bawaan gambar. "Cuaca" adalah lingkaran `wadahLangit` berisi ilustrasi Fluent `cerah_berawan`. "Lainnya" adalah lingkaran krem `#F6F5EE` berisi ikon Material `more_horiz`.
@@ -255,7 +255,7 @@ Data pada mockup adalah data contoh: Sawah Lor, Sawah Kidul, skor 92% dan seteru
   | 1100–2100 ms dan sesudahnya | Malai berayun kecil (paling jauh 1,5°) lalu tenang | ease-in-out |
   | 1480–2080 ms | Dua bulir jatuh dan berhenti sebagai titik huruf i, selang 120 ms, tanpa memantul | jatuh ease-in, geser ease-out |
 
-- **Rencana implementasi (belum dikerjakan):** splash bawaan Android hanya bisa menampilkan ikon, warna latar dan gambar branding, jadi adegan ini tidak muat di sana. Splash sistem cukup berlatar polos #0A2B27 dengan ikon transparan, sama dengan bingkai pertama animasi. Setelah Flutter siap, satu layar pembuka Flutter melanjutkan animasinya. Tiga lapis foto digerakkan dengan `Transform`, sedangkan malai dan tulisan digambar dengan satu `CustomPainter`. Tidak perlu paket tambahan, video atau Lottie. Setelan ikon beranimasi dan branding yang sekarang ada di folder `android/` diganti saat itu.
+- **Implementasi (selesai 31 Des 2026, `lib/features/pembuka/`):** splash bawaan Android hanya bisa menampilkan ikon, warna latar dan gambar branding, jadi adegan ini tidak muat di sana. Splash sistem berlatar polos #0A2B27 dengan ikon transparan, sama dengan bingkai pertama animasi. Setelah Flutter siap, satu layar pembuka Flutter melanjutkan animasinya. Tiga lapis foto digerakkan dengan `Transform`, sedangkan malai dan tulisan digambar dengan satu `CustomPainter`. Tidak perlu paket tambahan, video atau Lottie. Adegan baru mulai setelah frame pertama Flutter tampil, supaya awalnya tidak terlewat di HP yang lambat.
 - **Waktu tunggu:** layar ini menambah paling lama 2,1 detik saat aplikasi dibuka dari keadaan tertutup. Aplikasi memuat data dan model selama animasi berjalan. Ketukan di mana saja langsung melewatinya. Layar ini tidak muncul saat pengguna kembali dari aplikasi lain.
 - **HP lemah:** uji di HP RAM 2 GB. Bila ada bingkai yang tersendat, gerakan kabut dihapus lebih dulu, lalu gerakan mendekat pada foto. Animasi malai dan tulisan dipertahankan.
 - **Kurangi gerakan:** bila animasi dimatikan di pengaturan HP, layar pembuka dilewati dan aplikasi langsung masuk ke layar pertama.
@@ -272,14 +272,14 @@ Posisi berikut diukur dari gambar referensi. Layar referensi lebarnya 366 px, ha
 
 | Elemen | Posisi atas (dp) | Ukuran | Catatan |
 |---|---|---|---|
-| Header foto | 0 | tinggi 360 (47%, di bawah setengah layar) | Tepi bawah lurus tanpa sudut membulat, seperti referensi |
-| Logo SIPADI | 24 | ikon 30, teks 22 sp | Di tengah |
+| Header foto | 0 | tinggi 380 | Bidang putih bersudut 28 naik ke atas foto mulai 350 |
+| Logo SIPADI | 24 | tanda 38, tulisan setinggi 34 | Di tengah |
 | Avatar dan sapaan | 72 | avatar 44, tinggi baris 46 | Kiri. Penanda "Offline" di kanan bila perlu |
 | Kartu cuaca | 126 | margin 16, tinggi 122, sudut 14 | Putih 86%, bayangan tipis |
-| Dua tile cuaca | 258 | masing-masing 160 × 86, jarak 8 | Berada penuh di dalam header, 16 dp dari tepi bawahnya |
+| Dua tile cuaca | 258 | masing-masing 160 × 86, jarak 8 | Berada penuh di dalam header, 6 dp di atas bidang putih |
 | Judul "Menu utama" | 376 | 20 sp tebal | — |
-| Ikon menu | 410 | lingkaran 46, label 13,5 sp | Empat kolom sama lebar |
-| Kartu lahan 1 dan 2 | 490 dan 602 | tinggi 100, jarak 12, foto 136 × 76 | Kartu kedua sebagian tertutup navigasi, seperti referensi |
+| Ikon menu | 415 | lingkaran 46, label 13,5 sp | Empat kolom sama lebar |
+| Kartu lahan 1 dan 2 | 506 dan 618 | tinggi 100, jarak 12, foto 136 × 76 | Kartu kedua sebagian tertutup navigasi, seperti referensi |
 | Navigasi bawah | 684 | tinggi 56, melayang 12 dp di atas area gestur | Tombol kamera hijau 48 sejajar di dalam bilah |
 
 1. **Kartu cuaca:**
@@ -289,7 +289,7 @@ Posisi berikut diukur dari gambar referensi. Layar referensi lebarnya 366 px, ha
    - Ilustrasi awan-matahari 76 dp di kanan.
    - Tanpa tulisan sumber di kartu. WeatherAPI.com dicantumkan di daftar sumber pada Profil, karena paket gratisnya mewajibkan nama atau logo.
    - Kartu diketuk membuka S14.
-   - Tanpa lokasi atau offline: kartu berisi "Lihat cuaca di sawah Anda" dengan tombol "Pilih wilayah". Tile cuaca disembunyikan, dan header dipendekkan menjadi 280 dp.
+   - Tanpa lokasi atau offline: kartu berisi "Lihat cuaca di sawah Anda" dengan tombol "Pilih wilayah". Tile cuaca disembunyikan, dan bidang putih mulai di 270 dp.
    - Data kedaluwarsa: kartu diganti satu baris "Cuaca belum tersedia".
 2. **Dua tile cuaca:** label dengan ikon kecil di atas, lalu angka 25 sp tebal di bawah.
 3. **Menu utama:** Lahan, Penyakit, Cuaca dan Lainnya.
@@ -535,7 +535,7 @@ Semua pemuatan data memakai skeleton. Tidak ada lingkaran berputar atau layar ko
 
 ### 7.5. Batasan untuk HP kelas bawah
 
-- Tanpa `BackdropFilter`, Lottie, Rive atau shader. Lapisan foto yang bergerak hanya ada di splash.
+- Tanpa `BackdropFilter`, Lottie, Rive atau shader, kecuali satu `BackdropFilter` di navigasi bawah (disetujui 28 Desember 2026). Lapisan foto yang bergerak hanya ada di splash.
 - Animasi berulang hanya satu, yaitu kilau skeleton. Kilau berhenti saat data tiba atau saat layar tidak terlihat.
 - Bungkus bagian yang beranimasi dengan `RepaintBoundary`.
 - Hanya animasikan opasitas dan transformasi, kecuali `AnimatedSize` pada bagian buka-tutup, `AnimatedList` pada daftar, dan tombol yang melebar menjadi form.
@@ -561,7 +561,7 @@ Jika `MediaQuery.disableAnimations` bernilai benar (pengaturan "Hapus animasi" A
 
 ### 7.8. Animasi tambahan (disetujui 28 Desember 2026)
 
-Contoh yang bisa dicoba ada di mockup, bagian "8 · Gerak". Belum dikerjakan di Flutter.
+Contoh yang bisa dicoba ada di mockup, bagian "8 · Gerak". Yang sudah ada di Flutter (31 Desember 2026): keluar dari splash, stagger splash, ikon navigasi yang terisi, pegas tombol kamera, dan kilau skeleton kartu lahan. Sisanya menyusul bersama layarnya.
 
 | Animasi | Diterapkan di | Cara kerja | Widget |
 |---|---|---|---|
@@ -643,11 +643,11 @@ Semuanya memakai widget bawaan Flutter, tanpa paket tambahan.
 | Aset | Status | Catatan |
 |---|---|---|
 | Plus Jakarta Sans (5 bobot) | Unduh dari Google Fonts | Lisensi OFL. Simpan di `assets/fonts/` |
-| Material Symbols Rounded | Unduh font varian | Apache 2.0 |
+| Material Symbols Rounded | Sudah ada: `assets/fonts/IkonSipadi.ttf` | Apache 2.0, lisensi di `assets/fonts/IkonSipadi-LICENSE.txt` |
 | Fluent Emoji 3D (20 berkas) | Sudah ada di `docs/mockup/aset/fluent/` | MIT. Perkecil ke 128 px sebelum masuk APK |
 | Foto beranda (header, lahan, thumbnail) | Sudah ada untuk mockup di `docs/mockup/aset/foto/` | Unsplash dan Wikimedia Commons; sumber di bawah tabel ini. Sebelum masuk APK, unduh ulang dalam ukuran 1080 px |
 | Logo SIPADI | Sudah ada di `docs/mockup/aset/logo/`: `logo-sipadi.svg`, `tanda-sipadi.svg`, `tulisan-sipadi.svg`, `tulisan-sipadi-putih.svg` | Perlu diekspor ke adaptive icon Android (lapisan depan, lapisan belakang dan monokrom) |
-| Splash | Sudah ada di `docs/mockup/aset/splash/`: `langit.webp`, `sawah.webp`, `kabut.webp` | Pindahkan ke `assets/` saat implementasi |
+| Splash | Sudah ada di `docs/mockup/aset/splash/`: `langit.webp`, `sawah.webp`, `kabut.webp` | Sudah disalin ke `assets/gambar/splash/` |
 | Gambar referensi 4 kondisi | **Belum ada** | Dari admin atau sumber resmi, paling banyak 3 per kondisi |
 | Konten panduan awal | **Belum ada** | Teks pada mockup hanya contoh dan bukan anjuran agronomis |
 

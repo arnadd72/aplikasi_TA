@@ -37,13 +37,20 @@ Dokumen ini merangkum percakapan pengembangan SIPADI bersama Claude, supaya peke
 - Tulisan "WeatherAPI.com" dihapus dari layar cuaca dan tinggal di Profil, Tentang aplikasi. Paket gratisnya mewajibkan atribusi. PRD disesuaikan.
 - Kode Flutter belum mengikuti semua perubahan di atas. Setelah mockup fix, urutannya: Figma (di bawah wireframe, berkas SIPADI - Wireframe), lalu implementasi Flutter.
 
-## Status saat ini (16 Desember 2026)
+**31 Desember 2026. Desain "Beranda dan mulai" masuk ke Flutter dan Figma.**
+
+- Pengguna meminta bagian 1 mockup (Splash, S00, S01, lembar Lainnya, S01 offline) diterapkan di Flutter, dijalankan di HP, lalu dibuat di Figma di bawah wireframe.
+- Sudah dicoba di Redmi Note 10S (Android 13, build profile): splash, Beranda, lembar Lainnya, pindah tab, kamera, tombol Kembali, dan ikon aplikasi. Chip Offline baru diuji lewat tes otomatis.
+- Dua masalah hanya muncul di HP dan sudah diperbaiki: sebagian ikon hilang karena font variabel rusak saat dipangkas (kini memakai `IkonSipadi.ttf`), dan awal splash terlewat (kini menunggu frame pertama).
+- Lima layar sudah ada di berkas Figma SIPADI - Wireframe sebagai lapisan yang bisa diedit (node 24:2, 24:89, 24:177, 24:386, 24:613). Kuota MCP paket Starter habis sebelum layar dipindah, jadi posisinya masih di kanan wireframe (x 1294, y 0). Tujuannya x 0, y 3132.
+
+## Status saat ini (31 Desember 2026)
 
 - **Git:**
-  - `main` di `da88720`, sama dengan `origin/main` di GitHub.
+  - `main` sama dengan `origin/main` di GitHub (31 Desember 2026).
   - Semua commit atas nama `arnadd72`, tanpa trailer Claude.
   - Isi lama GitHub (commit `708348b`) disimpan di ref lokal `refs/cadangan/aplikasi-ta-lama`.
-- **Tes:** 43 tes lulus dan `flutter analyze` bersih. APK debug berhasil dibangun.
+- **Tes:** 68 tes lulus dan `flutter analyze` bersih. APK profile berhasil dibangun dan dipasang di HP.
 - **Sudah jadi:**
   - Tema dan token desain, font Plus Jakarta Sans, ikon Material Symbols.
   - Format tanggal, luas, cuaca dan sapaan.
@@ -51,16 +58,13 @@ Dokumen ini merangkum percakapan pengembangan SIPADI bersama Claude, supaya peke
   - Layar Sambutan (nama panggilan opsional, bisa dilewati).
   - Kerangka navigasi bawah lima slot dengan tombol kamera di tengah.
   - Beranda sesuai referensi: header foto sawah, kartu cuaca, menu utama, daftar lahan.
-  - Nama aplikasi SIPADI, ikon adaptif, dan splash Android 12+ beranimasi.
+  - Nama aplikasi SIPADI, ikon adaptif, dan splash 2,1 detik di Flutter.
   - Layar pesan bila data lokal gagal dibuka.
 - **Masih tiruan (stub):**
   - Data cuaca selalu "tanpa lokasi"; diisi di rencana 6.
   - Daftar lahan selalu kosong; diisi di rencana 3.
   - Tab Lahan, Riwayat, Profil dan layar lain masih "Bagian ini sedang dibuat."
-- **Belum pernah dicoba di HP atau emulator Android.** Ini risiko terbesar saat ini, terutama:
-  - animasi splash;
-  - tombol Kembali di Android 16;
-  - kontras sapaan di atas foto.
+- **Belum diuji:** HP RAM 2 GB, Android 16, dan navigasi tiga tombol di perangkat asli.
 
 ## Langkah berikutnya
 
