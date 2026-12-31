@@ -3,7 +3,9 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../app/rute.dart';
 import '../../core/format/format.dart';
 import '../../core/jaringan/jaringan.dart';
 import '../../core/tema/ikon.dart';
@@ -68,40 +70,20 @@ class LayarBeranda extends ConsumerWidget {
                 const SizedBox(height: 10),
                 ConstrainedBox(
                   key: const Key('baris-sapaan'),
-                  constraints: const BoxConstraints(minHeight: 46),
+                  constraints: const BoxConstraints(minHeight: 48),
                   child: Row(
                     children: [
-                      ClipOval(
-                        child: Image.asset('assets/gambar/ref/avatar.png',
-                            width: 44, height: 44, cacheWidth: 132, excludeFromSemantics: true),
-                      ),
-                      const SizedBox(width: 10),
                       Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(sapaan(sekarang),
-                                style: const TextStyle(
-                                    fontSize: 13,
-                                    height: 1.26,
-                                    fontWeight: FontWeight.w500,
-                                    color: Warna.tinta)),
-                            Text(nama,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(
-                                    fontSize: 17,
-                                    height: 1.26,
-                                    fontWeight: FontWeight.w700,
-                                    color: Warna.tinta)),
-                          ],
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: _Sapaan(sapaan: sapaan(sekarang), nama: nama),
                         ),
                       ),
                       if (ref.watch(offlineProvider).value ?? false) const _ChipOffline(),
                     ],
                   ),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 6),
                 KartuCuaca(key: const Key('kartu-cuaca'), cuaca: cuaca),
                 if (cuaca case CuacaTersedia c) ...[
                   const SizedBox(height: 10),
@@ -135,7 +117,10 @@ class LayarBeranda extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text('Menu utama', style: teks.titleLarge!.copyWith(height: 1.26)),
+                  Semantics(
+                    header: true,
+                    child: Text('Menu utama', style: teks.titleLarge!.copyWith(height: 1.26)),
+                  ),
                   const SizedBox(height: 14),
                   const MenuUtama(),
                   const SizedBox(height: 22),
@@ -148,6 +133,72 @@ class LayarBeranda extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// Avatar dan sapaan. Diketuk untuk membuka tab Profil.
+class _Sapaan extends StatelessWidget {
+  const _Sapaan({required this.sapaan, required this.nama});
+
+  final String sapaan;
+  final String nama;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+        button: true,
+        onTapHint: 'membuka profil',
+        child: Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            key: const Key('buka-profil'),
+            customBorder: const StadiumBorder(),
+            onTap: () => context.go(Rute.profil),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 48),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    key: const Key('avatar-beranda'),
+                    decoration: const BoxDecoration(
+                      shape: BoxShape.circle,
+                      boxShadow: [
+                        BoxShadow(color: Color(0x291B211D), blurRadius: 6, offset: Offset(0, 2)),
+                        BoxShadow(color: Warna.permukaan, spreadRadius: 2),
+                      ],
+                    ),
+                    child: Image.asset('assets/gambar/ref/avatar.webp',
+                        width: 44, height: 44, cacheWidth: 176, excludeFromSemantics: true),
+                  ),
+                  const SizedBox(width: 10),
+                  Flexible(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(sapaan,
+                            style: const TextStyle(
+                                fontSize: 13,
+                                height: 1.26,
+                                fontWeight: FontWeight.w500,
+                                color: Warna.tinta)),
+                        Text(nama,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                                fontSize: 17,
+                                height: 1.26,
+                                fontWeight: FontWeight.w700,
+                                color: Warna.tinta)),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
 }
 
 class _ChipOffline extends StatelessWidget {

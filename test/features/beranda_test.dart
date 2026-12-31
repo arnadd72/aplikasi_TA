@@ -68,6 +68,19 @@ void main() {
     expect(find.text('Offline'), findsNothing);
   });
 
+  testWidgets('avatar dan nama membuka Profil, area sentuh minimal 48 dp', (t) async {
+    final s = t.ensureSemantics();
+    await pasangAplikasi(t, overrides: isi());
+    final tombol = find.byKey(const Key('buka-profil'));
+    expect(t.getSize(tombol).height, greaterThanOrEqualTo(48));
+    expect(t.getSemantics(tombol),
+        isSemantics(isButton: true, onTapHint: 'membuka profil', label: 'Selamat pagi\nPetani'));
+    await t.tap(find.byKey(const Key('avatar-beranda')));
+    await t.pumpAndSettle();
+    expect(find.widgetWithText(AppBar, 'Profil'), findsOneWidget);
+    s.dispose();
+  });
+
   testWidgets('offline: penanda Offline sejajar sapaan', (t) async {
     await pasangAplikasi(t, overrides: isi(cuaca: const CuacaTanpaLokasi()), offline: true);
     expect(find.text('Offline'), findsOneWidget);

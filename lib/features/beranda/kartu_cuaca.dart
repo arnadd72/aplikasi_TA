@@ -22,17 +22,20 @@ class _Wadah extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Warna.putihKartu,
-      borderRadius: _radiusCuaca,
-      child: InkWell(
+    return Semantics(
+      button: ketuk != null,
+      child: Material(
+        color: Warna.putihKartu,
         borderRadius: _radiusCuaca,
-        onTap: ketuk,
-        child: DecoratedBox(
-          decoration: const BoxDecoration(borderRadius: _radiusCuaca, boxShadow: _bayangan),
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minHeight: tinggi ?? 0, minWidth: double.infinity),
-            child: anak,
+        child: InkWell(
+          borderRadius: _radiusCuaca,
+          onTap: ketuk,
+          child: DecoratedBox(
+            decoration: const BoxDecoration(borderRadius: _radiusCuaca, boxShadow: _bayangan),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: tinggi ?? 0, minWidth: double.infinity),
+              child: anak,
+            ),
           ),
         ),
       ),
