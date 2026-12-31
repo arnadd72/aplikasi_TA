@@ -103,11 +103,14 @@ Dokumen ini merangkum percakapan pengembangan SIPADI bersama Claude, supaya peke
 **Status:** ada di cabang lokal `layar-profil`, lanjutan dari `deteksi-penyakit`. Belum digabung ke `main` dan belum di-push.
 
 - **Berfungsi:** kepala foto dengan avatar, "Ubah nama" lewat lembar di atas papan ketik, dan ukuran teks Normal (1,0), Besar (1,2) atau Terbesar (1,4) untuk seluruh aplikasi. Skala itu dikalikan skala HP dan dibatasi 2,0. Keduanya tersimpan di SQLite.
-- **Basis data naik ke skema 3:** kolom `ukuran_teks` di tabel `profil`. Pembaruan dari skema 2 sudah dicoba di HP; nama dan panduan tetap ada.
+- **Enam avatar petani:** gambar buatan sendiri dengan satu gaya. Dipilih dengan mengetuk avatar di Profil, dan tampil juga di Beranda. Sumber SVG ada di `docs/mockup/aset/avatar/`.
+- **Basis data naik ke skema 4:** kolom `ukuran_teks` (skema 3) dan `avatar` (skema 4) di tabel `profil`. Pembaruan dari skema 2 ke 3 sudah dicoba di HP; nama dan panduan tetap ada. Pembaruan 3 ke 4 baru lewat tes otomatis.
 - **Baris yang membuka halaman "sedang dibuat":** Perbarui konten, Cadangkan data, Pulihkan data dan Tentang aplikasi.
 - **Bagian "Suara" belum ditampilkan** karena TTS belum dibuat.
-- **Tes:** 220 tes lulus, satu dilewati. `flutter analyze` bersih.
-- **Belum diuji:** tampilan dan sentuhan halaman Profil di HP, karena HP terkunci. APK terbaru sudah terpasang.
+- **Tes:** 227 tes lulus, satu dilewati. `flutter analyze` bersih.
+- **Dicek di HP:** tampilan Profil sesuai mockup. Nama yang tampil dua kali saat halaman digulir sudah diperbaiki sesudahnya.
+- **Belum diuji di HP:** ganti nama, ukuran teks, pilih avatar dan perbaikan nama dobel. APK barunya sudah dibangun, tetapi HP terlepas dari laptop sebelum dipasang.
+- **Figma belum diperbarui:** kuota MCP paket Starter (20 panggilan per bulan) habis. Berkas siap kirim ada di `D:\TUGAS AKHIR\desain_figma`: 19 layar periksa, info penyakit dan Profil, serta 3 layar Beranda yang ikonnya sudah baru.
 
 ## Langkah berikutnya
 
