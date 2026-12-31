@@ -88,7 +88,7 @@ Dokumen ini merangkum percakapan pengembangan SIPADI bersama Claude, supaya peke
 
 - **Model di HP:** 928 foto uji dijalankan di Redmi Note 10S (Android 13, build profile). Hasilnya 900 benar (97,0%), rata-rata 136 ms per foto. Di laptop juga 900 benar. Kelas hasil HP sama dengan acuan pada 926 dari 928 foto, dan selisih skor terbesar 0,1674.
 - **Yang sudah jadi di aplikasi:** kamera, galeri, panduan foto, pratinjau dengan penilaian mutu foto, hasil pemeriksaan (penyakit, daun sehat, belum dikenali, gagal), simpan hasil, serta Info penyakit dan detailnya. Semuanya berjalan tanpa internet.
-- **Yang masih halaman "sedang dibuat":** Lahan, Riwayat, Profil, Cuaca dan Tentang aplikasi. Hasil yang disimpan belum bisa dilihat lagi sampai Riwayat dibuat.
+- **Yang masih halaman "sedang dibuat" saat itu:** Lahan, Riwayat, Profil, Cuaca dan Tentang aplikasi. Hasil yang disimpan belum bisa dilihat lagi sampai Riwayat dibuat.
 - **Ikon Beranda** diganti ilustrasi 3D Fluent yang tajam.
 - **Tes:** 197 tes lulus, satu dilewati (uji 928 foto, perlu variabel `SIPADI_FOTO_UJI`). `flutter analyze` bersih.
 - **APK:** sekitar 63,5 MB (build profile, arm64). Semua pustaka arm64 di dalamnya sudah selaras halaman memori 16 KB.
@@ -98,6 +98,17 @@ Dokumen ini merangkum percakapan pengembangan SIPADI bersama Claude, supaya peke
 - **Masih sementara:** batas foto gelap, terang dan buram. Perlu foto lapangan untuk menetapkannya.
 - **Sebelum dipakai petani:** keempat panduan sebaiknya dibaca penyuluh (PPL atau POPT).
 
+## Sesi 1 Januari 2027: halaman Profil (S20)
+
+**Status:** ada di cabang lokal `layar-profil`, lanjutan dari `deteksi-penyakit`. Belum digabung ke `main` dan belum di-push.
+
+- **Berfungsi:** kepala foto dengan avatar, "Ubah nama" lewat lembar di atas papan ketik, dan ukuran teks Normal (1,0), Besar (1,2) atau Terbesar (1,4) untuk seluruh aplikasi. Skala itu dikalikan skala HP dan dibatasi 2,0. Keduanya tersimpan di SQLite.
+- **Basis data naik ke skema 3:** kolom `ukuran_teks` di tabel `profil`. Pembaruan dari skema 2 sudah dicoba di HP; nama dan panduan tetap ada.
+- **Baris yang membuka halaman "sedang dibuat":** Perbarui konten, Cadangkan data, Pulihkan data dan Tentang aplikasi.
+- **Bagian "Suara" belum ditampilkan** karena TTS belum dibuat.
+- **Tes:** 220 tes lulus, satu dilewati. `flutter analyze` bersih.
+- **Belum diuji:** tampilan dan sentuhan halaman Profil di HP, karena HP terkunci. APK terbaru sudah terpasang.
+
 ## Langkah berikutnya
 
 1. **Rencana 2: deteksi penyakit dan info penyakit.** Selesai di cabang `deteksi-penyakit`; gabung ke `main` bila pengguna setuju.
@@ -106,7 +117,7 @@ Dokumen ini merangkum percakapan pengembangan SIPADI bersama Claude, supaya peke
    - pemantauan;
    - suara (TTS) dan sinkronisasi panduan;
    - cuaca (WeatherAPI);
-   - profil, cadangan data dan admin.
+   - cadangan data dan admin (halaman Profil sudah ada di cabang `layar-profil`).
 3. **Uji di perangkat.** Bila Android SDK meminta lisensi, jalankan `flutter doctor --android-licenses` secara interaktif.
 
 ## Hal terbuka

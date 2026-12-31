@@ -108,7 +108,7 @@ Aturan:
 - Paling banyak tiga ukuran teks dalam satu kartu.
 - Rata kiri, kecuali angka di tile dan label navigasi.
 - Huruf kapital hanya di awal kalimat dan pada nama diri (SIPADI, IR64, Hawar Daun).
-- Pengaturan ukuran teks di aplikasi menawarkan tiga skala: Normal (1,0), Besar (1,2) dan Sangat besar (1,4). Skala ini dikalikan dengan skala sistem dan dibatasi paling tinggi 2,0.
+- Pengaturan ukuran teks di aplikasi menawarkan tiga skala: Normal (1,0), Besar (1,2) dan Terbesar (1,4). Skala ini dikalikan dengan skala sistem dan dibatasi paling tinggi 2,0.
 
 ### 3.3. Bentuk, spasi dan elevasi
 
