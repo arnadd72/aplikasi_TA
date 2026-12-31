@@ -145,11 +145,10 @@ Aturan:
   - **Tulisan logo:** "sipadi" huruf kecil, digambar khusus (bukan font) dengan garis setebal 122/1000 dan ujung bulat. Perut huruf p, a dan d memakai lingkaran yang sama, dan titik kedua huruf i berupa bulir padi. Ada dua versi: `tulisan-sipadi.svg` (huruf `primer` #2E7D32, bulir #F9A21A) untuk latar terang dan `tulisan-sipadi-putih.svg` (huruf putih, bulir #FFC83A) untuk latar gelap. Tinggi berkas: 34 dp di header Beranda, 50 dp di S00, 56 dp di S23. Nama aplikasi di dalam kalimat tetap ditulis SIPADI.
   - **Berkas:** `logo-sipadi.svg` (dengan kotak, untuk ikon aplikasi dan S23) dan `tanda-sipadi.svg` (tanpa kotak, 38 dp di header Beranda dan 58 dp di S00), keduanya di `docs/mockup/aset/logo/`. Aplikasi sudah memakai logo ini sejak 31 Desember 2026 (salinannya di `assets/logo/`).
   - **Ikon aplikasi (adaptive icon):** malai dan daun menjadi lapisan depan, warna `#F4F9F1` menjadi lapisan belakang. Ikon monokrom Android 13 memakai siluet malai yang sama.
-- **Ikon menu dan avatar (revisi 16 Des 2026, sama persis dengan referensi):** ikon menu beranda dan avatar petani dipotong langsung dari gambar referensi pengguna (`docs/referensi/desain-referensi-1.png`), karena ikon itu tidak ada di library mana pun. Berkasnya ada di `docs/mockup/aset/ref/`:
-  - Menu: `menu-lahan` (ikat padi) dan `menu-penyakit` (daun), masing-masing lingkaran 46 dp dengan latar pucat bawaan gambar. "Cuaca" adalah lingkaran `wadahLangit` berisi ilustrasi Fluent `cerah_berawan`. "Lainnya" adalah lingkaran krem `#F6F5EE` berisi ikon Material `more_horiz`.
+- **Ikon menu dan avatar (revisi 31 Des 2026):** potongan gambar referensi diganti karena buram di layar HP. Semua ikon berwarna memakai ilustrasi 3D Microsoft Fluent, sama dengan ikon Cuaca.
+  - Menu: lingkaran 46 dp berisi ilustrasi 32 dp. "Lahan" memakai `padi` dan "Penyakit" memakai `daun` di atas `wadahPrimer`; "Cuaca" memakai `cerah_berawan` di atas `wadahLangit`; "Lainnya" memakai ikon Material `more_horiz` di atas krem `#F6F5EE`.
   - Avatar: petani bercaping kerucut di lingkaran ungu muda, 44 dp di header dan 96 dp di Profil. Sejak 31 Desember 2026 memakai gambar vektor buatan sendiri (`avatar.svg`, di aplikasi `avatar.webp` 384 px), bukan potongan referensi. Avatar beserta sapaan bisa diketuk untuk membuka Profil, dengan area sentuh minimal 48 dp.
-  - Tile cuaca: `tile-hujan` (payung) dan `tile-angin` (daun) 22 dp.
-  - **Penting untuk aplikasi:** potongan ini hanya berukuran sekitar 46 px asli, sehingga akan buram di layar HP (46 dp × 3 = 138 px). Sebelum implementasi, ikon harus dibuat ulang dalam resolusi tinggi dengan gaya yang sama, atau diekspor ulang dari sumber asli gambar referensi.
+  - Tile cuaca: `payung` dan `angin` 22 dp.
 - **Ikon cuaca dan ilustrasi lain:** Microsoft Fluent Emoji 3D (MIT, `docs/mockup/aset/fluent/`). Kartu cuaca memakai awan-matahari 76 dp; gambar ini memang sama dengan referensi. Set ini juga dipakai di layar Cuaca, butir pemeliharaan (tunas, tetes air) dan keadaan kosong. Aturannya: ikon selalu ditemani label teks dan disimpan sebagai PNG paling besar 128 px.
 - **Lordicon:** tidak dipakai untuk saat ini. Alasannya:
   - File ikon hanya bisa diambil setelah login.
@@ -637,7 +636,6 @@ Semuanya memakai widget bawaan Flutter, tanpa paket tambahan.
 | `daun-hawar.webp` | commons.wikimedia.org, "File:Bacterial blight of rice.jpeg" | Donald Groth, LSU AgCenter, Bugwood.org | CC BY 3.0 US. Wajib menyebut nama dan bahwa foto dipotong |
 | `daun-sehat.webp` | commons.wikimedia.org, "File:Oryza sativa at Kadavoor.jpg" | © 2009 Jee & Rani Nature Photography | CC BY-SA 4.0. Wajib menyebut nama dan bahwa foto dipotong |
 | `aset/ref/avatar.svg` | Gambar sendiri | Pemilik proyek | Bebas dipakai |
-| `aset/ref/*.png` | Potongan dari gambar referensi pengguna | Pengguna | Hanya untuk mockup; untuk aplikasi perlu versi resolusi tinggi |
 
 Referensi dari Dribbble tidak bisa diambil karena situs itu menolak akses otomatis. Flutter Library juga tidak punya template pertanian atau cuaca; satu-satunya yang relevan adalah komponen BottomNavBar gratis.
 

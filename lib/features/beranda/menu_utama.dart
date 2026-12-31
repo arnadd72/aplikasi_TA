@@ -18,27 +18,24 @@ class MenuUtama extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget gambar(String nama) => ClipOval(
-          child: Image.asset('assets/gambar/ref/$nama.png',
-              width: 46, height: 46, cacheWidth: 138, fit: BoxFit.cover),
+    Widget gambar(String nama, Color latar) => Container(
+          width: 46,
+          height: 46,
+          padding: const EdgeInsets.all(7),
+          decoration: BoxDecoration(color: latar, shape: BoxShape.circle),
+          child: Image.asset('assets/gambar/fluent/$nama.png'),
         );
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _Butir(kunci: 'menu-lahan', label: 'Lahan', ikon: gambar('menu-lahan'),
+        _Butir(kunci: 'menu-lahan', label: 'Lahan', ikon: gambar('padi', Warna.wadahPrimer),
             ketuk: () => context.go(Rute.lahan)),
-        _Butir(kunci: 'menu-penyakit', label: 'Penyakit', ikon: gambar('menu-penyakit'),
+        _Butir(kunci: 'menu-penyakit', label: 'Penyakit', ikon: gambar('daun', Warna.wadahPrimer),
             ketuk: () => context.push(Rute.penyakit)),
         _Butir(
           kunci: 'menu-cuaca',
           label: 'Cuaca',
-          ikon: Container(
-            width: 46,
-            height: 46,
-            padding: const EdgeInsets.all(8),
-            decoration: const BoxDecoration(color: Warna.wadahLangit, shape: BoxShape.circle),
-            child: Image.asset('assets/gambar/fluent/cerah_berawan.png', cacheWidth: 90),
-          ),
+          ikon: gambar('cerah_berawan', Warna.wadahLangit),
           ketuk: () => context.push(Rute.cuaca),
         ),
         _Butir(

@@ -238,12 +238,12 @@ class _Tile extends StatelessWidget {
     final hujan = TileCuaca(
         key: const Key('tile-hujan'),
         label: 'Curah hujan',
-        ikonAset: 'assets/gambar/ref/tile-hujan.png',
+        ikonAset: 'assets/gambar/fluent/payung.png',
         nilai: formatHujan(c.hujanMm));
     final angin = TileCuaca(
         key: const Key('tile-angin'),
         label: 'Angin',
-        ikonAset: 'assets/gambar/ref/tile-angin.png',
+        ikonAset: 'assets/gambar/fluent/angin.png',
         nilai: formatAngin(c.anginKmj));
     if (bertumpuk) {
       return Column(

@@ -162,9 +162,13 @@ class KartuDaftarkanLahan extends StatelessWidget {
           ),
           child: Row(
             children: [
-              ClipOval(
-                child: Image.asset('assets/gambar/ref/menu-lahan.png',
-                    width: 44, height: 44, cacheWidth: 132, excludeFromSemantics: true),
+              Container(
+                width: 44,
+                height: 44,
+                padding: const EdgeInsets.all(6),
+                decoration:
+                    const BoxDecoration(color: Warna.wadahPrimer, shape: BoxShape.circle),
+                child: Image.asset('assets/gambar/fluent/padi.png', excludeFromSemantics: true),
               ),
               const SizedBox(width: 12),
               Expanded(
