@@ -112,12 +112,24 @@ Dokumen ini merangkum percakapan pengembangan SIPADI bersama Claude, supaya peke
 - **Belum diuji di HP:** ganti nama, ukuran teks, pilih avatar dan perbaikan nama dobel. APK barunya sudah dibangun, tetapi HP terlepas dari laptop sebelum dipasang.
 - **Figma belum diperbarui:** kuota MCP paket Starter (20 panggilan per bulan) habis. Berkas siap kirim ada di `D:\TUGAS AKHIR\desain_figma`: 19 layar periksa, info penyakit dan Profil, serta 3 layar Beranda yang ikonnya sudah baru.
 
+## Sesi 1 Januari 2027: halaman Riwayat (S12)
+
+Cabang lokal `layar-riwayat`, bertumpu di atas `layar-profil`. Belum digabung ke `main` dan belum di-push.
+
+- **Berfungsi:** daftar hasil per hari dari yang terbaru, saringan Tanggal dan Kondisi, keadaan kosong dengan tombol "Periksa daun", keadaan gagal dengan "Coba lagi", serta skeleton.
+- **Detail hasil lama** memakai versi panduan saat hasil disimpan, bukan panduan terbaru (PRD bagian panduan). Foto membesar dari baris ke kepala layar.
+- **Hapus** ada di detail, dengan konfirmasi. Salinan foto di aplikasi ikut terhapus; foto di galeri tidak disentuh.
+- **Setelah "Simpan hasil"**, pesan "Hasil tersimpan" sekarang punya tombol "Lihat" ke Riwayat.
+- **Belum ada:** pencarian, saringan Lahan, mengaitkan lahan (menunggu fitur Lahan) dan ekspor PDF.
+- **Tes:** 251 tes lulus, satu dilewati. `flutter analyze` bersih. Skema basis data tidak berubah.
+- **Belum diuji di HP** karena HP belum bisa dicolok.
+
 ## Langkah berikutnya
 
 1. **Rencana 2: deteksi penyakit dan info penyakit.** Selesai di cabang `deteksi-penyakit`; gabung ke `main` bila pengguna setuju.
 2. **Rencana 3–7**, masing-masing perlu rencana tersendiri:
-   - lahan, riwayat dan statistik;
-   - pemantauan;
+   - lahan, lalu pencarian dan saringan lahan di Riwayat (statistik dan pemantauan dihapus dari cakupan);
+   - ekspor PDF riwayat;
    - suara (TTS) dan sinkronisasi panduan;
    - cuaca (WeatherAPI);
    - cadangan data dan admin (halaman Profil sudah ada di cabang `layar-profil`).

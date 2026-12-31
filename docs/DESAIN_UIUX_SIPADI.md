@@ -347,6 +347,9 @@ Direvisi 31 Desember 2026 mengikuti contoh layar dari pengguna.
 - **Daftar** dikelompokkan per tanggal ("Hari ini", "Kemarin", "12 Des 2026"). Isi butir: thumbnail 64 dp, chip kondisi, nama lahan dan jam, skor di kanan.
 - **Keadaan kosong:** "Belum ada pemeriksaan tersimpan" dengan tombol utama "Periksa daun".
 - **Hasil saring kosong:** "Tidak ada hasil untuk saringan ini" dengan tombol teks "Hapus saringan".
+- **Saringan aktif:** chip berwarna hijau dengan ikon silang; mengetuknya menghapus saringan. Pilihan Tanggal: Hari ini, 7 hari terakhir, 30 hari terakhir.
+- **Detail hasil lama:** susunan S05 tanpa tombol simpan, dengan panduan versi saat hasil disimpan. Tombol Hapus di kanan atas meminta konfirmasi.
+- **Menyusul:** pencarian, saringan Lahan dan nama lahan di baris dikerjakan bersama fitur Lahan. Ekspor PDF dikerjakan terpisah. Ikonnya belum ditampilkan.
 
 ### S14 Cuaca
 - **Kondisi kini:** suhu besar, kondisi, kelembapan, curah hujan dan angin.
