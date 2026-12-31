@@ -54,7 +54,7 @@ void main() {
     final p = (await PemeriksaanSqlite(db, folderFoto).semua()).single;
     expect((p.id, p.kelas, p.versiPanduan, p.skor, p.waktu),
         ('a', KelasDaun.blasDaun, 0, 0.9234567, waktu));
-    expect(File(join(folderFoto.path, p.foto)).readAsBytesSync(), [1, 2, 3]);
+    expect(p.foto.readAsBytesSync(), [1, 2, 3]);
     expect(asal.existsSync(), isTrue);
   });
 
@@ -77,7 +77,7 @@ void main() {
     final lain = File(join(folder.path, 'lain.jpg'))..writeAsBytesSync([9]);
     final p = await simpan(foto: lain);
     expect(await PemeriksaanSqlite(db, folderFoto).semua(), hasLength(1));
-    expect(File(join(folderFoto.path, p.foto)).readAsBytesSync(), [1, 2, 3]);
+    expect(p.foto.readAsBytesSync(), [1, 2, 3]);
   });
 
   test('urut dari yang terbaru', () async {
@@ -86,5 +86,22 @@ void main() {
         id: 'b', foto: asal, kelas: KelasDaun.daunSehat, versiPanduan: 0,
         skor: .8, waktu: waktu.add(const Duration(hours: 1)));
     expect([for (final p in await PemeriksaanSqlite(db, folderFoto).semua()) p.id], ['b', 'a']);
+  });
+
+  test('hapus: baris dan salinan fotonya hilang, foto asal dan hasil lain tetap', () async {
+    final repo = PemeriksaanSqlite(db, folderFoto);
+    final a = await simpan();
+    await simpan(id: 'b');
+    await repo.hapus(a);
+    expect([for (final p in await repo.semua()) p.id], ['b']);
+    expect(fotoTersimpan(), ['b.jpg']);
+    expect(asal.existsSync(), isTrue);
+  });
+
+  test('hapus tetap berhasil bila fotonya sudah tidak ada', () async {
+    final a = await simpan();
+    a.foto.deleteSync();
+    await PemeriksaanSqlite(db, folderFoto).hapus(a);
+    expect(await PemeriksaanSqlite(db, folderFoto).semua(), isEmpty);
   });
 }

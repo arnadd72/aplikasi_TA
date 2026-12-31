@@ -34,4 +34,5 @@ abstract final class Ikon {
   static const backup = IconData(0xe864, fontFamily: 'IkonSipadi');
   static const settingsBackupRestore = IconData(0xe8ba, fontFamily: 'IkonSipadi');
   static const chevronRight = IconData(0xe5cc, fontFamily: 'IkonSipadi');
+  static const delete = IconData(0xe92e, fontFamily: 'IkonSipadi');
 }

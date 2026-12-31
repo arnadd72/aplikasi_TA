@@ -92,6 +92,17 @@ void main() {
         throwsA(isA<DatabaseException>()));
   });
 
+  test('versi lama tetap bisa dibaca setelah panduan baru aktif', () async {
+    final db = await buka(panduanAwal);
+    addTearDown(db.close);
+    final lama = (await db.query('panduan', where: "kelas = 'blas_daun'")).single;
+    await db.update('panduan', {'aktif': 0}, where: "kelas = 'blas_daun'");
+    await db.insert('panduan', {...lama, 'versi': 1});
+    final repo = PanduanSqlite(db);
+    expect((await repo.aktif(KelasDaun.blasDaun)).versi, 1);
+    expect((await repo.versi(KelasDaun.blasDaun, 0)).versi, 0);
+  });
+
   group('isi panduan awal', () {
     final semua = bacaPanduanAwal(panduanAwal);
 

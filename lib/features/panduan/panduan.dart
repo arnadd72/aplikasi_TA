@@ -107,6 +107,9 @@ abstract interface class PanduanRepository {
   /// Panduan aktif, urut sesuai [KelasDaun].
   Future<List<Panduan>> semuaAktif();
   Future<Panduan> aktif(KelasDaun k);
+
+  /// Versi tertentu, walau sudah tidak aktif.
+  Future<Panduan> versi(KelasDaun k, int versi);
 }
 
 class PanduanSqlite implements PanduanRepository {
@@ -124,6 +127,11 @@ class PanduanSqlite implements PanduanRepository {
   @override
   Future<Panduan> aktif(KelasDaun k) async => _baca((await _db
           .query('panduan', where: 'aktif = 1 AND kelas = ?', whereArgs: [k.id]))
+      .single);
+
+  @override
+  Future<Panduan> versi(KelasDaun k, int versi) async => _baca((await _db.query('panduan',
+          where: 'kelas = ? AND versi = ?', whereArgs: [k.id, versi]))
       .single);
 
   Panduan _baca(Map<String, Object?> b) => Panduan.dariJson(

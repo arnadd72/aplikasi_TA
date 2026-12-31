@@ -12,6 +12,13 @@ String _dua(int n) => n.toString().padLeft(2, '0');
 /// "15 Des 2026"
 String formatTanggal(DateTime d) => '${d.day} ${_bulan[d.month - 1]} ${d.year}';
 
+/// "Hari ini", "Kemarin", atau tanggalnya.
+String formatHari(DateTime d, DateTime kini) => switch (hariKe(d, kini)) {
+      1 => 'Hari ini',
+      2 => 'Kemarin',
+      _ => formatTanggal(d),
+    };
+
 /// "08.00" (24 jam, titik)
 String formatJam(DateTime d) => '${_dua(d.hour)}.${_dua(d.minute)}';
 

@@ -40,11 +40,23 @@ class PanduanMemori implements PanduanRepository {
 
   @override
   Future<Panduan> aktif(KelasDaun k) async => semua[k.index];
+
+  /// Versi yang diminta terakhir lewat [versi].
+  (KelasDaun, int)? diminta;
+
+  @override
+  Future<Panduan> versi(KelasDaun k, int versi) async {
+    diminta = (k, versi);
+    return semua[k.index];
+  }
 }
 
 /// Hasil tersimpan di memori. [gagal] meniru penyimpanan penuh.
 class PemeriksaanMemori implements PemeriksaanRepository {
-  final isi = <String, Pemeriksaan>{};
+  PemeriksaanMemori([List<Pemeriksaan> awal = const []])
+      : isi = {for (final p in awal) p.id: p};
+
+  final Map<String, Pemeriksaan> isi;
   bool gagal = false;
 
   @override
@@ -61,13 +73,22 @@ class PemeriksaanMemori implements PemeriksaanRepository {
         id: id,
         kelas: kelas,
         versiPanduan: versiPanduan,
-        foto: '$id.jpg',
+        foto: foto,
         skor: skor,
         waktu: waktu);
   }
 
   @override
-  Future<List<Pemeriksaan>> semua() async => isi.values.toList();
+  Future<List<Pemeriksaan>> semua() async {
+    if (gagal) throw const FileSystemException('rusak');
+    return isi.values.toList()..sort((a, b) => b.waktu.compareTo(a.waktu));
+  }
+
+  @override
+  Future<void> hapus(Pemeriksaan p) async {
+    if (gagal) throw const FileSystemException('rusak');
+    isi.remove(p.id);
+  }
 }
 
 /// Kamera tiruan; pratinjaunya kotak gelap.
@@ -137,6 +158,7 @@ Future<void> pasangAplikasi(
   WidgetTester t, {
   ProfilRepository? repo,
   PemeriksaanRepository? pemeriksaan,
+  PanduanRepository? panduan,
   KameraPalsu? kamera,
   SumberFotoPalsu? sumberFoto,
   List<Override> overrides = const [],
@@ -156,7 +178,7 @@ Future<void> pasangAplikasi(
   await t.pumpWidget(ProviderScope(
     overrides: [
       profilRepositoryProvider.overrideWithValue(repo ?? ProfilMemori()),
-      panduanRepositoryProvider.overrideWithValue(PanduanMemori()),
+      panduanRepositoryProvider.overrideWithValue(panduan ?? PanduanMemori()),
       pemeriksaanRepositoryProvider.overrideWithValue(pemeriksaan ?? PemeriksaanMemori()),
       bukaKameraProvider.overrideWithValue((kamera ?? KameraPalsu()).buka),
       sumberFotoProvider.overrideWithValue(sumberFoto ?? SumberFotoPalsu()),

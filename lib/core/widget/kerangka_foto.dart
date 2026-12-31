@@ -15,6 +15,7 @@ class KerangkaFoto extends StatelessWidget {
     this.labelFoto,
     this.tagHero,
     this.bisaDiperbesar = true,
+    this.aksi,
     this.bilah,
   });
 
@@ -24,6 +25,9 @@ class KerangkaFoto extends StatelessWidget {
   final String? labelFoto;
   final Object? tagHero;
   final bool bisaDiperbesar;
+
+  /// Tombol di ujung kanan bilah atas, tetap ada setelah digulir.
+  final Widget? aksi;
 
   /// Tombol yang menempel di bawah layar, biasanya [BilahAksi].
   final Widget? bilah;
@@ -102,6 +106,7 @@ class KerangkaFoto extends StatelessWidget {
                               label: 'Perbesar foto',
                               ketuk: () => _perbesar(context),
                             ),
+                          if (aksi case final a?) ...[const SizedBox(width: 8), a],
                         ],
                       ),
                     ),

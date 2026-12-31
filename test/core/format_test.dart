@@ -41,4 +41,12 @@ void main() {
     expect(hariKe(DateTime(2026, 11, 1), DateTime(2026, 12, 15, 21)), 45);
     expect(hariKe(DateTime(2026, 12, 15), DateTime(2026, 12, 15)), 1);
   });
+
+  test('hari relatif', () {
+    final kini = DateTime(2027, 1, 1, 0, 5);
+    expect(formatHari(DateTime(2027, 1, 1), kini), 'Hari ini');
+    expect(formatHari(DateTime(2026, 12, 31, 23, 59), kini), 'Kemarin');
+    expect(formatHari(DateTime(2026, 12, 30), kini), '30 Des 2026');
+    expect(formatHari(DateTime(2027, 1, 2), kini), '2 Jan 2027');
+  });
 }

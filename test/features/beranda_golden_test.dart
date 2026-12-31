@@ -15,6 +15,7 @@ import 'package:padi_scan/features/profil/profil.dart';
 import '../bantu/pasang.dart';
 import 'beranda_test.dart' show isi;
 import 'deteksi/layar_periksa_test.dart' show AlurTetap, dikenali;
+import 'riwayat_test.dart' show contohRiwayat, jamRiwayat;
 
 /// Pembanding visual dengan bagian "Beranda dan mulai" di mockup. Gambar ditinjau manusia;
 /// perbarui dengan `flutter test --update-goldens` setelah perubahan tampilan.
@@ -30,11 +31,12 @@ void main() {
   }
 
   // Dimuat sebelum layar dipasang: berkas yang mulai dibaca di waktu tiruan tidak pernah selesai.
-  Future<void> muatFoto(WidgetTester t, File foto) => t.runAsync(() {
+  Future<void> muatFoto(WidgetTester t, File foto, {int? lebar}) => t.runAsync(() {
         final selesai = Completer<void>();
-        FileImage(foto).resolve(ImageConfiguration.empty).addListener(ImageStreamListener(
-            (_, _) => selesai.complete(),
-            onError: (e, _) => selesai.completeError(e)));
+        ResizeImage.resizeIfNeeded(lebar, null, FileImage(foto))
+            .resolve(ImageConfiguration.empty)
+            .addListener(ImageStreamListener((_, _) => selesai.complete(),
+                onError: (e, _) => selesai.completeError(e)));
         return selesai.future;
       });
 
@@ -128,6 +130,35 @@ void main() {
     await t.tap(find.text('Panduan'));
     await t.pumpAndSettle();
     await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/panduan_foto.png'));
+  });
+
+  testWidgets('riwayat, saringan, dan detail', (t) async {
+    final contoh = contohRiwayat();
+    await muatFoto(t, contoh.first.foto);
+    await muatFoto(t, contoh.first.foto, lebar: 256);
+    await pasangAplikasi(t,
+        lokasiAwal: Rute.riwayat,
+        pemeriksaan: PemeriksaanMemori(contoh),
+        overrides: [jamRiwayat]);
+    await muatGambar(t);
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/riwayat.png'));
+    await t.tap(find.text('Kondisi'));
+    await t.pumpAndSettle();
+    await expectLater(
+        find.byType(MaterialApp), matchesGoldenFile('goldens/riwayat_pilih_kondisi.png'));
+    await t.tap(find.text('Blas daun').last);
+    await t.pumpAndSettle();
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/riwayat_disaring.png'));
+    await t.tap(find.byKey(const Key('riwayat-a')));
+    await t.pumpAndSettle();
+    await muatGambar(t);
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/riwayat_detail.png'));
+  });
+
+  testWidgets('riwayat kosong', (t) async {
+    await pasangAplikasi(t, lokasiAwal: Rute.riwayat);
+    await muatGambar(t);
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/riwayat_kosong.png'));
   });
 
   testWidgets('kamera ditolak', (t) async {

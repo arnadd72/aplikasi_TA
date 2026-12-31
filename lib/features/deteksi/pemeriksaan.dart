@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
@@ -24,8 +25,8 @@ class Pemeriksaan {
   /// Panduan yang dilihat petani saat itu, walau kemudian ada versi baru.
   final int versiPanduan;
 
-  /// Nama berkas di folder foto aplikasi.
-  final String foto;
+  /// Salinan foto di folder aplikasi.
+  final File foto;
   final double skor;
   final DateTime waktu;
 }
@@ -44,6 +45,9 @@ abstract interface class PemeriksaanRepository {
 
   /// Dari yang terbaru.
   Future<List<Pemeriksaan>> semua();
+
+  /// Menghapus hasil beserta salinan fotonya. Foto asli di galeri tidak disentuh.
+  Future<void> hapus(Pemeriksaan p);
 }
 
 class PemeriksaanSqlite implements PemeriksaanRepository {
@@ -82,18 +86,29 @@ class PemeriksaanSqlite implements PemeriksaanRepository {
       rethrow;
     }
     return Pemeriksaan(
-        id: id, kelas: kelas, versiPanduan: versiPanduan, foto: nama, skor: skor, waktu: waktu);
+        id: id, kelas: kelas, versiPanduan: versiPanduan, foto: salinan, skor: skor, waktu: waktu);
   }
 
   @override
   Future<List<Pemeriksaan>> semua() async =>
       (await _db.query('pemeriksaan', orderBy: 'waktu_ms DESC')).map(_baca).toList();
 
+  @override
+  Future<void> hapus(Pemeriksaan p) async {
+    await _db.delete('pemeriksaan', where: 'id = ?', whereArgs: [p.id]);
+    try {
+      await p.foto.delete();
+    } on FileSystemException catch (e) {
+      // Hasilnya sudah terhapus; foto yang tersisa tidak tampil di mana pun.
+      debugPrint('Foto tidak terhapus: $e');
+    }
+  }
+
   Pemeriksaan _baca(Map<String, Object?> b) => Pemeriksaan(
         id: b['id']! as String,
         kelas: KelasDaun.dariId(b['kelas']! as String),
         versiPanduan: b['versi_panduan']! as int,
-        foto: b['foto']! as String,
+        foto: File(join(_folderFoto.path, b['foto']! as String)),
         skor: b['skor']! as double,
         waktu: DateTime.fromMillisecondsSinceEpoch(b['waktu_ms']! as int),
       );
@@ -102,3 +117,9 @@ class PemeriksaanSqlite implements PemeriksaanRepository {
 /// Di-override di `main` dengan [PemeriksaanSqlite] dan di tes dengan repositori memori.
 final pemeriksaanRepositoryProvider = Provider<PemeriksaanRepository>(
     (_) => throw UnimplementedError('pemeriksaanRepositoryProvider'));
+
+/// Semua hasil tersimpan dari yang terbaru.
+final riwayatProvider = FutureProvider.autoDispose<List<Pemeriksaan>>(
+    (ref) => ref.watch(pemeriksaanRepositoryProvider).semua(),
+    // Layar Riwayat punya tombol "Coba lagi" sendiri.
+    retry: (_, _) => null);

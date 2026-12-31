@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../app/rute.dart';
 import '../../core/format/format.dart';
@@ -8,6 +9,7 @@ import '../../core/tema/tema.dart';
 import '../../core/widget/kerangka_foto.dart';
 import '../../core/widget/kilau.dart';
 import '../panduan/isi_panduan.dart';
+import '../panduan/panduan.dart';
 import 'alur_periksa.dart';
 import 'kelas_daun.dart';
 import 'layar_pratinjau.dart';
@@ -15,7 +17,7 @@ import 'lembar_panduan_foto.dart';
 
 const WarnaPasangan _galat = WarnaKondisi.galat;
 
-WarnaPasangan _warnaKelas(KelasDaun k) => switch (k) {
+WarnaPasangan warnaKelas(KelasDaun k) => switch (k) {
       KelasDaun.bercakCokelat => WarnaKondisi.bercakCokelat,
       KelasDaun.blasDaun => WarnaKondisi.blasDaun,
       KelasDaun.hawarDaun => WarnaKondisi.hawarDaun,
@@ -70,8 +72,21 @@ class _LayarHasilState extends ConsumerState<LayarHasil> {
           baru is Dikenali &&
           lama.simpan != baru.simpan &&
           baru.simpan == StatusSimpan.tersimpan) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(const SnackBar(content: Text('Hasil tersimpan')));
+        // Pesan masih tampil sebentar setelah layar ini ditutup.
+        final router = GoRouter.of(context);
+        final alur = _alur;
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: const Text('Hasil tersimpan'),
+          persist: false,
+          action: SnackBarAction(
+            label: 'Lihat',
+            textColor: Warna.wadahPrimer,
+            onPressed: () {
+              router.go(Rute.riwayat);
+              alur.batal();
+            },
+          ),
+        ));
       }
     });
     final status = ref.watch(alurPeriksaProvider);
@@ -80,7 +95,11 @@ class _LayarHasilState extends ConsumerState<LayarHasil> {
     if (s is! AdaFoto) return const Scaffold(key: Key('layar-hasil'));
 
     final (judul, isi, bilah) = switch (s) {
-      Dikenali() => (s.kelas.nama, _Dikenali(s), _bilahHasil(s)),
+      Dikenali() => (
+          s.kelas.nama,
+          IsiHasil(kelas: s.kelas, skor: s.skor, waktu: s.waktu, panduan: s.panduan),
+          _bilahHasil(s)
+        ),
       BelumDikenali() => (
           'Belum dapat dikenali',
           const _BelumDikenali(),
@@ -164,16 +183,53 @@ class _LayarHasilState extends ConsumerState<LayarHasil> {
   }
 }
 
-class _Dikenali extends StatelessWidget {
-  const _Dikenali(this.hasil);
+/// Label berwarna dengan titik, misalnya "Blas daun".
+class LabelKondisi extends StatelessWidget {
+  const LabelKondisi(this.kelas, this.label, {super.key});
 
-  final Dikenali hasil;
+  final KelasDaun kelas;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final warna = warnaKelas(kelas);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      decoration: BoxDecoration(
+          color: warna.wadah, borderRadius: BorderRadius.circular(Bentuk.kecil)),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        spacing: 6,
+        children: [
+          CircleAvatar(radius: 4, backgroundColor: warna.teks),
+          Flexible(
+            child: Text(label,
+                style: Theme.of(context).textTheme.labelMedium!.copyWith(color: warna.teks)),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Isi hasil yang dikenali, dipakai sesudah memeriksa dan saat dibuka dari Riwayat.
+class IsiHasil extends StatelessWidget {
+  const IsiHasil({
+    super.key,
+    required this.kelas,
+    required this.skor,
+    required this.waktu,
+    required this.panduan,
+  });
+
+  final KelasDaun kelas;
+  final double skor;
+  final DateTime waktu;
+  final Panduan panduan;
 
   @override
   Widget build(BuildContext context) {
     final teks = Theme.of(context).textTheme;
-    final k = hasil.kelas;
-    final warna = _warnaKelas(k);
     final lembut = teks.labelMedium!.copyWith(color: Warna.tintaLembut);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -185,30 +241,14 @@ class _Dikenali extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: 8,
             children: [
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                decoration: BoxDecoration(
-                    color: warna.wadah, borderRadius: BorderRadius.circular(Bentuk.kecil)),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  spacing: 6,
-                  children: [
-                    CircleAvatar(radius: 4, backgroundColor: warna.teks),
-                    Flexible(
-                      child: Text(
-                        k == KelasDaun.daunSehat ? 'Tidak tampak gejala' : 'Dugaan penyakit',
-                        style: teks.labelMedium!.copyWith(color: warna.teks),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Text(k.nama, style: teks.headlineSmall!.copyWith(fontSize: 26)),
+              LabelKondisi(kelas,
+                  kelas == KelasDaun.daunSehat ? 'Tidak tampak gejala' : 'Dugaan penyakit'),
+              Text(kelas.nama, style: teks.headlineSmall!.copyWith(fontSize: 26)),
             ],
           ),
         ),
         const SizedBox(height: 4),
-        Text('${formatTanggal(hasil.waktu)}, ${formatJam(hasil.waktu)}', style: lembut),
+        Text('${formatTanggal(waktu)}, ${formatJam(waktu)}', style: lembut),
         const SizedBox(height: 16),
         MergeSemantics(
           child: Container(
@@ -221,7 +261,7 @@ class _Dikenali extends StatelessWidget {
                 Image.asset('assets/gambar/fluent/kaca_pembesar.png',
                     width: 24, height: 24, excludeFromSemantics: true),
                 Expanded(child: Text('Skor', style: teks.labelLarge)),
-                Text(formatSkor(hasil.skor), style: teks.titleLarge),
+                Text(formatSkor(skor), style: teks.titleLarge),
               ],
             ),
           ),
@@ -236,11 +276,11 @@ class _Dikenali extends StatelessWidget {
               'Pemeriksaan hanya untuk daun padi.',
           warna: WarnaKondisi.info,
         ),
-        if (hasil.panduan.catatan case final s?) ...[
+        if (panduan.catatan case final s?) ...[
           const SizedBox(height: 8),
           Pita(ikon: Ikon.info, teks: s, warna: WarnaKondisi.hawarDaun),
         ],
-        IsiPanduan(hasil.panduan),
+        IsiPanduan(panduan),
       ],
     );
   }

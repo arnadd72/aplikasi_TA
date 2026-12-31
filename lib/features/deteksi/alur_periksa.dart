@@ -178,6 +178,7 @@ class AlurPeriksa extends Notifier<StatusPeriksa> {
             waktu: s.waktu,
           );
       hasil = StatusSimpan.tersimpan;
+      ref.invalidate(riwayatProvider);
     } catch (e) {
       debugPrint('Hasil gagal disimpan: $e');
       hasil = StatusSimpan.gagal;

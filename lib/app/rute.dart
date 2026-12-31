@@ -11,6 +11,7 @@ import '../features/deteksi/layar_pratinjau.dart';
 import '../features/panduan/layar_detail_penyakit.dart';
 import '../features/panduan/layar_info_penyakit.dart';
 import '../features/profil/layar_profil.dart';
+import '../features/riwayat/layar_riwayat.dart';
 import '../features/sambutan/layar_sambutan.dart';
 import 'kerangka_navigasi.dart';
 import 'layar_segera.dart';
@@ -51,7 +52,7 @@ GoRouter buatRouter({required String lokasiAwal}) {
         branches: [
           _cabang(Rute.beranda, const LayarBeranda()),
           _cabang(Rute.lahan, const LayarSegera(judul: 'Lahan')),
-          _cabang(Rute.riwayat, const LayarSegera(judul: 'Riwayat')),
+          _cabang(Rute.riwayat, const LayarRiwayat()),
           _cabang(Rute.profil, const LayarProfil()),
         ],
       ),
