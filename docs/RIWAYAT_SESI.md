@@ -84,7 +84,7 @@ Dokumen ini merangkum percakapan pengembangan SIPADI bersama Claude, supaya peke
 
 ## Sesi 31 Desember 2026, malam: deteksi penyakit (rencana 2)
 
-**Status:** ada di cabang lokal `deteksi-penyakit`, belum digabung ke `main` dan belum di-push. Tugas 1–7 selesai. Tugas 8 (mencoba alur di HP) belum, karena HP terkunci saat pengujian.
+**Status:** ada di cabang lokal `deteksi-penyakit`, belum digabung ke `main` dan belum di-push. Kedelapan tugas selesai.
 
 - **Model di HP:** 928 foto uji dijalankan di Redmi Note 10S (Android 13, build profile). Hasilnya 900 benar (97,0%), rata-rata 136 ms per foto. Di laptop juga 900 benar. Kelas hasil HP sama dengan acuan pada 926 dari 928 foto, dan selisih skor terbesar 0,1674.
 - **Yang sudah jadi di aplikasi:** kamera, galeri, panduan foto, pratinjau dengan penilaian mutu foto, hasil pemeriksaan (penyakit, daun sehat, belum dikenali, gagal), simpan hasil, serta Info penyakit dan detailnya. Semuanya berjalan tanpa internet.
@@ -92,13 +92,15 @@ Dokumen ini merangkum percakapan pengembangan SIPADI bersama Claude, supaya peke
 - **Ikon Beranda** diganti ilustrasi 3D Fluent yang tajam.
 - **Tes:** 197 tes lulus, satu dilewati (uji 928 foto, perlu variabel `SIPADI_FOTO_UJI`). `flutter analyze` bersih.
 - **APK:** sekitar 63,5 MB (build profile, arm64). Semua pustaka arm64 di dalamnya sudah selaras halaman memori 16 KB.
-- **Belum diuji di HP:** kamera, galeri, izin ditolak, simpan lalu buka ulang, dan membatalkan pemeriksaan di tengah jalan. Semuanya baru diuji lewat tes otomatis dengan kamera tiruan.
+- **Alur dicoba di HP (Redmi Note 10S, mode pesawat, 1 Januari 2027):** satu foto per kondisi dari galeri dikenali benar, dan hasil yang disimpan tetap ada setelah aplikasi ditutup paksa. Kamera, "Foto ulang", Kembali di tengah pemeriksaan, izin kamera ditolak, dan "Buka pengaturan" juga berjalan. Data uji sudah dihapus dari HP.
+- **Keterbatasan model:** model hanya mengenal empat kondisi daun, jadi foto bukan daun bisa lolos. Foto kardus ditolak ("belum dapat dikenali"), tetapi foto layar bukti pembayaran dinilai Blas daun dengan skor 79%. Pengingat "Pemeriksaan hanya untuk daun padi" di layar hasil karena itu penting, dan hal ini layak ditulis di bab keterbatasan laporan.
+- **Belum diuji di HP:** memotret daun padi sungguhan dengan kamera, lampu, dan aplikasi yang dimatikan Android saat galeri terbuka.
 - **Masih sementara:** batas foto gelap, terang dan buram. Perlu foto lapangan untuk menetapkannya.
 - **Sebelum dipakai petani:** keempat panduan sebaiknya dibaca penyuluh (PPL atau POPT).
 
 ## Langkah berikutnya
 
-1. **Rencana 2: deteksi penyakit dan info penyakit.** Tinggal Tugas 8 di `docs/superpowers/plans/2026-12-31-deteksi-penyakit.md` (coba di HP), lalu gabung ke `main` bila pengguna setuju.
+1. **Rencana 2: deteksi penyakit dan info penyakit.** Selesai di cabang `deteksi-penyakit`; gabung ke `main` bila pengguna setuju.
 2. **Rencana 3–7**, masing-masing perlu rencana tersendiri:
    - lahan, riwayat dan statistik;
    - pemantauan;
