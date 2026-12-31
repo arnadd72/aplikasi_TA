@@ -88,6 +88,54 @@ void main() {
     expect(repo.profil.nama, 'Sari');
   });
 
+  testWidgets('pilih avatar: tersimpan, tampil di Profil dan Beranda', (t) async {
+    final s = t.ensureSemantics();
+    final repo = await pasang(t);
+    await t.tap(find.bySemanticsLabel('Ganti avatar'));
+    await t.pumpAndSettle();
+    expect(find.text('Pilih avatar'), findsOneWidget);
+    for (final a in Avatar.values) {
+      expect(t.getSemantics(find.byKey(Key('avatar-${a.name}'))),
+          isSemantics(
+              label: a.label,
+              isButton: true,
+              isInMutuallyExclusiveGroup: true,
+              isSelected: a == Avatar.caping));
+    }
+    await t.tap(find.byKey(const Key('avatar-peci')));
+    await t.pumpAndSettle();
+    expect(find.text('Pilih avatar'), findsNothing);
+    expect(repo.profil.avatar, Avatar.peci);
+    expect(repo.profil.nama, 'Darto');
+    Finder gambar(String kunci) => find.descendant(
+        of: find.byKey(Key(kunci)),
+        matching: find.byWidgetPredicate((w) => w is AvatarPetani && w.avatar == Avatar.peci));
+    expect(gambar('layar-profil'), findsWidgets);
+    await t.tap(find.text('Beranda'));
+    await t.pumpAndSettle();
+    expect(gambar('avatar-beranda'), findsOneWidget);
+    s.dispose();
+  });
+
+  testWidgets('gagal menyimpan avatar: pesan di dalam lembar', (t) async {
+    final repo = await pasang(t);
+    repo.gagal = true;
+    await t.tap(find.bySemanticsLabel('Ganti avatar'));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('avatar-topi')));
+    await t.pumpAndSettle();
+    expect(find.text('Gagal menyimpan. Coba lagi.'), findsOneWidget);
+    expect(find.text('Pilih avatar'), findsOneWidget);
+    expect(repo.profil.avatar, Avatar.caping);
+  });
+
+  testWidgets('lembar avatar muat di layar kecil, teks 2x', (t) async {
+    await pasang(t, skala: 2, ukuran: const Size(320, 568));
+    await t.tap(find.bySemanticsLabel('Ganti avatar'));
+    await t.pumpAndSettle();
+    expect(t.takeException(), isNull);
+  });
+
   testWidgets('tombol lembar tetap terlihat di atas papan ketik, teks 2x', (t) async {
     await pasang(t, skala: 2, ukuran: const Size(360, 640));
     await t.ensureVisible(find.text('Ubah nama'));
@@ -148,6 +196,22 @@ void main() {
     // Baris terakhir tidak tertutup navigasi bawah.
     expect(t.getRect(find.text('Tentang aplikasi')).bottom,
         lessThan(t.getRect(find.byKey(const Key('navigasi-bawah'))).top));
+  });
+
+  testWidgets('nama tidak pernah tampil dua kali saat digulir', (t) async {
+    await pasang(t);
+    final gulir = t
+        .widget<SingleChildScrollView>(find.byKey(const Key('gulir-profil')))
+        .controller!;
+    // Nama di isi masih terlihat tepat di bawah bilah atas.
+    gulir.jumpTo(112);
+    await t.pumpAndSettle();
+    expect(t.widget<AnimatedOpacity>(find.byKey(const Key('bilah-profil'))).opacity, 1);
+    expect(find.text('Darto'), findsOneWidget);
+    gulir.jumpTo(145);
+    await t.pumpAndSettle();
+    expect(find.descendant(of: find.byKey(const Key('bilah-profil')), matching: find.text('Darto')),
+        findsOneWidget);
   });
 
   for (final judul in ['Perbarui konten', 'Cadangkan data', 'Pulihkan data', 'Tentang aplikasi']) {

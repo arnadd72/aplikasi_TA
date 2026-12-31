@@ -147,7 +147,7 @@ Aturan:
   - **Ikon aplikasi (adaptive icon):** malai dan daun menjadi lapisan depan, warna `#F4F9F1` menjadi lapisan belakang. Ikon monokrom Android 13 memakai siluet malai yang sama.
 - **Ikon menu dan avatar (revisi 31 Des 2026):** potongan gambar referensi diganti karena buram di layar HP. Semua ikon berwarna memakai ilustrasi 3D Microsoft Fluent, sama dengan ikon Cuaca.
   - Menu: lingkaran 46 dp berisi ilustrasi 32 dp. "Lahan" memakai `padi` dan "Penyakit" memakai `daun` di atas `wadahPrimer`; "Cuaca" memakai `cerah_berawan` di atas `wadahLangit`; "Lainnya" memakai ikon Material `more_horiz` di atas krem `#F6F5EE`.
-  - Avatar: petani bercaping kerucut di lingkaran ungu muda, 44 dp di header dan 96 dp di Profil. Sejak 31 Desember 2026 memakai gambar vektor buatan sendiri (`avatar.svg`, di aplikasi `avatar.webp` 384 px), bukan potongan referensi. Avatar beserta sapaan bisa diketuk untuk membuka Profil, dengan area sentuh minimal 48 dp.
+  - Avatar: petani bercaping kerucut di lingkaran ungu muda, 44 dp di header dan 96 dp di Profil. Sejak 31 Desember 2026 memakai gambar vektor buatan sendiri (`aset/avatar/`, di aplikasi `assets/gambar/avatar/` 384 px), bukan potongan referensi. Avatar beserta sapaan bisa diketuk untuk membuka Profil, dengan area sentuh minimal 48 dp.
   - Tile cuaca: `payung` dan `angin` 22 dp.
 - **Ikon cuaca dan ilustrasi lain:** Microsoft Fluent Emoji 3D (MIT, `docs/mockup/aset/fluent/`). Kartu cuaca memakai awan-matahari 76 dp; gambar ini memang sama dengan referensi. Set ini juga dipakai di layar Cuaca, butir pemeliharaan (tunas, tetes air) dan keadaan kosong. Aturannya: ikon selalu ditemani label teks dan disimpan sebagai PNG paling besar 128 px.
 - **Lordicon:** tidak dipakai untuk saat ini. Alasannya:
@@ -384,6 +384,7 @@ Direvisi 31 Desember 2026 mengikuti contoh layar dari pengguna.
 Direvisi 31 Desember 2026.
 - **Kepala:** foto sawah, avatar 96 dp yang menumpang di tepi bidang putih, nama panggilan, "Tersimpan di HP ini saja, tanpa akun", dan tombol "Ubah nama" yang membuka lembar di atas keyboard.
 - Dibuka dari tab Profil atau dengan mengetuk avatar di Beranda. Saat digulir, avatar mengecil ke bilah atas.
+- **Pilih avatar:** mengetuk avatar membuka lembar berisi enam avatar petani: bercaping, bercaping dan berkerudung, bertopi, berikat kepala, berpeci, dan berkerudung. Sekali ketuk langsung tersimpan. Bawaannya petani bercaping.
 - **Tampilan:** Ukuran teks Normal, Besar, atau Terbesar, dengan kalimat contoh.
 - **Suara:** Kecepatan bicara dan "Coba suara". Jika suara lokal belum tersedia: "Suara bahasa Indonesia belum terpasang. Teks tetap bisa dibaca."
 - **Panduan penyakit:** "Perbarui konten" dengan waktu terakhir berhasil, atau "1 panduan menunggu unduhan".
@@ -635,7 +636,7 @@ Semuanya memakai widget bawaan Flutter, tanpa paket tambahan.
 | `daun-blas.webp` | commons.wikimedia.org, "File:Rice blast.jpg" | USDA | Domain publik |
 | `daun-hawar.webp` | commons.wikimedia.org, "File:Bacterial blight of rice.jpeg" | Donald Groth, LSU AgCenter, Bugwood.org | CC BY 3.0 US. Wajib menyebut nama dan bahwa foto dipotong |
 | `daun-sehat.webp` | commons.wikimedia.org, "File:Oryza sativa at Kadavoor.jpg" | © 2009 Jee & Rani Nature Photography | CC BY-SA 4.0. Wajib menyebut nama dan bahwa foto dipotong |
-| `aset/ref/avatar.svg` | Gambar sendiri | Pemilik proyek | Bebas dipakai |
+| `aset/avatar/*.svg` (enam avatar petani) | Gambar sendiri | Pemilik proyek | Bebas dipakai |
 
 Referensi dari Dribbble tidak bisa diambil karena situs itu menolak akses otomatis. Flutter Library juga tidak punya template pertanian atau cuaca; satu-satunya yang relevan adalah komponen BottomNavBar gratis.
 

@@ -32,7 +32,7 @@ class LayarBeranda extends ConsumerWidget {
     final adaTile = cuaca is CuacaTersedia;
     final tileBertumpuk = mq.textScaler.scale(1) > 1.3;
     final sekarang = ref.watch(jamProvider)();
-    final nama = ref.watch(profilProvider).value?.nama ?? namaBawaan;
+    final profil = ref.watch(profilProvider).value ?? const Profil();
     final teks = Theme.of(context).textTheme;
 
     final header = ConstrainedBox(
@@ -76,7 +76,8 @@ class LayarBeranda extends ConsumerWidget {
                       Expanded(
                         child: Align(
                           alignment: Alignment.centerLeft,
-                          child: _Sapaan(sapaan: sapaan(sekarang), nama: nama),
+                          child: _Sapaan(
+                              sapaan: sapaan(sekarang), nama: profil.nama, avatar: profil.avatar),
                         ),
                       ),
                       if (ref.watch(offlineProvider).value ?? false) const _ChipOffline(),
@@ -137,10 +138,11 @@ class LayarBeranda extends ConsumerWidget {
 
 /// Avatar dan sapaan. Diketuk untuk membuka tab Profil.
 class _Sapaan extends StatelessWidget {
-  const _Sapaan({required this.sapaan, required this.nama});
+  const _Sapaan({required this.sapaan, required this.nama, required this.avatar});
 
   final String sapaan;
   final String nama;
+  final Avatar avatar;
 
   @override
   Widget build(BuildContext context) => Semantics(
@@ -166,8 +168,7 @@ class _Sapaan extends StatelessWidget {
                         BoxShadow(color: Warna.permukaan, spreadRadius: 2),
                       ],
                     ),
-                    child: Image.asset('assets/gambar/ref/avatar.webp',
-                        width: 44, height: 44, cacheWidth: 176, excludeFromSemantics: true),
+                    child: AvatarPetani(avatar, ukuran: 44),
                   ),
                   const SizedBox(width: 10),
                   Flexible(

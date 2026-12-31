@@ -69,7 +69,7 @@ flutter:
   assets:
     - assets/gambar/foto/
     - assets/gambar/fluent/
-    - assets/gambar/ref/
+    - assets/gambar/avatar/
     - assets/gambar/splash/
     - assets/logo/
     - assets/model/

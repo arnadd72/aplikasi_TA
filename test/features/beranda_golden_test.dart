@@ -71,6 +71,12 @@ void main() {
     t.view.viewInsets = FakeViewPadding.zero;
     await t.tap(find.text('Batal'));
     await t.pumpAndSettle();
+    await t.tap(find.bySemanticsLabel('Ganti avatar'));
+    await t.pumpAndSettle();
+    await muatGambar(t);
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/profil_avatar.png'));
+    await t.tap(find.byKey(const Key('avatar-caping')));
+    await t.pumpAndSettle();
     await t.drag(find.byKey(const Key('gulir-profil')), const Offset(0, -900));
     await t.pumpAndSettle();
     await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/profil_gulir.png'));

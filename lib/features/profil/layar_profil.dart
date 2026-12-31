@@ -8,6 +8,7 @@ import '../../app/rute.dart';
 import '../../core/tema/ikon.dart';
 import '../../core/tema/tema.dart';
 import '../beranda/header_beranda.dart';
+import 'lembar_avatar.dart';
 import 'lembar_ubah_nama.dart';
 import 'profil.dart';
 
@@ -28,10 +29,18 @@ class _LayarProfilState extends ConsumerState<LayarProfil> {
 
   late final _gulir = ScrollController()..addListener(_saatDigulir);
   bool _bilahTampil = false;
+  bool _namaTampil = false;
 
   void _saatDigulir() {
-    final tampil = _gulir.offset > _batasBilah;
-    if (tampil != _bilahTampil) setState(() => _bilahTampil = tampil);
+    final bilah = _gulir.offset > _batasBilah;
+    // Nama menyusul setelah nama di isi hilang di bawah bilah.
+    final nama = _gulir.offset > _batasBilah + MediaQuery.textScalerOf(context).scale(32);
+    if (bilah != _bilahTampil || nama != _namaTampil) {
+      setState(() {
+        _bilahTampil = bilah;
+        _namaTampil = nama;
+      });
+    }
   }
 
   @override
@@ -180,16 +189,31 @@ class _LayarProfilState extends ConsumerState<LayarProfil> {
                 ),
                 Positioned(
                   top: _tepiPutih - _avatar / 2 + geser,
-                  child: const DecoratedBox(
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      boxShadow: [
-                        BoxShadow(
-                            color: Warna.bayanganKaca, blurRadius: 18, offset: Offset(0, 6)),
-                        BoxShadow(color: Warna.permukaan, spreadRadius: 4),
-                      ],
+                  child: Semantics(
+                    button: true,
+                    label: 'Ganti avatar',
+                    child: GestureDetector(
+                      onTap: () => tampilkanPilihAvatar(context),
+                      child: Stack(
+                        children: [
+                          DecoratedBox(
+                            decoration: const BoxDecoration(
+                              shape: BoxShape.circle,
+                              boxShadow: [
+                                BoxShadow(
+                                    color: Warna.bayanganKaca,
+                                    blurRadius: 18,
+                                    offset: Offset(0, 6)),
+                                BoxShadow(color: Warna.permukaan, spreadRadius: 4),
+                              ],
+                            ),
+                            child: AvatarPetani(profil.avatar, ukuran: _avatar),
+                          ),
+                          const Positioned(
+                              right: 0, bottom: 0, child: LencanaAvatar(ikon: Ikon.edit)),
+                        ],
+                      ),
                     ),
-                    child: _Avatar(_avatar),
                   ),
                 ),
               ],
@@ -209,10 +233,9 @@ class _LayarProfilState extends ConsumerState<LayarProfil> {
                   padding: EdgeInsets.fromLTRB(Bentuk.margin, mq.padding.top, Bentuk.margin, 0),
                   child: Row(
                     children: [
-                      const _Avatar(36),
+                      AvatarPetani(profil.avatar, ukuran: 36),
                       const SizedBox(width: 10),
-                      // Dipasang hanya saat bilah tampil, agar nama tidak ada dua kali.
-                      if (_bilahTampil)
+                      if (_namaTampil)
                         Expanded(
                           child: Text(profil.nama,
                               maxLines: 1,
@@ -229,19 +252,6 @@ class _LayarProfilState extends ConsumerState<LayarProfil> {
       ),
     );
   }
-}
-
-class _Avatar extends StatelessWidget {
-  const _Avatar(this.ukuran);
-
-  final double ukuran;
-
-  @override
-  Widget build(BuildContext context) => Image.asset('assets/gambar/ref/avatar.webp',
-      width: ukuran,
-      height: ukuran,
-      cacheWidth: (ukuran * MediaQuery.devicePixelRatioOf(context)).round(),
-      excludeFromSemantics: true);
 }
 
 class _LabelGrup extends StatelessWidget {

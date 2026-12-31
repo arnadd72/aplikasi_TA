@@ -42,6 +42,27 @@ void main() {
     expect((p.nama, p.ukuranTeks, p.sudahSambutan), ('Sari', UkuranTeks.terbesar, true));
   });
 
+  test('avatar tersimpan; nama yang tidak dikenal kembali ke avatar pertama', () async {
+    final db = await bukaBasisData(
+        path: inMemoryDatabasePath,
+        pabrik: databaseFactoryFfi,
+        panduanAwal: File(asetPanduan).readAsStringSync());
+    final r = ProfilSqlite(db);
+    expect((await r.baca()).avatar, Avatar.caping);
+    await r.simpan(const Profil(avatar: Avatar.peci));
+    expect((await r.baca()).avatar, Avatar.peci);
+    await db.update('profil', {'avatar': 'dari_versi_baru'});
+    expect((await r.baca()).avatar, Avatar.caping);
+  });
+
+  test('ada enam avatar dan semua gambarnya tersedia', () {
+    expect(Avatar.values, hasLength(6));
+    expect({for (final a in Avatar.values) a.label}, hasLength(6));
+    for (final a in Avatar.values) {
+      expect(File(a.aset).existsSync(), isTrue, reason: a.aset);
+    }
+  });
+
   test('gagal menyimpan: profil di layar tidak berubah', () async {
     final repo = ProfilMemori(const Profil(nama: 'Darto'))..gagal = true;
     final c = ProviderContainer(overrides: [profilRepositoryProvider.overrideWithValue(repo)]);

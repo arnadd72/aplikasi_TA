@@ -47,10 +47,11 @@ void main() {
   });
 
   test('pembaruan dari skema 2 mempertahankan profil dan panduan', () async {
-    // Skema 2 = skema sekarang tanpa kolom ukuran_teks.
+    // Skema 2 = skema sekarang tanpa kolom ukuran_teks dan avatar.
     final lama = await buka(panduanAwal);
     await lama.update('profil', {'nama': 'Sari', 'sudah_sambutan': 1});
     await lama.execute('ALTER TABLE profil DROP COLUMN ukuran_teks');
+    await lama.execute('ALTER TABLE profil DROP COLUMN avatar');
     await lama.setVersion(2);
     await lama.close();
     final db = await buka(panduanAwal);
@@ -58,6 +59,19 @@ void main() {
     final p = await ProfilSqlite(db).baca();
     expect((p.nama, p.sudahSambutan, p.ukuranTeks), ('Sari', true, UkuranTeks.normal));
     expect(await PanduanSqlite(db).semuaAktif(), hasLength(4));
+  });
+
+  test('pembaruan dari skema 3 mempertahankan ukuran teks', () async {
+    // Skema 3 = skema sekarang tanpa kolom avatar.
+    final lama = await buka(panduanAwal);
+    await lama.update('profil', {'nama': 'Sari', 'ukuran_teks': 'besar'});
+    await lama.execute('ALTER TABLE profil DROP COLUMN avatar');
+    await lama.setVersion(3);
+    await lama.close();
+    final db = await buka(panduanAwal);
+    addTearDown(db.close);
+    final p = await ProfilSqlite(db).baca();
+    expect((p.nama, p.ukuranTeks, p.avatar), ('Sari', UkuranTeks.besar, Avatar.caping));
   });
 
   test('kelas yang hilang membatalkan seluruh pengisian', () async {

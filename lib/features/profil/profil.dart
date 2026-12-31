@@ -2,6 +2,10 @@ import 'package:flutter/widgets.dart' show StringCharacters;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sqflite/sqflite.dart';
 
+import 'avatar.dart';
+
+export 'avatar.dart';
+
 const String namaBawaan = 'Petani';
 const int panjangNamaMaks = 30;
 
@@ -24,16 +28,25 @@ class Profil {
     this.nama = namaBawaan,
     this.sudahSambutan = false,
     this.ukuranTeks = UkuranTeks.normal,
+    this.avatar = Avatar.caping,
   });
 
   final String nama;
   final bool sudahSambutan;
   final UkuranTeks ukuranTeks;
+  final Avatar avatar;
 
-  Profil salin({String? nama, bool? sudahSambutan, UkuranTeks? ukuranTeks}) => Profil(
+  Profil salin({
+    String? nama,
+    bool? sudahSambutan,
+    UkuranTeks? ukuranTeks,
+    Avatar? avatar,
+  }) =>
+      Profil(
         nama: nama ?? this.nama,
         sudahSambutan: sudahSambutan ?? this.sudahSambutan,
         ukuranTeks: ukuranTeks ?? this.ukuranTeks,
+        avatar: avatar ?? this.avatar,
       );
 }
 
@@ -62,6 +75,7 @@ class ProfilSqlite implements ProfilRepository {
       nama: baris.first['nama']! as String,
       sudahSambutan: baris.first['sudah_sambutan'] == 1,
       ukuranTeks: UkuranTeks.values.byName(baris.first['ukuran_teks']! as String),
+      avatar: Avatar.values.asNameMap()[baris.first['avatar']] ?? Avatar.caping,
     );
   }
 
@@ -72,6 +86,7 @@ class ProfilSqlite implements ProfilRepository {
           'nama': normalisasiNama(p.nama),
           'sudah_sambutan': p.sudahSambutan ? 1 : 0,
           'ukuran_teks': p.ukuranTeks.name,
+          'avatar': p.avatar.name,
         },
         where: 'id = 1',
       );
@@ -91,6 +106,8 @@ class ProfilNotifier extends AsyncNotifier<Profil> {
   Future<void> ubahNama(String nama) => _ubah((p) => p.salin(nama: normalisasiNama(nama)));
 
   Future<void> ubahUkuranTeks(UkuranTeks u) => _ubah((p) => p.salin(ukuranTeks: u));
+
+  Future<void> ubahAvatar(Avatar a) => _ubah((p) => p.salin(avatar: a));
 
   /// Layar baru berubah setelah penyimpanan berhasil.
   Future<void> _ubah(Profil Function(Profil lama) ubah) async {

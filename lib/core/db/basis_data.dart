@@ -2,11 +2,11 @@ import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 
 import '../../features/panduan/panduan.dart';
-import '../../features/profil/profil.dart' show UkuranTeks;
+import '../../features/profil/profil.dart' show Avatar, UkuranTeks;
 
 /// Versi skema. Rencana berikutnya menaikkan angka ini dan menambah tabel
 /// lewat `onUpgrade` (PRD bagian 7).
-const int versiSkema = 3;
+const int versiSkema = 4;
 
 /// [panduanAwal] adalah isi aset [asetPanduan], dipakai saat tabelnya dibuat.
 Future<Database> bukaBasisData({
@@ -31,10 +31,12 @@ Future<Database> bukaBasisData({
         await db.insert('profil', {'id': 1});
         await _skema2(db, panduanAwal);
         await _skema3(db);
+        await _skema4(db);
       },
       onUpgrade: (db, lama, _) async {
         if (lama < 2) await _skema2(db, panduanAwal);
         if (lama < 3) await _skema3(db);
+        if (lama < 4) await _skema4(db);
       },
     ),
   );
@@ -44,6 +46,10 @@ Future<Database> bukaBasisData({
 Future<void> _skema3(Database db) => db.execute(
     "ALTER TABLE profil ADD COLUMN ukuran_teks TEXT NOT NULL DEFAULT 'normal' "
     "CHECK (ukuran_teks IN ('normal', 'besar', 'terbesar'))");
+
+/// Avatar yang dipilih. Nilainya nama [Avatar].
+Future<void> _skema4(Database db) =>
+    db.execute("ALTER TABLE profil ADD COLUMN avatar TEXT NOT NULL DEFAULT 'caping'");
 
 /// Panduan dan hasil pemeriksaan. `onCreate` dan `onUpgrade` berjalan dalam
 /// transaksi, jadi isi yang gagal dibaca membatalkan semuanya.
