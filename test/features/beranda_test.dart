@@ -85,13 +85,31 @@ void main() {
     await pasangAplikasi(t, overrides: isi());
     await t.tap(find.text('Lainnya'));
     await t.pumpAndSettle();
-    for (final s in ['Cuaca', 'Panduan foto', 'Tentang aplikasi']) {
+    for (final s in ['Panduan foto', 'Tentang aplikasi']) {
       expect(find.text(s), findsOneWidget);
     }
+    expect(find.descendant(of: find.byType(BottomSheet), matching: find.text('Cuaca')), findsNothing);
     await t.binding.handlePopRoute();
     await t.pumpAndSettle();
     expect(find.text('Tentang aplikasi'), findsNothing);
     expect(find.byKey(const Key('layar-beranda')), findsOneWidget);
+  });
+
+  testWidgets('menu utama hanya Lahan, Penyakit, Cuaca dan Lainnya', (t) async {
+    await pasangAplikasi(t, overrides: isi());
+    for (final k in ['menu-lahan', 'menu-penyakit', 'menu-cuaca', 'menu-lainnya']) {
+      expect(find.byKey(Key(k)), findsOneWidget);
+    }
+    expect(find.text('Pantau'), findsNothing);
+    expect(find.text('Statistik'), findsNothing);
+  });
+
+  testWidgets('menu Cuaca membuka Cuaca', (t) async {
+    await pasangAplikasi(t, overrides: isi());
+    await t.tap(find.byKey(const Key('menu-cuaca')));
+    await t.pumpAndSettle();
+    expect(find.text('Cuaca'), findsOneWidget);
+    expect(find.byKey(const Key('layar-beranda')), findsNothing);
   });
 
   testWidgets('menu Penyakit membuka Info penyakit', (t) async {

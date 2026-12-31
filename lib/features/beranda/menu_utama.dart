@@ -12,7 +12,7 @@ const _gayaLabel = TextStyle(
   color: Warna.tinta,
 );
 
-/// Lima ikon menu utama (desain S01 butir 3).
+/// Empat ikon menu utama (desain S01 butir 3).
 class MenuUtama extends StatelessWidget {
   const MenuUtama({super.key});
 
@@ -29,10 +29,18 @@ class MenuUtama extends StatelessWidget {
             ketuk: () => context.go(Rute.lahan)),
         _Butir(kunci: 'menu-penyakit', label: 'Penyakit', ikon: gambar('menu-penyakit'),
             ketuk: () => context.push(Rute.penyakit)),
-        _Butir(kunci: 'menu-pantau', label: 'Pantau', ikon: gambar('menu-pantau'),
-            ketuk: () => context.push(Rute.pantau)),
-        _Butir(kunci: 'menu-statistik', label: 'Statistik', ikon: gambar('menu-statistik'),
-            ketuk: () => context.push(Rute.statistik)),
+        _Butir(
+          kunci: 'menu-cuaca',
+          label: 'Cuaca',
+          ikon: Container(
+            width: 46,
+            height: 46,
+            padding: const EdgeInsets.all(8),
+            decoration: const BoxDecoration(color: Warna.wadahLangit, shape: BoxShape.circle),
+            child: Image.asset('assets/gambar/fluent/cerah_berawan.png', cacheWidth: 90),
+          ),
+          ketuk: () => context.push(Rute.cuaca),
+        ),
         _Butir(
           kunci: 'menu-lainnya',
           label: 'Lainnya',
@@ -84,7 +92,7 @@ class _Butir extends StatelessWidget {
   }
 }
 
-/// Lembar "Lainnya": Cuaca, Panduan foto, Tentang aplikasi.
+/// Lembar "Lainnya": Panduan foto dan Tentang aplikasi.
 Future<void> tampilkanLembarLainnya(BuildContext context) {
   final router = GoRouter.of(context);
   return showModalBottomSheet<void>(
@@ -104,7 +112,6 @@ Future<void> tampilkanLembarLainnya(BuildContext context) {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            butir(Symbols.partly_cloudy_day_rounded, 'Cuaca', Rute.cuaca),
             butir(Symbols.photo_camera_rounded, 'Panduan foto', Rute.panduanFoto),
             butir(Symbols.info_rounded, 'Tentang aplikasi', Rute.tentang),
             const SizedBox(height: 8),

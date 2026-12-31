@@ -15,8 +15,6 @@ abstract final class Rute {
   static const periksa = '/periksa';
   static const cuaca = '/cuaca';
   static const penyakit = '/penyakit';
-  static const pantau = '/pantau';
-  static const statistik = '/statistik';
   static const panduanFoto = '/panduan-foto';
   static const tentang = '/tentang';
 }
@@ -47,8 +45,6 @@ GoRouter buatRouter({required String lokasiAwal}) {
       _segera(Rute.periksa, 'Periksa daun'),
       _segera(Rute.cuaca, 'Cuaca'),
       _segera(Rute.penyakit, 'Info penyakit'),
-      _segera(Rute.pantau, 'Pemantauan'),
-      _segera(Rute.statistik, 'Statistik'),
       _segera(Rute.panduanFoto, 'Panduan foto'),
       _segera(Rute.tentang, 'Tentang aplikasi'),
     ],
