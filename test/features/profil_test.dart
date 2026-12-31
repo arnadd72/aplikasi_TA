@@ -1,6 +1,9 @@
+import 'dart:io';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:padi_scan/core/db/basis_data.dart';
+import 'package:padi_scan/features/panduan/panduan.dart';
 import 'package:padi_scan/features/profil/profil.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
@@ -10,7 +13,9 @@ void main() {
   setUpAll(sqfliteFfiInit);
 
   Future<ProfilSqlite> baru() async => ProfilSqlite(await bukaBasisData(
-      path: inMemoryDatabasePath, pabrik: databaseFactoryFfi));
+      path: inMemoryDatabasePath,
+      pabrik: databaseFactoryFfi,
+      panduanAwal: File(asetPanduan).readAsStringSync()));
 
   test('instalasi baru: Petani, belum sambutan', () async {
     final p = await (await baru()).baca();

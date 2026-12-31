@@ -1,11 +1,18 @@
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 
+import '../../features/panduan/panduan.dart';
+
 /// Versi skema. Rencana berikutnya menaikkan angka ini dan menambah tabel
 /// lewat `onUpgrade` (PRD bagian 7).
-const int versiSkema = 1;
+const int versiSkema = 2;
 
-Future<Database> bukaBasisData({String? path, DatabaseFactory? pabrik}) async {
+/// [panduanAwal] adalah isi aset [asetPanduan], dipakai saat tabelnya dibuat.
+Future<Database> bukaBasisData({
+  required String panduanAwal,
+  String? path,
+  DatabaseFactory? pabrik,
+}) async {
   final f = pabrik ?? databaseFactory;
   final lokasi = path ?? join(await f.getDatabasesPath(), 'sipadi.db');
   return f.openDatabase(
@@ -21,7 +28,40 @@ Future<Database> bukaBasisData({String? path, DatabaseFactory? pabrik}) async {
             sudah_sambutan INTEGER NOT NULL DEFAULT 0 CHECK (sudah_sambutan IN (0, 1))
           )''');
         await db.insert('profil', {'id': 1});
+        await _skema2(db, panduanAwal);
+      },
+      onUpgrade: (db, lama, _) async {
+        if (lama < 2) await _skema2(db, panduanAwal);
       },
     ),
   );
+}
+
+/// Panduan dan hasil pemeriksaan. `onCreate` dan `onUpgrade` berjalan dalam
+/// transaksi, jadi isi yang gagal dibaca membatalkan semuanya.
+Future<void> _skema2(Database db, String panduanAwal) async {
+  await db.execute('''
+    CREATE TABLE panduan (
+      kelas TEXT NOT NULL,
+      versi INTEGER NOT NULL,
+      aktif INTEGER NOT NULL CHECK (aktif IN (0, 1)),
+      terbit_ms INTEGER NOT NULL,
+      isi_json TEXT NOT NULL,
+      PRIMARY KEY (kelas, versi)
+    )''');
+  await db.execute(
+      'CREATE UNIQUE INDEX panduan_satu_aktif ON panduan (kelas) WHERE aktif = 1');
+  await db.execute('''
+    CREATE TABLE pemeriksaan (
+      id TEXT PRIMARY KEY,
+      lahan_id TEXT,
+      kelas TEXT NOT NULL,
+      versi_panduan INTEGER NOT NULL,
+      foto TEXT NOT NULL,
+      skor REAL NOT NULL CHECK (skor BETWEEN 0 AND 1),
+      model_id TEXT NOT NULL,
+      waktu_ms INTEGER NOT NULL,
+      FOREIGN KEY (kelas, versi_panduan) REFERENCES panduan (kelas, versi)
+    )''');
+  await isiPanduanAwal(db, panduanAwal);
 }

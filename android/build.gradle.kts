@@ -16,6 +16,15 @@ subprojects {
     project.layout.buildDirectory.value(newSubprojectBuildDir)
 }
 subprojects {
+    // Paket tanpa ndkVersion memakai bawaan AGP dan memicu unduhan NDK kedua.
+    // Samakan dengan `flutter.ndkVersion` yang sudah terpasang.
+    plugins.withId("com.android.library") {
+        extensions.configure<com.android.build.gradle.LibraryExtension> {
+            ndkVersion = "28.2.13676358"
+        }
+    }
+}
+subprojects {
     project.evaluationDependsOn(":app")
 }
 

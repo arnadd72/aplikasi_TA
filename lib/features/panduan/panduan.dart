@@ -1,0 +1,137 @@
+import 'dart:convert';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sqflite/sqflite.dart';
+
+import '../deteksi/kelas_daun.dart';
+
+const String asetPanduan = 'assets/panduan/panduan.json';
+
+class Sumber {
+  Sumber.dariJson(Map<String, dynamic> j)
+      : judul = j['judul'] as String,
+        lembaga = j['lembaga'] as String,
+        tahun = j['tahun'] as int?,
+        tautan = j['tautan'] as String;
+
+  final String judul;
+  final String lembaga;
+  final int? tahun;
+  final String tautan;
+}
+
+class Langkah {
+  Langkah.dariJson(Map<String, dynamic> j)
+      : judul = j['judul'] as String,
+        isi = j['isi'] as String?,
+        sumber = j['sumber'] as int?;
+
+  final String judul;
+  final String? isi;
+
+  /// Indeks ke [Panduan.sumber]. Kosong hanya pada daun sehat.
+  final int? sumber;
+}
+
+/// Satu versi panduan untuk satu kondisi daun.
+class Panduan {
+  Panduan.dariJson(Map<String, dynamic> j, {required this.versi, required this.terbit})
+      : kelas = KelasDaun.dariId(j['kelas'] as String),
+        ciri = j['ciri'] as String,
+        gejala = j['gejala'] as String,
+        catatan = j['catatan'] as String?,
+        penyebab = j['penyebab'] as String?,
+        penanganan = _langkah(j['penanganan']),
+        pengantarPencegahan = j['pengantar_pencegahan'] as String?,
+        pencegahan = _langkah(j['pencegahan']),
+        kapanMintaBantuan = j['minta_bantuan'] as String?,
+        sumber = [
+          for (final s in j['sumber'] as List) Sumber.dariJson(s as Map<String, dynamic>)
+        ],
+        gambar = (j['gambar'] as List).cast<String>();
+
+  final KelasDaun kelas;
+  final int versi;
+  final DateTime terbit;
+  final String ciri;
+  final String gejala;
+  final String? catatan;
+  final String? penyebab;
+  final List<Langkah> penanganan;
+  final String? pengantarPencegahan;
+  final List<Langkah> pencegahan;
+  final String? kapanMintaBantuan;
+  final List<Sumber> sumber;
+  final List<String> gambar;
+
+  static List<Langkah> _langkah(Object? j) =>
+      [for (final l in j! as List) Langkah.dariJson(l as Map<String, dynamic>)];
+}
+
+/// Isi aset per kelas, urut sesuai [KelasDaun].
+/// Melempar bila ada kelas yang hilang atau ganda.
+(DateTime, List<Map<String, dynamic>>) _uraiAset(String json) {
+  final akar = jsonDecode(json) as Map<String, dynamic>;
+  final isi = (akar['panduan'] as List).cast<Map<String, dynamic>>();
+  return (
+    DateTime.parse(akar['terbit'] as String),
+    [for (final k in KelasDaun.values) isi.singleWhere((p) => p['kelas'] == k.id)],
+  );
+}
+
+/// Panduan versi 0 dari aset.
+List<Panduan> bacaPanduanAwal(String json) {
+  final (terbit, isi) = _uraiAset(json);
+  return [for (final p in isi) Panduan.dariJson(p, versi: 0, terbit: terbit)];
+}
+
+Future<void> isiPanduanAwal(DatabaseExecutor db, String json) async {
+  bacaPanduanAwal(json); // Isi yang tidak terbaca ditolak sebelum disimpan.
+  final (terbit, isi) = _uraiAset(json);
+  for (final p in isi) {
+    await db.insert('panduan', {
+      'kelas': p['kelas'],
+      'versi': 0,
+      'aktif': 1,
+      'terbit_ms': terbit.millisecondsSinceEpoch,
+      'isi_json': jsonEncode(p),
+    });
+  }
+}
+
+abstract interface class PanduanRepository {
+  /// Panduan aktif, urut sesuai [KelasDaun].
+  Future<List<Panduan>> semuaAktif();
+  Future<Panduan> aktif(KelasDaun k);
+}
+
+class PanduanSqlite implements PanduanRepository {
+  PanduanSqlite(this._db);
+
+  final Database _db;
+
+  @override
+  Future<List<Panduan>> semuaAktif() async {
+    final baris = await _db.query('panduan', where: 'aktif = 1');
+    return baris.map(_baca).toList()
+      ..sort((a, b) => a.kelas.index.compareTo(b.kelas.index));
+  }
+
+  @override
+  Future<Panduan> aktif(KelasDaun k) async => _baca((await _db
+          .query('panduan', where: 'aktif = 1 AND kelas = ?', whereArgs: [k.id]))
+      .single);
+
+  Panduan _baca(Map<String, Object?> b) => Panduan.dariJson(
+        jsonDecode(b['isi_json']! as String) as Map<String, dynamic>,
+        versi: b['versi']! as int,
+        terbit: DateTime.fromMillisecondsSinceEpoch(b['terbit_ms']! as int),
+      );
+}
+
+/// Di-override di `main` dengan [PanduanSqlite] dan di tes dengan repositori memori.
+final panduanRepositoryProvider =
+    Provider<PanduanRepository>((_) => throw UnimplementedError('panduanRepositoryProvider'));
+
+final semuaPanduanProvider =
+    FutureProvider<List<Panduan>>((ref) => ref.watch(panduanRepositoryProvider).semuaAktif());

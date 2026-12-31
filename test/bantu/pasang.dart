@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
@@ -5,6 +7,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:padi_scan/app/app.dart';
 import 'package:padi_scan/app/rute.dart';
 import 'package:padi_scan/core/jaringan/jaringan.dart';
+import 'package:padi_scan/features/deteksi/kelas_daun.dart';
+import 'package:padi_scan/features/panduan/panduan.dart';
 import 'package:padi_scan/features/profil/profil.dart';
 
 /// Repositori profil di memori untuk tes widget.
@@ -18,6 +22,17 @@ class ProfilMemori implements ProfilRepository {
 
   @override
   Future<void> simpan(Profil p) async => profil = p;
+}
+
+/// Panduan bawaan dari aset yang sama dengan aplikasi.
+class PanduanMemori implements PanduanRepository {
+  final _semua = bacaPanduanAwal(File(asetPanduan).readAsStringSync());
+
+  @override
+  Future<List<Panduan>> semuaAktif() async => _semua;
+
+  @override
+  Future<Panduan> aktif(KelasDaun k) async => _semua[k.index];
 }
 
 /// Pasang aplikasi di layar acuan 360 × 760 dp (desain S01).
@@ -41,6 +56,7 @@ Future<void> pasangAplikasi(
   await t.pumpWidget(ProviderScope(
     overrides: [
       profilRepositoryProvider.overrideWithValue(repo ?? ProfilMemori()),
+      panduanRepositoryProvider.overrideWithValue(PanduanMemori()),
       offlineProvider.overrideWith((_) => Stream.value(offline)),
       ...overrides,
     ],

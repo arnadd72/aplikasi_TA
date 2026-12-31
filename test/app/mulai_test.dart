@@ -5,13 +5,14 @@ import '../bantu/pasang.dart';
 
 void main() {
   testWidgets('basis data gagal dibuka: tampil pesan, tidak macet di splash', (t) async {
-    final app = await siapkanAplikasi(bukaRepo: () async => throw Exception('disk penuh'));
+    final app = await siapkanAplikasi(bukaData: () async => throw Exception('disk penuh'));
     await t.pumpWidget(app);
     expect(find.textContaining('tidak bisa membuka data'), findsOneWidget);
   });
 
   testWidgets('basis data terbuka: pemasangan pertama mulai di Sambutan', (t) async {
-    final app = await siapkanAplikasi(bukaRepo: () async => ProfilMemori());
+    final app = await siapkanAplikasi(
+        bukaData: () async => (profil: ProfilMemori(), panduan: PanduanMemori()));
     await t.pumpWidget(app);
     await t.pumpAndSettle();
     expect(find.text('Daun sehat, panen selamat.'), findsOneWidget);

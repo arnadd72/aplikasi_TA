@@ -6,6 +6,7 @@ import 'app/app.dart';
 import 'app/layar_gagal_mulai.dart';
 import 'app/rute.dart';
 import 'core/db/basis_data.dart';
+import 'features/panduan/panduan.dart';
 import 'features/pembuka/layar_pembuka.dart';
 import 'features/profil/profil.dart';
 
@@ -24,17 +25,22 @@ void main() {
   ));
 }
 
+typedef DataLokal = ({ProfilRepository profil, PanduanRepository panduan});
+
 /// Membuka data lokal selagi [LayarPembuka] tampil.
 /// Bila gagal (penyimpanan penuh atau rusak), tampilkan pesan alih-alih
 /// tertahan di splash selamanya.
 Future<Widget> siapkanAplikasi({
-  Future<ProfilRepository> Function() bukaRepo = _bukaRepoSqlite,
+  Future<DataLokal> Function() bukaData = _bukaDataSqlite,
 }) async {
   try {
-    final repo = await bukaRepo();
-    final profil = await repo.baca();
+    final data = await bukaData();
+    final profil = await data.profil.baca();
     return ProviderScope(
-      overrides: [profilRepositoryProvider.overrideWithValue(repo)],
+      overrides: [
+        profilRepositoryProvider.overrideWithValue(data.profil),
+        panduanRepositoryProvider.overrideWithValue(data.panduan),
+      ],
       child: SipadiApp(
         lokasiAwal: profil.sudahSambutan ? Rute.beranda : Rute.sambutan,
       ),
@@ -45,4 +51,7 @@ Future<Widget> siapkanAplikasi({
   }
 }
 
-Future<ProfilRepository> _bukaRepoSqlite() async => ProfilSqlite(await bukaBasisData());
+Future<DataLokal> _bukaDataSqlite() async {
+  final db = await bukaBasisData(panduanAwal: await rootBundle.loadString(asetPanduan));
+  return (profil: ProfilSqlite(db), panduan: PanduanSqlite(db));
+}

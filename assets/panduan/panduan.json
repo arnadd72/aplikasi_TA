@@ -1,0 +1,179 @@
+{
+  "terbit": "2026-12-31",
+  "panduan": [
+    {
+      "kelas": "bercak_cokelat",
+      "ciri": "Bercak cokelat, tengahnya abu-abu",
+      "gejala": "Bercak cokelat pada daun, bisa membesar sampai sekitar 10 mm. Bagian tengahnya abu-abu dengan tepi gelap.",
+      "catatan": null,
+      "penyebab": "Jamur Bipolaris oryzae.",
+      "penanganan": [
+        {
+          "judul": "Sesuaikan pemupukan",
+          "isi": "Periksa kemungkinan kekurangan hara di lahan, lalu beri pupuk sesuai anjuran setempat.",
+          "sumber": 0
+        },
+        {
+          "judul": "Pantau perubahan gejala",
+          "isi": "Amati lagi daunnya setelah pemupukan diperbaiki.",
+          "sumber": 0
+        }
+      ],
+      "pengantar_pencegahan": null,
+      "pencegahan": [
+        {
+          "judul": "Rendam benih di air panas 53–54 °C selama 10–12 menit.",
+          "sumber": 0
+        },
+        {
+          "judul": "Gunakan varietas tahan.",
+          "sumber": 0
+        },
+        {
+          "judul": "Beri pupuk sesuai anjuran.",
+          "sumber": 0
+        },
+        {
+          "judul": "Benamkan atau musnahkan jerami dan singgang setelah panen.",
+          "sumber": 0
+        }
+      ],
+      "minta_bantuan": "Bila bercak terus bertambah, minta penyuluh (PPL) atau petugas POPT memeriksa di sawah.",
+      "sumber": [
+        {
+          "judul": "Rice brown leaf spot (427)",
+          "lembaga": "G. Jackson, Lucidcentral",
+          "tahun": 2025,
+          "tautan": "https://apps.lucidcentral.org/pppw_v13/text/web_mini/entities/rice_brown_leaf_spot_427.htm"
+        }
+      ],
+      "gambar": [
+        "assets/panduan/gambar/bercak.webp"
+      ]
+    },
+    {
+      "kelas": "blas_daun",
+      "ciri": "Bercak berbentuk belah ketupat",
+      "gejala": "Bercak cokelat berbentuk belah ketupat pada daun.",
+      "catatan": null,
+      "penyebab": "Jamur Pyricularia oryzae.",
+      "penanganan": [
+        {
+          "judul": "Pantau perkembangan bercak",
+          "isi": "Perhatikan apakah bercak bertambah atau muncul di leher malai.",
+          "sumber": 0
+        },
+        {
+          "judul": "Hubungi penyuluh bila bertambah",
+          "isi": "Tindakannya ditentukan bersama PPL atau POPT sesuai kondisi tanaman.",
+          "sumber": 0
+        }
+      ],
+      "pengantar_pencegahan": null,
+      "pencegahan": [
+        {
+          "judul": "Gunakan varietas tahan yang cocok untuk daerah Anda, dan lakukan pergiliran varietas.",
+          "sumber": 0
+        },
+        {
+          "judul": "Hindari pupuk N berlebihan. Beri N dan K secara berimbang.",
+          "sumber": 0
+        },
+        {
+          "judul": "Jangan menanam terlalu rapat, atau gunakan sistem legowo.",
+          "sumber": 0
+        },
+        {
+          "judul": "Terapkan pengairan berselang.",
+          "sumber": 0
+        },
+        {
+          "judul": "Bersihkan gulma dan sisa tanaman yang sakit. Komposkan jerami sebelum dikembalikan ke lahan.",
+          "sumber": 0
+        }
+      ],
+      "minta_bantuan": "Bila bercak bertambah atau gejala muncul di leher malai, hubungi penyuluh (PPL) atau petugas POPT.",
+      "sumber": [
+        {
+          "judul": "Penyakit Blas pada Tanaman Padi & Cara Pengendaliannya",
+          "lembaga": "BPTP Gorontalo",
+          "tahun": 2016,
+          "tautan": "https://repository.pertanian.go.id/bitstreams/20ae35e5-06c6-4523-b503-fd9f704bf888/download"
+        }
+      ],
+      "gambar": [
+        "assets/panduan/gambar/blas.webp"
+      ]
+    },
+    {
+      "kelas": "hawar_daun_bakteri",
+      "ciri": "Mengering dari ujung dan tepi daun",
+      "gejala": "Mula-mula muncul garis kekuningan seperti basah dari ujung daun, dengan tepi bergelombang. Lama-lama daun menjadi putih keabu-abuan.",
+      "catatan": "Nama ini menjelaskan gejalanya. Penyebab pastinya perlu diperiksa di sawah.",
+      "penyebab": "Salah satu kemungkinannya bakteri Xanthomonas oryzae pv. oryzae. Penyebab perlu dipastikan di lapangan.",
+      "penanganan": [
+        {
+          "judul": "Pastikan penyebabnya",
+          "isi": "Minta penyuluh (PPL) atau petugas POPT memeriksa langsung di sawah.",
+          "sumber": 0
+        },
+        {
+          "judul": "Bila dipastikan hawar daun bakteri",
+          "isi": "Perbaiki drainase pada lahan yang tergenang, dan jangan menambah pupuk nitrogen berlebihan.",
+          "sumber": 0
+        }
+      ],
+      "pengantar_pencegahan": "Bila sudah dipastikan hawar daun bakteri:",
+      "pencegahan": [
+        {
+          "judul": "Gunakan varietas tahan.",
+          "sumber": 0
+        },
+        {
+          "judul": "Atur pemupukan dan jarak tanam.",
+          "sumber": 0
+        },
+        {
+          "judul": "Bersihkan gulma dan sisa tanaman.",
+          "sumber": 0
+        },
+        {
+          "judul": "Kelola pengairan sesuai anjuran setempat.",
+          "sumber": 0
+        }
+      ],
+      "minta_bantuan": "Bila gejala meluas, minta PPL atau POPT memastikan penyebabnya.",
+      "sumber": [
+        {
+          "judul": "Rice bacterial blight",
+          "lembaga": "PhilRice",
+          "tahun": null,
+          "tautan": "https://dbmp.philrice.gov.ph/CPD/Stemborer/PDF%20files/Bacterial%20Leaf%20Blight%20fact%20sheet.pdf"
+        }
+      ],
+      "gambar": [
+        "assets/panduan/gambar/hawar.webp"
+      ]
+    },
+    {
+      "kelas": "daun_sehat",
+      "ciri": "Untuk pembanding, tanpa gejala",
+      "gejala": "Tidak tampak gejala penyakit pada daun.",
+      "catatan": null,
+      "penyebab": null,
+      "penanganan": [
+        {
+          "judul": "Tetap pantau secara berkala",
+          "isi": "Periksa lagi daunnya bila muncul bercak atau perubahan warna."
+        }
+      ],
+      "pengantar_pencegahan": null,
+      "pencegahan": [],
+      "minta_bantuan": null,
+      "sumber": [],
+      "gambar": [
+        "assets/panduan/gambar/sehat.webp"
+      ]
+    }
+  ]
+}

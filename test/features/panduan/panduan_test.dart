@@ -1,0 +1,95 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:padi_scan/core/db/basis_data.dart';
+import 'package:padi_scan/features/deteksi/kelas_daun.dart';
+import 'package:padi_scan/features/panduan/panduan.dart';
+import 'package:padi_scan/features/profil/profil.dart';
+import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+
+final panduanAwal = File(asetPanduan).readAsStringSync();
+
+void main() {
+  setUpAll(sqfliteFfiInit);
+  late Directory folder;
+  setUp(() => folder = Directory.systemTemp.createTempSync('sipadi'));
+  tearDown(() => folder.deleteSync(recursive: true));
+
+  Future<Database> buka(String json) => bukaBasisData(
+      path: '${folder.path}/uji.db', pabrik: databaseFactoryFfi, panduanAwal: json);
+
+  test('pemasangan baru berisi empat panduan aktif versi 0', () async {
+    final db = await buka(panduanAwal);
+    addTearDown(db.close);
+    final semua = await PanduanSqlite(db).semuaAktif();
+    expect(semua.map((p) => p.kelas), KelasDaun.values);
+    expect(semua.every((p) => p.versi == 0), isTrue);
+    expect((await PanduanSqlite(db).aktif(KelasDaun.blasDaun)).sumber.single.lembaga,
+        'BPTP Gorontalo');
+  });
+
+  test('pembaruan dari skema 1 mempertahankan nama petani', () async {
+    final lama = await databaseFactoryFfi.openDatabase('${folder.path}/uji.db',
+        options: OpenDatabaseOptions(
+            version: 1,
+            onCreate: (db, _) async {
+              await db.execute("CREATE TABLE profil (id INTEGER PRIMARY KEY, "
+                  "nama TEXT NOT NULL, sudah_sambutan INTEGER NOT NULL)");
+              await db.insert('profil', {'id': 1, 'nama': 'Sari', 'sudah_sambutan': 1});
+            }));
+    await lama.close();
+    final db = await buka(panduanAwal);
+    addTearDown(db.close);
+    expect((await ProfilSqlite(db).baca()).nama, 'Sari');
+    expect(await PanduanSqlite(db).semuaAktif(), hasLength(4));
+  });
+
+  test('kelas yang hilang membatalkan seluruh pengisian', () async {
+    final data = jsonDecode(panduanAwal) as Map<String, dynamic>;
+    (data['panduan'] as List).removeLast();
+    await expectLater(buka(jsonEncode(data)), throwsA(anything));
+    // Percobaan berikutnya dengan isi lengkap tetap berhasil dari awal.
+    final db = await buka(panduanAwal);
+    addTearDown(db.close);
+    expect(await PanduanSqlite(db).semuaAktif(), hasLength(4));
+  });
+
+  test('hanya satu versi aktif per kelas', () async {
+    final db = await buka(panduanAwal);
+    addTearDown(db.close);
+    final baris = (await db.query('panduan', limit: 1)).single;
+    await expectLater(db.insert('panduan', {...baris, 'versi': 1}),
+        throwsA(isA<DatabaseException>()));
+  });
+
+  group('isi panduan awal', () {
+    final semua = bacaPanduanAwal(panduanAwal);
+
+    test('setiap anjuran penyakit punya sumber lengkap dan gambar ada', () {
+      for (final p in semua) {
+        for (final g in p.gambar) {
+          expect(File(g).existsSync(), isTrue, reason: g);
+        }
+        expect(p.gambar.length, inInclusiveRange(1, 3));
+        if (p.kelas == KelasDaun.daunSehat) continue;
+        for (final l in [...p.penanganan, ...p.pencegahan]) {
+          final s = p.sumber[l.sumber!];
+          expect(s.judul, isNotEmpty);
+          expect(s.lembaga, isNotEmpty);
+          expect(Uri.parse(s.tautan).isScheme('https'), isTrue);
+        }
+      }
+    });
+
+    test('daun sehat tanpa penyebab', () {
+      expect(semua.last.kelas, KelasDaun.daunSehat);
+      expect(semua.last.penyebab, isNull);
+    });
+
+    test('tanpa pengendalian kimia', () {
+      expect(panduanAwal.toLowerCase(),
+          isNot(matches(RegExp('fungisida|bakterisida|pestisida|ml/l|dosis'))));
+    });
+  });
+}
