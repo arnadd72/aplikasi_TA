@@ -138,7 +138,9 @@ Cabang lokal `layar-lahan`, bertumpu di atas `layar-riwayat`. Belum digabung ke 
 - **Belum ada:** lokasi lahan (menunggu Cuaca) dan ekspor PDF.
 - **Batas yang diketahui:** bila Android mematikan aplikasi saat petani memotret dari form lahan, foto itu dibuka di layar Periksa saat aplikasi dibuka lagi.
 - **Tes:** 293 tes lulus, satu dilewati. `flutter analyze` bersih. Jalankan `beranda_golden_test.dart` utuh dalam satu proses, karena gambar "lahan kosong" bisa bergeser satu piksel bila urutan tesnya berubah.
-- **Belum diuji di HP.** HP sudah dicolok tetapi layarnya masih terkunci.
+- **Dicek di HP (sebagian, 1 Januari 2027):** pembaruan basis data ke skema 5 dengan profil dan empat panduan tetap ada, halaman Lahan kosong, form tambah lahan (nama kosong ditolak, 1,2 ha, saran varietas, kalender Indonesia, foto galeri), daftar lahan, dan detail lahan.
+- **Belum dicek di HP** karena layar HP terkunci lagi: ubah dan hapus lahan, dialog "Buang isian ini?", kartu lahan di Beranda, pemeriksaan daun dengan lahan dipilih, dan halaman Riwayat (saringan, pencarian, ganti lahan, hapus).
+- **Data uji masih ada di HP dan harus dihapus setelah pengecekan:** lahan "Uji SIPADI", serta `sipadi_uji_lahan.jpg` dan `sipadi_uji_daun.jpg` di folder Pictures, dan `/sdcard/ui.xml`.
 
 ## Langkah berikutnya
 
