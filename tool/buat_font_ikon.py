@@ -30,6 +30,22 @@ IKON = {
     'cloud': 0xF15C,
     'cloud_off': 0xE2C1,
     'humidity_mid': 0xF165,
+    'arrow_back': 0xE5C4,
+    'zoom_out_map': 0xE56B,
+    'close': 0xE5CD,
+    'menu_book': 0xEA19,
+    'check': 0xE668,
+    'expand_more': 0xE5CF,
+    'open_in_new': 0xE89E,
+    'eco': 0xEA35,
+    'center_focus_strong': 0xE3B4,
+    'wb_sunny': 0xE430,
+    'check_circle': 0xF0BE,
+    'error': 0xF8B6,
+    'flash_off': 0xE3E6,
+    'flash_on': 0xE3E7,
+    'photo_library': 0xE413,
+    'help': 0xE8FD,
 }
 
 akar = Path(__file__).resolve().parent.parent

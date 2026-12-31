@@ -48,7 +48,8 @@ class Panduan {
         sumber = [
           for (final s in j['sumber'] as List) Sumber.dariJson(s as Map<String, dynamic>)
         ],
-        gambar = (j['gambar'] as List).cast<String>();
+        gambar = (j['gambar'] as List).cast<String>(),
+        kreditGambar = j['kredit_gambar'] as String;
 
   final KelasDaun kelas;
   final int versi;
@@ -63,6 +64,9 @@ class Panduan {
   final String? kapanMintaBantuan;
   final List<Sumber> sumber;
   final List<String> gambar;
+
+  /// Wajib tampil: sebagian foto berlisensi CC BY dan CC BY-SA.
+  final String kreditGambar;
 
   static List<Langkah> _langkah(Object? j) =>
       [for (final l in j! as List) Langkah.dariJson(l as Map<String, dynamic>)];

@@ -46,6 +46,9 @@ abstract final class Warna {
   /// Lembar bawah: tirai di belakangnya dan pegangannya.
   static const tirai = Color(0x730F1411);
   static const pegangan = Color(0xFFC3CCC5);
+
+  /// Lapisan gelap di puncak foto, di belakang status bar.
+  static const gelapFoto = [Color(0x9E1B211D), Color(0x001B211D)];
 }
 
 /// Warna adegan splash (desain bagian 6, Splash). Hijaunya lebih cerah daripada
@@ -66,7 +69,7 @@ abstract final class WarnaPembuka {
 /// Pasangan warna teks dan wadah untuk satu kondisi daun.
 typedef WarnaPasangan = ({Color teks, Color wadah});
 
-/// Warna kondisi daun (desain bagian 3.1). Selalu disertai nama dan ikon.
+/// Warna kondisi daun dan pita keterangan (desain bagian 3.1). Selalu disertai nama dan ikon.
 abstract final class WarnaKondisi {
   static const bercakCokelat = (teks: Color(0xFF7A4A1F), wadah: Color(0xFFF5EADF));
   static const blasDaun = (teks: Color(0xFFA83A2A), wadah: Color(0xFFFBE6E1));
@@ -74,4 +77,6 @@ abstract final class WarnaKondisi {
   static const daunSehat = (teks: Color(0xFF1E5A23), wadah: Color(0xFFE3F1DF));
   static const belumDikenali = (teks: Color(0xFF4A5866), wadah: Color(0xFFECF0F3));
   static const peringatanMutu = (teks: Color(0xFF8C5A00), wadah: Color(0xFFFFF4D6));
+  static const info = (teks: Warna.diAtasWadahLangit, wadah: Warna.wadahLangit);
+  static const galat = (teks: Warna.galat, wadah: Color(0xFFFCE8E6));
 }

@@ -2,6 +2,9 @@ import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/beranda/layar_beranda.dart';
+import '../features/deteksi/kelas_daun.dart';
+import '../features/panduan/layar_detail_penyakit.dart';
+import '../features/panduan/layar_info_penyakit.dart';
 import '../features/sambutan/layar_sambutan.dart';
 import 'kerangka_navigasi.dart';
 import 'layar_segera.dart';
@@ -44,7 +47,16 @@ GoRouter buatRouter({required String lokasiAwal}) {
       ),
       _segera(Rute.periksa, 'Periksa daun'),
       _segera(Rute.cuaca, 'Cuaca'),
-      _segera(Rute.penyakit, 'Info penyakit'),
+      GoRoute(
+        path: Rute.penyakit,
+        builder: (_, _) => const LayarInfoPenyakit(),
+        routes: [
+          GoRoute(
+            path: ':kelas',
+            builder: (_, s) => LayarDetailPenyakit(KelasDaun.dariId(s.pathParameters['kelas']!)),
+          ),
+        ],
+      ),
       _segera(Rute.panduanFoto, 'Panduan foto'),
       _segera(Rute.tentang, 'Tentang aplikasi'),
     ],

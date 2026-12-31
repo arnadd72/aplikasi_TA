@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../app/rute.dart';
 import '../../core/tema/ikon.dart';
 import '../../core/tema/tema.dart';
+import '../../core/widget/kerangka_foto.dart';
 
 const _gayaLabel = TextStyle(
   fontSize: 13.5,
@@ -110,15 +111,7 @@ Future<void> tampilkanLembarLainnya(BuildContext context) {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Container(
-              width: 36,
-              height: 4,
-              margin: const EdgeInsets.only(top: 10, bottom: 16),
-              decoration: BoxDecoration(
-                color: Warna.pegangan,
-                borderRadius: BorderRadius.circular(2),
-              ),
-            ),
+            const Pegangan(),
             butir(Ikon.photoCamera, 'Panduan foto', Rute.panduanFoto),
             butir(Ikon.info, 'Tentang aplikasi', Rute.tentang),
             const SizedBox(height: 12),

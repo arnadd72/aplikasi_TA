@@ -49,6 +49,24 @@ void main() {
     await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/lembar_lainnya.png'));
   });
 
+  testWidgets('info penyakit', (t) async {
+    await pasangAplikasi(t, lokasiAwal: Rute.penyakit);
+    await muatGambar(t);
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/info_penyakit.png'));
+  });
+
+  testWidgets('detail penyakit', (t) async {
+    await pasangAplikasi(t, lokasiAwal: '${Rute.penyakit}/hawar_daun_bakteri');
+    await muatGambar(t);
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('goldens/detail_penyakit.png'));
+    await t.drag(find.byType(CustomScrollView), const Offset(0, -420));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Pencegahan'));
+    await t.pumpAndSettle();
+    await expectLater(
+        find.byType(MaterialApp), matchesGoldenFile('goldens/detail_penyakit_gulir.png'));
+  });
+
   for (final ms in [900, 1700, 2600]) {
     testWidgets('pembuka $ms ms', (t) async {
       t.view.physicalSize = const Size(360, 760);

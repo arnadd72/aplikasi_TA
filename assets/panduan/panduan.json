@@ -49,7 +49,8 @@
       ],
       "gambar": [
         "assets/panduan/gambar/bercak.webp"
-      ]
+      ],
+      "kredit_gambar": "GarryMann, Wikimedia Commons (domain publik)"
     },
     {
       "kelas": "blas_daun",
@@ -103,7 +104,8 @@
       ],
       "gambar": [
         "assets/panduan/gambar/blas.webp"
-      ]
+      ],
+      "kredit_gambar": "USDA, Wikimedia Commons (domain publik)"
     },
     {
       "kelas": "hawar_daun_bakteri",
@@ -153,7 +155,8 @@
       ],
       "gambar": [
         "assets/panduan/gambar/hawar.webp"
-      ]
+      ],
+      "kredit_gambar": "Donald Groth, LSU AgCenter, Bugwood.org (CC BY 3.0 US), dipotong"
     },
     {
       "kelas": "daun_sehat",
@@ -173,7 +176,8 @@
       "sumber": [],
       "gambar": [
         "assets/panduan/gambar/sehat.webp"
-      ]
+      ],
+      "kredit_gambar": "Jee & Rani Nature Photography, Wikimedia Commons (CC BY-SA 4.0), dipotong"
     }
   ]
 }
