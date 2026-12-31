@@ -62,8 +62,41 @@ void main() {
     expect(MediaQuery.textScalerOf(nav).scale(10), 13);
   });
 
-  testWidgets('bilah navigasi setinggi 72', (t) async {
+  testWidgets('bilah kaca melayang di atas area aman, kamera sejajar di dalamnya', (t) async {
     await pasangAplikasi(t);
-    expect(t.getSize(find.byKey(const Key('navigasi-bawah'))).height, 72);
+    final bilah = find.byKey(const Key('navigasi-bawah'));
+    expect(t.getRect(bilah), const Rect.fromLTWH(12, 760 - 12 - 56, 336, 56));
+    final kamera = t.getRect(find.byKey(const Key('tombol-kamera')));
+    expect(kamera.size, const Size(48, 48));
+    expect(kamera.center, t.getRect(bilah).center);
+    expect(find.descendant(of: bilah, matching: find.byType(BackdropFilter)), findsOneWidget);
+
+    t.view.padding = const FakeViewPadding(top: 24, bottom: 48);
+    await t.pumpAndSettle();
+    expect(t.getRect(bilah).bottom, 760 - 48 - 12);
+  });
+
+  testWidgets('kontras tinggi: bilah putih tanpa buram', (t) async {
+    t.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(highContrast: true);
+    addTearDown(t.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    await pasangAplikasi(t);
+    expect(find.byType(BackdropFilter), findsNothing);
+  });
+
+  testWidgets('kamera mengecil saat ditekan lalu kembali', (t) async {
+    await pasangAplikasi(t);
+    double skala() => t
+        .widget<ScaleTransition>(find.ancestor(
+            of: find.byKey(const Key('tombol-kamera')), matching: find.byType(ScaleTransition)).first)
+        .scale
+        .value;
+    final jari = await t.startGesture(t.getCenter(find.byKey(const Key('tombol-kamera'))));
+    await t.pump(const Duration(milliseconds: 120));
+    await t.pump(const Duration(milliseconds: 400));
+    expect(skala(), closeTo(0.88, 0.01));
+    await jari.cancel();
+    await t.pumpAndSettle();
+    expect(skala(), closeTo(1, 0.01));
   });
 }

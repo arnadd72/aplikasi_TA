@@ -14,6 +14,6 @@ void main() {
     final app = await siapkanAplikasi(bukaRepo: () async => ProfilMemori());
     await t.pumpWidget(app);
     await t.pumpAndSettle();
-    expect(find.text('Periksa daun padi langsung dari HP'), findsOneWidget);
+    expect(find.text('Daun sehat, panen selamat.'), findsOneWidget);
   });
 }

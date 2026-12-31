@@ -4,7 +4,9 @@ import 'package:go_router/go_router.dart';
 import '../../app/rute.dart';
 import '../../core/format/format.dart';
 import '../../core/tema/tema.dart';
+import '../../core/widget/kilau.dart';
 import 'data_beranda.dart';
+import 'kartu_cuaca.dart' show KeteranganKecil;
 
 /// Chip informasi setinggi 28 (desain bagian 4). Tidak bisa diketuk.
 class ChipInfo extends StatelessWidget {
@@ -57,7 +59,7 @@ class KartuLahan extends StatelessWidget {
     final hari = lahan.tanggalTanam == null ? null : hariKe(lahan.tanggalTanam!, hariIni);
     return Container(
       constraints: const BoxConstraints(minHeight: 100),
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
       decoration: BoxDecoration(
         color: Warna.kartu,
         borderRadius: BorderRadius.circular(Bentuk.kartu),
@@ -81,9 +83,9 @@ class KartuLahan extends StatelessWidget {
                 Text(lahan.nama,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: teks.titleMedium!.copyWith(height: 22 / 17)),
+                    style: teks.titleMedium!.copyWith(height: 1.26)),
                 if (lahan.varietas != null || lahan.luasM2 != null) ...[
-                  const SizedBox(height: 4),
+                  const SizedBox(height: 8),
                   Wrap(
                     spacing: 8,
                     runSpacing: 4,
@@ -94,10 +96,8 @@ class KartuLahan extends StatelessWidget {
                   ),
                 ],
                 if (hari != null && hari >= 1) ...[
-                  const SizedBox(height: 4),
-                  Text('Hari ke-$hari',
-                      style: teks.bodyMedium!.copyWith(
-                          fontSize: 13, height: 18 / 13, color: Warna.tintaLembut)),
+                  const SizedBox(height: 8),
+                  KeteranganKecil('Hari ke-$hari'),
                 ],
               ],
             ),
@@ -108,6 +108,41 @@ class KartuLahan extends StatelessWidget {
   }
 }
 
+/// Bentuk [KartuLahan] selagi datanya dimuat (desain 7.4).
+class SkeletonLahan extends StatelessWidget {
+  const SkeletonLahan({super.key});
+
+  @override
+  Widget build(BuildContext context) => Kilau(
+        child: Container(
+          height: 100,
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          color: Warna.kartu,
+          child: const Row(
+            children: [
+              Balok(136, 76, radius: 10),
+              SizedBox(width: 14),
+              Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Balok(86, 18),
+                  SizedBox(height: 9),
+                  Row(children: [
+                    Balok(48, 28, radius: Bentuk.kecil),
+                    SizedBox(width: 8),
+                    Balok(74, 28, radius: Bentuk.kecil),
+                  ]),
+                  SizedBox(height: 10),
+                  Balok(64, 13),
+                ],
+              ),
+            ],
+          ),
+        ),
+      );
+}
+
 /// Keadaan kosong lahan di beranda (desain S01 butir 4).
 class KartuDaftarkanLahan extends StatelessWidget {
   const KartuDaftarkanLahan({super.key});
@@ -115,38 +150,43 @@ class KartuDaftarkanLahan extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final teks = Theme.of(context).textTheme;
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Warna.kartu,
-        borderRadius: BorderRadius.circular(Bentuk.kartu),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Container(
+          key: const Key('daftarkan-lahan'),
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: Warna.kartu,
+            borderRadius: BorderRadius.circular(Bentuk.kartu),
+          ),
+          child: Row(
             children: [
-              ExcludeSemantics(
-                child: Image.asset('assets/gambar/fluent/padi.png',
-                    width: 48, height: 48, cacheWidth: 144),
+              ClipOval(
+                child: Image.asset('assets/gambar/ref/menu-lahan.png',
+                    width: 44, height: 44, cacheWidth: 132, excludeFromSemantics: true),
               ),
               const SizedBox(width: 12),
-              Expanded(child: Text('Daftarkan sawah Anda', style: teks.titleMedium)),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Daftarkan sawah Anda',
+                        style: teks.titleMedium!.copyWith(height: 1.26)),
+                    const KeteranganKecil('Tidak wajib untuk memeriksa daun'),
+                  ],
+                ),
+              ),
             ],
           ),
-          const SizedBox(height: 8),
-          Text('Catat lahan agar hasil pemeriksaan bisa dikelompokkan.',
-              style: teks.bodyMedium!.copyWith(color: Warna.tintaLembut)),
-          const SizedBox(height: 12),
-          SizedBox(
-            width: double.infinity,
-            child: OutlinedButton(
-              onPressed: () => context.go(Rute.lahan),
-              child: const Text('Tambah lahan'),
-            ),
-          ),
-        ],
-      ),
+        ),
+        const SizedBox(height: 8),
+        OutlinedButton(
+          onPressed: () => context.go(Rute.lahan),
+          style: OutlinedButton.styleFrom(minimumSize: const Size(0, 48)),
+          child: const Text('Tambah lahan'),
+        ),
+      ],
     );
   }
 }

@@ -1,10 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Splash Android 8-11: logo diam di tengah latar putih. -->
+<!-- Splash Android 8-11: polos, dilanjutkan oleh LayarPembuka di Flutter. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:drawable="@android:color/white" />
-    <item
-        android:drawable="@drawable/logo_sipadi"
-        android:gravity="center"
-        android:width="128dp"
-        android:height="128dp" />
+    <item android:drawable="@color/malam" />
 </layer-list>

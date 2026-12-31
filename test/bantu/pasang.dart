@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:padi_scan/app/app.dart';
 import 'package:padi_scan/app/rute.dart';
+import 'package:padi_scan/core/jaringan/jaringan.dart';
 import 'package:padi_scan/features/profil/profil.dart';
 
 /// Repositori profil di memori untuk tes widget.
@@ -28,6 +29,8 @@ Future<void> pasangAplikasi(
   double atasStatus = 24,
   double skalaTeks = 1.0,
   Size ukuran = const Size(360, 760),
+  bool offline = false,
+  bool tunggu = true,
 }) async {
   t.view.physicalSize = ukuran;
   t.view.devicePixelRatio = 1;
@@ -38,9 +41,10 @@ Future<void> pasangAplikasi(
   await t.pumpWidget(ProviderScope(
     overrides: [
       profilRepositoryProvider.overrideWithValue(repo ?? ProfilMemori()),
+      offlineProvider.overrideWith((_) => Stream.value(offline)),
       ...overrides,
     ],
     child: SipadiApp(lokasiAwal: lokasiAwal),
   ));
-  await t.pumpAndSettle();
+  if (tunggu) await t.pumpAndSettle();
 }

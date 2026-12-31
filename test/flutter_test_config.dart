@@ -15,8 +15,8 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   }
   await loader.load();
   // Ikon Material Symbols dari aset paket, agar golden menampilkan ikon asli.
-  final ikon = FontLoader('packages/material_symbols_icons/MaterialSymbolsRounded')
-    ..addFont(rootBundle.load('packages/material_symbols_icons/lib/fonts/MaterialSymbolsRounded.ttf'));
+  final ikon = FontLoader('IkonSipadi')
+    ..addFont(rootBundle.load('assets/fonts/IkonSipadi.ttf'));
   await ikon.load();
   await testMain();
 }

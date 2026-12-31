@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../../app/rute.dart';
+import '../../core/tema/ikon.dart';
 import '../../core/tema/tema.dart';
 
 const _gayaLabel = TextStyle(
   fontSize: 13.5,
-  height: 18 / 13.5,
+  height: 1.26,
   fontWeight: FontWeight.w600,
   color: Warna.tinta,
 );
@@ -48,7 +48,7 @@ class MenuUtama extends StatelessWidget {
             width: 46,
             height: 46,
             decoration: const BoxDecoration(color: Warna.krem, shape: BoxShape.circle),
-            child: const Icon(Symbols.more_horiz_rounded, color: Warna.tinta),
+            child: const Icon(Ikon.moreHoriz, color: Warna.tinta),
           ),
           ketuk: () => tampilkanLembarLainnya(context),
         ),
@@ -101,6 +101,7 @@ Future<void> tampilkanLembarLainnya(BuildContext context) {
     builder: (lembar) {
       Widget butir(IconData ikon, String label, String rute) => ListTile(
             minTileHeight: 56,
+            contentPadding: const EdgeInsets.symmetric(horizontal: 20),
             leading: Icon(ikon, color: Warna.tinta),
             title: Text(label, style: Theme.of(lembar).textTheme.bodyLarge),
             onTap: () {
@@ -112,9 +113,18 @@ Future<void> tampilkanLembarLainnya(BuildContext context) {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            butir(Symbols.photo_camera_rounded, 'Panduan foto', Rute.panduanFoto),
-            butir(Symbols.info_rounded, 'Tentang aplikasi', Rute.tentang),
-            const SizedBox(height: 8),
+            Container(
+              width: 36,
+              height: 4,
+              margin: const EdgeInsets.only(top: 10, bottom: 16),
+              decoration: BoxDecoration(
+                color: Warna.pegangan,
+                borderRadius: BorderRadius.circular(2),
+              ),
+            ),
+            butir(Ikon.photoCamera, 'Panduan foto', Rute.panduanFoto),
+            butir(Ikon.info, 'Tentang aplikasi', Rute.tentang),
+            const SizedBox(height: 12),
           ],
         ),
       );

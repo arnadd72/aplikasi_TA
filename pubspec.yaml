@@ -28,12 +28,12 @@ environment:
 # the latest version available on pub.dev. To see which dependencies have newer
 # versions available, run `flutter pub outdated`.
 dependencies:
+  connectivity_plus: ^7.3.2
   flutter:
     sdk: flutter
   flutter_riverpod: ^3.3.2
   flutter_svg: ^2.3.4
   go_router: ^17.5.0
-  material_symbols_icons: ^4.2960.0
   path: ^1.9.1
   sqflite: ^2.4.2+1
 
@@ -63,6 +63,7 @@ flutter:
     - assets/gambar/foto/
     - assets/gambar/fluent/
     - assets/gambar/ref/
+    - assets/gambar/splash/
     - assets/logo/
 
   fonts:
@@ -78,3 +79,6 @@ flutter:
           weight: 700
         - asset: assets/fonts/PlusJakartaSans-ExtraBold.ttf
           weight: 800
+    - family: IkonSipadi
+      fonts:
+        - asset: assets/fonts/IkonSipadi.ttf

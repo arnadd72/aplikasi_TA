@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sama dengan bingkai pertama splash Flutter (WarnaPembuka.malam). -->
+    <color name="malam">#0A2B27</color>
+    <color name="ikon_latar">#F4F9F1</color>
+</resources>

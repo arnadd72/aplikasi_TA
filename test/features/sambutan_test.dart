@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:padi_scan/app/rute.dart';
 import 'package:padi_scan/features/beranda/header_beranda.dart';
+import 'package:padi_scan/features/sambutan/logo_sipadi.dart';
 
 import '../bantu/pasang.dart';
 
@@ -11,13 +12,24 @@ void main() {
     final repo = ProfilMemori();
     await pasangAplikasi(t,
         lokasiAwal: Rute.sambutan, repo: repo);
-    expect(find.text('Periksa daun padi langsung dari HP'), findsOneWidget);
+    expect(find.text('Daun sehat, panen selamat.'), findsOneWidget);
     await t.enterText(find.byType(TextField), '  Darto ');
     await t.tap(find.text('Mulai'));
     await t.pumpAndSettle();
     expect((await repo.baca()).nama, 'Darto');
     expect((await repo.baca()).sudahSambutan, isTrue);
     expect(find.byKey(const Key('layar-beranda')), findsOneWidget);
+  });
+
+  testWidgets('posisi sama dengan mockup S00', (t) async {
+    await pasangAplikasi(t, lokasiAwal: Rute.sambutan);
+    expect(t.getTopLeft(find.byType(LogoSipadi)), offsetMoreOrLessEquals(const Offset(84.8, 56), epsilon: 1));
+    expect(t.getTopLeft(find.text('Daun sehat, panen selamat.')).dy, closeTo(335.6, 1));
+    expect(t.getRect(find.byType(TextField)),
+        rectMoreOrLessEquals(const Rect.fromLTWH(20, 498, 320, 56), epsilon: 1.5));
+    expect(t.getRect(find.byType(FilledButton)),
+        rectMoreOrLessEquals(const Rect.fromLTWH(16, 622, 328, 56), epsilon: 1));
+    expect(t.getTopLeft(find.byType(TextButton)).dy, closeTo(688, 1));
   });
 
   testWidgets('Lewati tetap memakai nama Petani', (t) async {

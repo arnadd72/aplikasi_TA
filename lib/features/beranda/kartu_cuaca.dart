@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../../app/rute.dart';
 import '../../core/format/format.dart';
+import '../../core/tema/ikon.dart';
 import '../../core/tema/tema.dart';
 import 'data_beranda.dart';
 
-const _putihKartu = Color(0xDBFFFFFF); // putih 86%
 const _radiusCuaca = BorderRadius.all(Radius.circular(14));
 const _bayangan = [BoxShadow(color: Color(0x0F1B211D), blurRadius: 10, offset: Offset(0, 2))];
 
@@ -24,7 +23,7 @@ class _Wadah extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: _putihKartu,
+      color: Warna.putihKartu,
       borderRadius: _radiusCuaca,
       child: InkWell(
         borderRadius: _radiusCuaca,
@@ -41,9 +40,9 @@ class _Wadah extends StatelessWidget {
   }
 }
 
-/// Chip abu tanpa garis di kartu cuaca. Informasi saja, tidak bisa diketuk.
-class ChipAbu extends StatelessWidget {
-  const ChipAbu({super.key, required this.label, required this.ikon, this.besar = false});
+/// Chip putih bergaris di kartu cuaca. Informasi saja, tidak bisa diketuk.
+class ChipCuaca extends StatelessWidget {
+  const ChipCuaca({super.key, required this.label, required this.ikon, this.besar = false});
 
   final String label;
   final IconData ikon;
@@ -53,24 +52,25 @@ class ChipAbu extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       constraints: BoxConstraints(minHeight: besar ? 28 : 26),
-      padding: const EdgeInsets.symmetric(horizontal: 7),
+      padding: EdgeInsets.symmetric(horizontal: besar ? 10 : 8),
       decoration: BoxDecoration(
-        color: Warna.abuChip,
+        color: Warna.putihChip,
+        border: Border.all(color: Warna.garis),
         borderRadius: BorderRadius.circular(Bentuk.kecil),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(ikon, size: besar ? 18 : 16, color: besar ? Warna.tinta : Warna.tintaLembut),
-          const SizedBox(width: 3),
+          SizedBox(width: besar ? 6 : 4),
           Flexible(
             child: Text(
               label,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                fontSize: besar ? 13.5 : 11.5,
-                height: besar ? 18 / 13.5 : 16 / 11.5,
+                fontSize: besar ? 13.5 : 12,
+                height: 1.26,
                 fontWeight: FontWeight.w600,
                 color: besar ? Warna.tinta : Warna.tintaLembut,
               ),
@@ -91,12 +91,8 @@ class KartuCuaca extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final teks = Theme.of(context).textTheme;
-    // Di atas 130% atribusi pindah ke alur agar tidak menimpa chip lokasi (S01).
+    // Pada teks besar semua isi dijauhkan dari gambar cuaca di kanan.
     final teksBesar = MediaQuery.textScalerOf(context).scale(1) > 1.3;
-    const atribusi = Text(
-      'WeatherAPI.com',
-      style: TextStyle(fontSize: 10, height: 1.2, color: Warna.tintaLembut),
-    );
     void buka() => context.push(Rute.cuaca);
     return switch (cuaca) {
       CuacaTersedia c => _Wadah(
@@ -105,13 +101,17 @@ class KartuCuaca extends StatelessWidget {
           anak: Stack(
             children: [
               Padding(
-                padding: const EdgeInsets.fromLTRB(14, 12, 84, 12),
+                padding: EdgeInsets.fromLTRB(14, 12, teksBesar ? 88 : 14, teksBesar ? 12 : 6),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    ChipAbu(label: c.lokasi, ikon: Symbols.location_on_rounded, besar: true),
-                    const SizedBox(height: 3),
+                    Padding(
+                      padding: EdgeInsets.only(right: teksBesar ? 0 : 74),
+                      child: ChipCuaca(
+                          label: c.lokasi, ikon: Ikon.locationOn, besar: true),
+                    ),
+                    const SizedBox(height: 8),
                     Wrap(
                       crossAxisAlignment: WrapCrossAlignment.center,
                       spacing: 8,
@@ -121,34 +121,34 @@ class KartuCuaca extends StatelessWidget {
                           style: const TextStyle(
                             fontSize: 31,
                             height: 1.1,
+                            letterSpacing: -0.5,
                             fontWeight: FontWeight.w800,
                             color: Warna.tinta,
                             fontFeatures: [FontFeature.tabularFigures()],
                           ),
                         ),
                         Text(
-                          '| ${formatTanggal(c.tanggal)}',
-                          style: teks.labelMedium!.copyWith(color: Warna.tintaLembut),
+                          '|\u00A0 ${formatTanggal(c.tanggal)}',
+                          style: teks.labelMedium!.copyWith(
+                              fontWeight: FontWeight.w400, color: Warna.tintaLembut),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 6),
+                    const SizedBox(height: 8),
                     Wrap(
                       spacing: 6,
                       runSpacing: 4,
                       children: [
-                        ChipAbu(label: c.kondisi, ikon: Symbols.cloud_rounded),
-                        ChipAbu(
+                        ChipCuaca(label: c.kondisi, ikon: Ikon.cloud),
+                        ChipCuaca(
                           label: 'Kelembapan ${c.kelembapanPersen}%',
-                          ikon: Symbols.water_drop_rounded,
+                          ikon: Ikon.humidityMid,
                         ),
                       ],
                     ),
-                    if (teksBesar) ...[const SizedBox(height: 6), atribusi],
                   ],
                 ),
               ),
-              if (!teksBesar) const Positioned(right: 14, top: 9, child: atribusi),
               Positioned(
                 right: 12,
                 top: 28,
@@ -162,28 +162,39 @@ class KartuCuaca extends StatelessWidget {
       CuacaTanpaLokasi() => _Wadah(
           tinggi: tinggiKartuCuaca(cuaca),
           anak: Padding(
-            padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
-            child: Row(
+            padding: const EdgeInsets.fromLTRB(14, 12, 14, 6),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisSize: MainAxisSize.min,
               children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text('Lihat cuaca di sawah Anda', style: teks.titleMedium),
-                      const SizedBox(height: 10),
-                      FilledButton(
-                        onPressed: buka,
-                        style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
-                        child: const Text('Pilih wilayah'),
+                Row(
+                  children: [
+                    ExcludeSemantics(
+                      child: Image.asset('assets/gambar/fluent/cerah_berawan.png',
+                          width: 56, height: 56, cacheWidth: 168),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('Lihat cuaca di sawah Anda',
+                              style: teks.titleMedium!.copyWith(height: 1.26)),
+                          const KeteranganKecil('Perlu internet dan lokasi'),
+                        ],
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
-                const SizedBox(width: 8),
-                ExcludeSemantics(
-                  child: Image.asset('assets/gambar/fluent/cerah_berawan.png',
-                      width: 64, height: 64, cacheWidth: 192),
+                const SizedBox(height: 8),
+                // Tampak 44 dp seperti mockup, area sentuhnya tetap 48 dp.
+                OutlinedButton(
+                  onPressed: buka,
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: const Size(0, 44),
+                    tapTargetSize: MaterialTapTargetSize.padded,
+                  ),
+                  child: const Text('Pilih wilayah'),
                 ),
               ],
             ),
@@ -195,7 +206,7 @@ class KartuCuaca extends StatelessWidget {
             padding: const EdgeInsets.all(14),
             child: Row(
               children: [
-                const Icon(Symbols.cloud_off_rounded, color: Warna.tintaLembut),
+                const Icon(Ikon.cloudOff, color: Warna.tintaLembut),
                 const SizedBox(width: 8),
                 Expanded(child: Text('Cuaca belum tersedia', style: teks.bodyMedium)),
               ],
@@ -223,7 +234,7 @@ class TileCuaca extends StatelessWidget {
         constraints: const BoxConstraints(minHeight: 86),
         padding: const EdgeInsets.fromLTRB(12, 11, 12, 10),
         decoration: const BoxDecoration(
-          color: _putihKartu,
+          color: Warna.putihKartu,
           borderRadius: _radiusCuaca,
           boxShadow: _bayangan,
         ),
@@ -240,7 +251,7 @@ class TileCuaca extends StatelessWidget {
                     label,
                     style: const TextStyle(
                       fontSize: 13.5,
-                      height: 18 / 13.5,
+                      height: 1.26,
                       fontWeight: FontWeight.w600,
                       color: Warna.tinta,
                     ),
@@ -253,7 +264,8 @@ class TileCuaca extends StatelessWidget {
               nilai,
               style: const TextStyle(
                 fontSize: 25,
-                height: 1.2,
+                height: 1.26,
+                letterSpacing: -0.3,
                 fontWeight: FontWeight.w800,
                 color: Warna.tinta,
                 fontFeatures: [FontFeature.tabularFigures()],
@@ -264,4 +276,17 @@ class TileCuaca extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Baris keterangan 13 sp di bawah judul kartu.
+class KeteranganKecil extends StatelessWidget {
+  const KeteranganKecil(this.isi, {super.key});
+
+  final String isi;
+
+  @override
+  Widget build(BuildContext context) => Text(
+        isi,
+        style: const TextStyle(fontSize: 13, height: 1.26, color: Warna.tintaLembut),
+      );
 }

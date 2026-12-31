@@ -33,6 +33,8 @@ TextStyle _gaya(double ukuran, double tinggiBaris, FontWeight bobot) => TextStyl
       fontSize: ukuran,
       height: tinggiBaris / ukuran,
       fontWeight: bobot,
+      // Bawaan Material 3 merenggangkan huruf sampai 0,5; desain tidak.
+      letterSpacing: 0,
       color: Warna.tinta,
     );
 
@@ -81,6 +83,7 @@ ThemeData buatTema() {
     colorScheme: skema,
     fontFamily: fontSipadi,
     textTheme: teks,
+    iconTheme: const IconThemeData(size: 24, color: Warna.tinta),
     scaffoldBackgroundColor: Warna.permukaan,
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
@@ -94,6 +97,7 @@ ThemeData buatTema() {
         minimumSize: ukuranTombol,
         shape: pil,
         foregroundColor: Warna.tinta,
+        backgroundColor: Warna.permukaan,
         side: const BorderSide(color: Warna.garis, width: 1.5),
         textStyle: teks.labelLarge,
       ),
@@ -106,12 +110,16 @@ ThemeData buatTema() {
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: Warna.kartuTegas,
+      fillColor: Warna.permukaan,
       hintStyle: teks.bodyLarge!.copyWith(color: Warna.tintaLembut),
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 11, vertical: 15),
       border: const OutlineInputBorder(
         borderRadius: BorderRadius.all(Radius.circular(Bentuk.sedang)),
-        borderSide: BorderSide.none,
+        borderSide: BorderSide(color: Warna.garis, width: 1.5),
+      ),
+      enabledBorder: const OutlineInputBorder(
+        borderRadius: BorderRadius.all(Radius.circular(Bentuk.sedang)),
+        borderSide: BorderSide(color: Warna.garis, width: 1.5),
       ),
       focusedBorder: const OutlineInputBorder(
         borderRadius: BorderRadius.all(Radius.circular(Bentuk.sedang)),
@@ -128,7 +136,7 @@ ThemeData buatTema() {
     ),
     bottomSheetTheme: const BottomSheetThemeData(
       backgroundColor: Warna.permukaan,
-      showDragHandle: true,
+      modalBarrierColor: Warna.tirai,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(Bentuk.lembar)),
       ),

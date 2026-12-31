@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/physics.dart';
 import 'package:go_router/go_router.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
+import '../core/tema/ikon.dart';
 import '../core/tema/tema.dart';
+import '../core/widget/bilah_kaca.dart';
 import 'rute.dart';
 
-const double _tinggiBilah = 72;
-const double _tonjolKamera = 20;
-const double _ukuranKamera = 64;
+const double _tinggiBilah = 56;
+const double _jarakBilah = 12;
+const double _ukuranKamera = 48;
 
 /// Layar akar dengan navigasi bawah lima slot (desain bagian 4 dan 5).
 class KerangkaNavigasi extends StatelessWidget {
@@ -101,92 +103,130 @@ class _NavigasiBawah extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bawah = MediaQuery.paddingOf(context).bottom;
-    // Label tetap muat di bilah 72 dp walau teks sistem diperbesar.
+    // Label tetap muat di bilah 56 dp walau teks sistem diperbesar.
     return MediaQuery.withClampedTextScaling(
       maxScaleFactor: 1.3,
-      child: SizedBox(
-        height: _tinggiBilah + _tonjolKamera + bawah,
-        child: Stack(
-          children: [
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: 0,
-              child: Container(
-                padding: EdgeInsets.only(bottom: bawah),
-                decoration: const BoxDecoration(
-                  color: Warna.permukaan,
-                  border: Border(top: BorderSide(color: Warna.garis)),
-                ),
-                child: SizedBox(
-                  key: const Key('navigasi-bawah'),
-                  height: _tinggiBilah,
-                  child: Row(
-                    children: [
-                      _butir(0, Symbols.home_rounded, 'Beranda'),
-                      _butir(1, Symbols.map_rounded, 'Lahan'),
-                      const Expanded(child: SizedBox()),
-                      _butir(2, Symbols.history_rounded, 'Riwayat'),
-                      _butir(3, Symbols.person_rounded, 'Profil'),
-                    ],
-                  ),
-                ),
-              ),
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(_jarakBilah, 0, _jarakBilah, _jarakBilah + bawah),
+        child: BilahKaca(
+          key: const Key('navigasi-bawah'),
+          tinggi: _tinggiBilah,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 6),
+            child: Row(
+              children: [
+                _butir(0, Ikon.home, 'Beranda'),
+                _butir(1, Ikon.map, 'Lahan'),
+                const Expanded(child: Center(child: _TombolKamera())),
+                _butir(2, Ikon.history, 'Riwayat'),
+                _butir(3, Ikon.person, 'Profil'),
+              ],
             ),
-            const Positioned(top: 0, left: 0, right: 0, child: Center(child: _TombolKamera())),
-          ],
+          ),
         ),
       ),
     );
   }
 
-  Widget _butir(int i, IconData ikon, String label) {
-    final aktif = i == indeks;
-    return Expanded(
-      child: Semantics(
-        selected: aktif,
-        button: true,
-        child: InkWell(
-          onTap: () => pilih(i),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Container(
-                width: 56,
-                height: 30,
-                decoration: BoxDecoration(
-                  color: aktif ? Warna.wadahPrimer : null,
-                  borderRadius: BorderRadius.circular(15),
-                ),
-                child: Icon(
-                  ikon,
-                  fill: aktif ? 1 : 0,
-                  size: 24,
-                  color: aktif ? Warna.diAtasWadahPrimer : Warna.tintaLembut,
+  Widget _butir(int i, IconData ikon, String label) => Expanded(
+        child: _Butir(ikon: ikon, label: label, aktif: i == indeks, ketuk: () => pilih(i)),
+      );
+}
+
+class _Butir extends StatelessWidget {
+  const _Butir({required this.ikon, required this.label, required this.aktif, required this.ketuk});
+
+  final IconData ikon;
+  final String label;
+  final bool aktif;
+  final VoidCallback ketuk;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      selected: aktif,
+      button: true,
+      child: InkResponse(
+        onTap: ketuk,
+        radius: 32,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            // Ikon berubah dari garis ke terisi, kapsulnya melebar dari tengah.
+            TweenAnimationBuilder<double>(
+              tween: Tween(end: aktif ? 1 : 0),
+              duration: const Duration(milliseconds: 250),
+              curve: Easing.emphasizedDecelerate,
+              builder: (_, p, _) => SizedBox(
+                width: 48,
+                height: 26,
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    Transform.scale(
+                      scaleX: .3 + .7 * p,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: Warna.wadahPrimer.withValues(alpha: p),
+                          borderRadius: BorderRadius.circular(13),
+                        ),
+                        child: const SizedBox.expand(),
+                      ),
+                    ),
+                    Icon(
+                      ikon,
+                      fill: p,
+                      size: 22,
+                      color: Color.lerp(Warna.tintaKaca, Warna.diAtasWadahPrimer, p),
+                    ),
+                  ],
                 ),
               ),
-              const SizedBox(height: 3),
-              Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 12,
-                  height: 16 / 12,
-                  fontWeight: FontWeight.w600,
-                  color: aktif ? Warna.tinta : Warna.tintaLembut,
-                ),
+            ),
+            const SizedBox(height: 1),
+            Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 12,
+                height: 14 / 12,
+                fontWeight: FontWeight.w600,
+                color: aktif ? Warna.tinta : Warna.tintaKaca,
+                shadows: const [Shadow(color: Warna.permukaan, blurRadius: 5)],
               ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
   }
 }
 
-class _TombolKamera extends StatelessWidget {
+/// Tombol kamera yang mengecil ke 0,88 saat ditekan dan kembali dengan pegas
+/// tanpa memantul (desain 7.8).
+class _TombolKamera extends StatefulWidget {
   const _TombolKamera();
+
+  @override
+  State<_TombolKamera> createState() => _TombolKameraState();
+}
+
+class _TombolKameraState extends State<_TombolKamera> with SingleTickerProviderStateMixin {
+  late final _skala = AnimationController.unbounded(vsync: this, value: 1);
+  static final _pegas =
+      SpringDescription.withDampingRatio(mass: 1, stiffness: 600, ratio: 1);
+
+  void _ke(double tujuan) {
+    if (MediaQuery.disableAnimationsOf(context)) return;
+    _skala.animateWith(SpringSimulation(_pegas, _skala.value, tujuan, _skala.velocity));
+  }
+
+  @override
+  void dispose() {
+    _skala.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -194,24 +234,25 @@ class _TombolKamera extends StatelessWidget {
       label: 'Periksa daun',
       button: true,
       excludeSemantics: true,
-      child: Material(
-        color: Warna.tintaPekat,
-        shape: const CircleBorder(),
-        elevation: 0,
-        shadowColor: Colors.transparent,
+      child: ScaleTransition(
+        scale: _skala,
         child: Ink(
+          key: const Key('tombol-kamera'),
           width: _ukuranKamera,
           height: _ukuranKamera,
           decoration: const BoxDecoration(
+            color: Warna.primer,
             shape: BoxShape.circle,
             boxShadow: [
-              BoxShadow(color: Color(0x401B211D), blurRadius: 16, offset: Offset(0, 6)),
+              BoxShadow(color: Warna.bayanganKamera, blurRadius: 8, offset: Offset(0, 3)),
             ],
           ),
           child: InkWell(
             customBorder: const CircleBorder(),
+            onHighlightChanged: (tekan) => _ke(tekan ? .88 : 1),
             onTap: () => context.push(Rute.periksa),
-            child: const Icon(Symbols.photo_camera_rounded, color: Warna.diAtasPrimer, size: 28),
+            child: const Icon(Ikon.photoCamera,
+                fill: 1, color: Warna.diAtasPrimer, size: 24),
           ),
         ),
       ),
