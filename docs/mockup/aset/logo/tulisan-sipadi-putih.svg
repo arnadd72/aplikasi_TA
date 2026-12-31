@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -888 2888 1160" role="img" aria-label="sipadi">
+  <g fill="none" stroke="#fff" stroke-width="122" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M357 -421C323 -477 273 -499 215 -499C137 -499 79 -457 79 -393C79 -315 153 -298 221 -282C297 -264 367 -245 367 -169C367 -103 305 -61 223 -61C155 -61 97 -87 61 -145"/>
+    <path d="M575 -499V-61"/>
+    <path d="M821 -499V200M821 -280a219 219 0 1 1 438 0a219 219 0 1 1 -438 0Z"/>
+    <path d="M1447 -280a219 219 0 1 1 438 0a219 219 0 1 1 -438 0ZM1885 -499V-61"/>
+    <path d="M2081 -280a219 219 0 1 1 438 0a219 219 0 1 1 -438 0ZM2519 -800V-61"/>
+    <path d="M2765 -499V-61"/>
+  </g>
+  <g fill="#FFC83A">
+    <path transform="translate(587 -752) rotate(26) translate(0 150)" d="M0 0C-93.00 -60.00 -97.65 -186.00 0 -300.00C97.65 -186.00 93.00 -60.00 0 0Z"/>
+    <path transform="translate(2777 -752) rotate(26) translate(0 150)" d="M0 0C-93.00 -60.00 -97.65 -186.00 0 -300.00C97.65 -186.00 93.00 -60.00 0 0Z"/>
+  </g>
+</svg>

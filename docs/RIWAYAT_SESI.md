@@ -28,6 +28,15 @@ Dokumen ini merangkum percakapan pengembangan SIPADI bersama Claude, supaya peke
 - Review akhir oleh reviewer independen menemukan 0 masalah kritis dan 4 masalah penting. Dua temuan kecil juga dinaikkan menjadi penting. Keenamnya diperbaiki dengan tes.
 - Branch di-merge ke `main`, lalu di-force push ke `github.com/arnadd72/aplikasi_TA`. Isi lama repo itu diganti seluruhnya atas permintaan pengguna.
 
+**28 Desember 2026. Revisi mockup, belum di-commit, menunggu pengguna menyatakan "fix".**
+
+- Logo baru (malai 12 bulir dengan dua daun pita, mengikuti gambar referensi `D:\TUGAS AKHIR\ref logo padi.jpeg`), tulisan logo baru, dan splash 2,1 detik dengan foto sawah.
+- Semua pemuatan data memakai skeleton. Animasi tambahan disetujui (dokumen desain §7.8); stagger hanya di splash.
+- Kalimat sambutan menjadi "Daun sehat, panen selamat." Batas foto memakai gelombang di S00 dan sudut membulat di layar lain.
+- Navigasi bawah menjadi bilah kaca cair melayang setinggi 56 dp. Tombol kamera 48 dp, ikon kamera biasa, sejajar di dalam bilah. Strip foto sawah di belakang navbar pada layar lain sempat dicoba lalu dibuang atas permintaan pengguna.
+- Tulisan "WeatherAPI.com" dihapus dari layar cuaca dan tinggal di Profil, Tentang aplikasi. Paket gratisnya mewajibkan atribusi. PRD disesuaikan.
+- Kode Flutter belum mengikuti semua perubahan di atas. Setelah mockup fix, urutannya: Figma (di bawah wireframe, berkas SIPADI - Wireframe), lalu implementasi Flutter.
+
 ## Status saat ini (16 Desember 2026)
 
 - **Git:**

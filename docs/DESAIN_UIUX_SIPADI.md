@@ -1,6 +1,10 @@
 # Desain UI/UX SIPADI
 
-**Versi desain 1.0 · 15 Desember 2026 · Android (Flutter) · Belum diimplementasikan**
+**Versi desain 1.2 · 28 Desember 2026 · Android (Flutter) · Baru fondasi dan Beranda yang diimplementasikan**
+
+Versi 1.2 memakai foto sawah asli di splash, mengganti logo, mengganti tombol kamera hitam menjadi hijau, memakai skeleton untuk semua pemuatan data, mengganti kalimat sambutan, dan menetapkan animasi tambahan di bagian 7.8.
+
+Versi 1.1 mengikuti PRD 0.13. Fitur tambahan menjadi tiga, yaitu lahan, cuaca dan suara (TTS). Layar pemantauan (S10, S11) dan statistik (S13) dihapus. Nomor layar lain tidak diubah.
 
 Dokumen ini menetapkan tema, komponen, alur layar, animasi dan aturan konsistensi SIPADI. Perilaku aplikasi mengikuti `docs/PRD_SIPADI_Draf_0.11.md`. Tampilan mengikuti referensi milik pengguna di `docs/referensi/desain-referensi-1.png`. Fakta produk ada di `PRODUCT.md`. Mockup semua layar ada di `docs/mockup/sipadi-mockup.html`; buka di browser dengan koneksi internet karena font dan ikon UI dimuat dari Google Fonts.
 
@@ -28,14 +32,13 @@ Referensi diikuti untuk tata letak, warna, bentuk kartu, ikon 3D dan navigasi. B
 |---|---|---|
 | Sapaan "Selamat pagi, Pak Budi" dengan avatar 3D | Sapaan sesuai jam dengan nama panggilan. Bawaannya "Petani", dan avatar memakai ikon 3D petani | PRD P01 dan tabel `profil`: nama panggilan opsional, nama awal "Petani" |
 | Ikon cari dan lonceng di kanan atas | Penanda status sinkronisasi atau offline, hanya muncul bila relevan. Fitur cari dipindah ke Riwayat | PRD tidak memiliki kotak masuk notifikasi. Pengingat memakai notifikasi Android. Pencarian ada di P07 |
-| Kartu cuaca berisi suhu, kelembapan, curah hujan dan angin | Ditambah baris "Diperbarui 08.30 · WeatherAPI.com". Prakiraan 3 hari ada di layar Cuaca | PRD P10: sumber, lokasi, waktu dan prakiraan tiga hari |
-| Menu Utama: Lahan, Penyakit, Pantau, Statistik, Lainnya | Info penyakit, Pemantauan, Statistik, Cuaca | Lahan dan Profil sudah ada di navigasi bawah, jadi tidak diulang |
+| Kartu cuaca berisi suhu, kelembapan, curah hujan dan angin | Ditambah baris "Diperbarui 08.30". Sumber dicantumkan di Profil. Prakiraan 3 hari ada di layar Cuaca | PRD P10: sumber, lokasi, waktu dan prakiraan tiga hari |
+| Menu Utama berisi lima ikon | Empat ikon: Lahan, Penyakit, Cuaca, Lainnya | PRD 0.13 hanya memuat tiga fitur tambahan |
 | Kartu lahan menampilkan tanggal | Kartu lahan menampilkan umur tanaman: "Hari ke-45" | PRD P02 menghitung umur tanaman dari tanggal tanam |
 | Kamera dengan bingkai pindai dan garis bercahaya | Bingkai sudut statis tanpa garis pindai. Tombol rana di tengah, galeri di kiri, panduan foto di kanan | Aplikasi memeriksa satu foto, bukan memindai langsung. Garis pindai memberi kesan palsu |
 | Tombol "Periksa Daun" langsung di layar kamera | Pratinjau dengan "Ganti foto" dan "Ya, periksa daun padi ini" | PRD 3.1: konfirmasi sebelum inferensi |
 | Hasil dibuka dengan foto sawah | Hasil dibuka dengan foto daun yang diperiksa | Petani perlu memastikan foto yang dinilai. Foto sawah tidak memberi informasi |
 | Tile Skor model, Varietas, Luas lahan | Tile Skor model, Lahan, Umur tanaman. Jika belum ada lahan, tile kedua berisi "Pilih lahan" | Varietas dan luas hanya tersedia jika lahan sudah terhubung |
-| Kotak centang langsung di hasil | Hasil menampilkan langkah bernomor. Kotak centang hanya ada di Pemantauan | PRD 4.1: daftar centang dibuat saat "Mulai pemantauan" |
 | Hasil tanpa tombol simpan | Bilah bawah berisi "Foto ulang" dan "Simpan hasil" | PRD 3.1: hasil disimpan hanya atas pilihan petani |
 | Judul dengan huruf kapital tiap kata ("Hasil Pemeriksaan") | Huruf kapital hanya di awal kalimat ("Hasil pemeriksaan") | Menyamakan dengan teks tombol di PRD ("Simpan hasil", "Foto ulang") |
 | Kartu kaca dengan efek blur | Kartu putih 94% tanpa blur | HP kelas bawah. Efek blur (`BackdropFilter`) berat di GPU lemah |
@@ -52,7 +55,7 @@ Strategi warna: hijau padi sebagai aksen utama di atas dasar putih dan abu kehij
 
 | Peran | Token | Hex | Dipakai untuk |
 |---|---|---|---|
-| primary | `warna.primer` | `#2E7D32` | Tombol utama, navigasi aktif, tautan, kotak centang aktif |
+| primary | `warna.primer` | `#2E7D32` | Tombol utama, tombol kamera, navigasi aktif, tautan |
 | onPrimary | `warna.diAtasPrimer` | `#FFFFFF` | Teks di atas primer (5,13:1) |
 | primaryContainer | `warna.wadahPrimer` | `#E3F1DF` | Chip lahan, latar ikon aktif |
 | onPrimaryContainer | `warna.diAtasWadahPrimer` | `#1E5A23` | Teks chip hijau (7,05:1) |
@@ -65,7 +68,7 @@ Strategi warna: hijau padi sebagai aksen utama di atas dasar putih dan abu kehij
 | onSurface | `warna.tinta` | `#1B211D` | Teks utama (16,38:1 di putih) |
 | onSurfaceVariant | `warna.tintaLembut` | `#56625A` | Teks pendukung (6,38:1 di putih, 5,81:1 di kartu) |
 | outlineVariant | `warna.garis` | `#D5DDD7` | Pemisah dan tepi kartu di atas foto |
-| inverseSurface | `warna.tintaPekat` | `#1B211D` | Tombol kamera, snackbar |
+| inverseSurface | `warna.tintaPekat` | `#1B211D` | Snackbar, chip mode admin |
 | error | `warna.galat` | `#B3261E` | Pesan galat (6,54:1) |
 | langitAtas, langitBawah | `warna.langit*` | `#BFDDF5` → `#EAF3FB` | Gradasi cadangan bila foto header gagal dimuat |
 | bingkaiKamera | `warna.bingkai` | `#5BE584` | Hanya bingkai sudut di kamera, di atas foto. Tidak dipakai untuk teks |
@@ -116,7 +119,7 @@ Aturan:
 | `radius.kecil` | 8 dp | Chip, thumbnail kecil di daftar |
 | `radius.sedang` | 12 dp | Thumbnail lahan, bidang input, tile |
 | `radius.kartu` | 16 dp | Kartu |
-| `radius.lembar` | 28 dp | Sudut atas bottom sheet, sudut bawah header foto beranda |
+| `radius.lembar` | 28 dp | Sudut atas bottom sheet dan sudut atas bidang putih di bawah header foto |
 | `radius.penuh` | 999 | Tombol, tombol kamera, ikon bulat |
 
 **Spasi.** Kelipatan 4 dp: 4, 8, 12, 16, 20, 24, 32, 40.
@@ -129,25 +132,25 @@ Aturan:
 **Elevasi**
 - Kartu di atas latar putih memakai warna `kartu` tanpa bayangan, seperti di referensi.
 - Kartu yang melayang di atas foto memakai putih 94% dengan bayangan lembut `0 4 16 rgba(27,33,29,0.10)`.
-- Tombol kamera memakai bayangan `0 6 16 rgba(27,33,29,0.25)`.
-- Bilah navigasi bawah dan bilah aksi bawah memakai garis atas `garis` tanpa bayangan.
+- Tombol kamera memakai bayangan `0 3 8 rgba(27,33,29,0.28)`, tanpa cincin.
+- Navigasi bawah melayang: berjarak 12 dp dari tepi kiri, kanan dan bawah (ditambah area aman), sudut penuh, bayangan `0 8 22 rgba(27,33,29,0.18)`. Bahannya kaca cair: putih 38 sampai 62 persen, isi di belakang diburamkan tipis dan saturasinya dinaikkan, tepinya membiaskan, dengan garis kilap putih di dalam. Di Flutter: `BackdropFilter` untuk buram, fragment shader (hanya Impeller) untuk pembiasan. Cadangan bila HP tidak kuat atau kontras tinggi aktif: putih 94 persen tanpa buram. Bilah aksi bawah memakai garis atas `garis` tanpa bayangan.
 
 ### 3.4. Ikon, ilustrasi dan foto
 
 - **Ikon antarmuka:** Material Symbols Rounded, bobot 400, ukuran 24 dp, gaya garis. Ikon navigasi yang aktif memakai versi terisi. Disimpan sebagai font lokal agar berjalan offline.
-- **Logo SIPADI (revisi kedua, 16 Des 2026):**
-  - **Bentuk:** bulir padi emas dengan satu daun hijau muda, di dalam bingkai pindai berwarna mint `#B4F2C4`. Latarnya kotak bersudut 26/96 dengan gradasi `#36A852` → `#1D7434` → `#11502A` dan kilau putih tipis di kiri atas.
-  - **Warna bulir:** gradasi `#FFEB9C` → `#F5C842` → `#D89A1E`. Posisi tujuh bulir dihitung di sepanjang kurva batang agar rapi dan simetris.
-  - **Makna:** padi dan kamera pemeriksa dalam satu tanda. Logo tetap terbaca sampai ukuran 20 px.
-  - **Wordmark:** "SI**PADI**" Plus Jakarta Sans 800, "SI" berwarna tinta dan "PADI" berwarna `primer`.
-  - **Berkas:** `docs/mockup/aset/logo/logo-sipadi.svg`. Alternatif yang ditolak: `opsi2-bulir-emas.svg`, yang tidak menyiratkan fungsi memeriksa, dan `opsi1-daun-pindai-v2.svg`, yang kurang terasa "padi".
-  - **Ikon aplikasi (adaptive icon):** bulir dan bingkai menjadi lapisan depan, gradasi hijau menjadi lapisan belakang. Ikon monokrom Android 13 memakai siluet bulir dan bingkai.
+- **Logo SIPADI (revisi kelima, 28 Des 2026):**
+  - **Bentuk:** malai padi yang melengkung ke kiri dengan dua belas bulir runcing berjarak dari tangkai. Tangkainya menyatu ke daun pita bercelah, dan dua daun pita dua warna mengapit di kiri. Tidak ada bingkai pindai di sudut.
+  - **Dasar:** gaya mengikuti gambar referensi pengguna (`ref logo padi.jpeg`). Yang diubah: gunung dan titik pada daun dihapus, daun diperkecil, dan malai diperbesar supaya padi menjadi pusat perhatian. Semua bentuk digambar ulang, tidak ada bagian yang disalin dari berkas referensi.
+  - **Warna:** bulir `#FFC52A` di pucuk sampai `#E87F0C` di bawah, daun `#4BE07C` sampai `#0A4F4C`, kotak ikon `#F4F9F1` bersudut 26/96.
+  - **Tulisan logo:** "sipadi" huruf kecil, digambar khusus (bukan font) dengan garis setebal 122/1000 dan ujung bulat. Perut huruf p, a dan d memakai lingkaran yang sama, dan titik kedua huruf i berupa bulir padi. Ada dua versi: `tulisan-sipadi.svg` (huruf `primer` #2E7D32, bulir #F9A21A) untuk latar terang dan `tulisan-sipadi-putih.svg` (huruf putih, bulir #FFC83A) untuk latar gelap. Tinggi berkas: 34 dp di header Beranda, 50 dp di S00, 56 dp di S23. Nama aplikasi di dalam kalimat tetap ditulis SIPADI.
+  - **Berkas:** `logo-sipadi.svg` (dengan kotak, untuk ikon aplikasi dan S23) dan `tanda-sipadi.svg` (tanpa kotak, 38 dp di header Beranda dan 58 dp di S00), keduanya di `docs/mockup/aset/logo/`. Aplikasi masih memakai logo lama sampai mockup disetujui.
+  - **Ikon aplikasi (adaptive icon):** malai dan daun menjadi lapisan depan, warna `#F4F9F1` menjadi lapisan belakang. Ikon monokrom Android 13 memakai siluet malai yang sama.
 - **Ikon menu dan avatar (revisi 16 Des 2026, sama persis dengan referensi):** ikon menu beranda dan avatar petani dipotong langsung dari gambar referensi pengguna (`docs/referensi/desain-referensi-1.png`), karena ikon itu tidak ada di library mana pun. Berkasnya ada di `docs/mockup/aset/ref/`:
-  - Menu: `menu-lahan` (ikat padi), `menu-penyakit` (daun), `menu-pantau` (papan klip ungu), `menu-statistik` (tiga batang). Masing-masing lingkaran 46 dp dengan latar pucat bawaan gambar. "Lainnya" adalah lingkaran krem `#F6F5EE` berisi ikon Material `more_horiz`.
+  - Menu: `menu-lahan` (ikat padi) dan `menu-penyakit` (daun), masing-masing lingkaran 46 dp dengan latar pucat bawaan gambar. "Cuaca" adalah lingkaran `wadahLangit` berisi ilustrasi Fluent `cerah_berawan`. "Lainnya" adalah lingkaran krem `#F6F5EE` berisi ikon Material `more_horiz`.
   - Avatar: petani bercaping kerucut di lingkaran ungu muda (`avatar.png`), 44 dp di header dan 52 dp di Profil.
   - Tile cuaca: `tile-hujan` (payung) dan `tile-angin` (daun) 22 dp.
   - **Penting untuk aplikasi:** potongan ini hanya berukuran sekitar 46 px asli, sehingga akan buram di layar HP (46 dp × 3 = 138 px). Sebelum implementasi, ikon harus dibuat ulang dalam resolusi tinggi dengan gaya yang sama, atau diekspor ulang dari sumber asli gambar referensi.
-- **Ikon cuaca dan ilustrasi lain:** Microsoft Fluent Emoji 3D (MIT, `docs/mockup/aset/fluent/`). Kartu cuaca memakai awan-matahari 76 dp; gambar ini memang sama dengan referensi. Set ini juga dipakai di layar Cuaca, butir checklist (tunas, tetes air) dan keadaan kosong. Aturannya: ikon selalu ditemani label teks dan disimpan sebagai PNG paling besar 128 px.
+- **Ikon cuaca dan ilustrasi lain:** Microsoft Fluent Emoji 3D (MIT, `docs/mockup/aset/fluent/`). Kartu cuaca memakai awan-matahari 76 dp; gambar ini memang sama dengan referensi. Set ini juga dipakai di layar Cuaca, butir pemeliharaan (tunas, tetes air) dan keadaan kosong. Aturannya: ikon selalu ditemani label teks dan disimpan sebagai PNG paling besar 128 px.
 - **Lordicon:** tidak dipakai untuk saat ini. Alasannya:
   - File ikon hanya bisa diambil setelah login.
   - Lisensi gratisnya mewajibkan atribusi dan melarang modifikasi.
@@ -156,8 +159,8 @@ Aturan:
 - **Foto beranda (Unsplash):** semua foto disimpan di `docs/mockup/aset/foto/`, dan sumbernya dicatat di bagian 10.
   - **Header:** pemandangan sawah berundak dengan pohon kelapa, gubuk dan gunung di Penebel, Bali (`header-sawah.webp`). Di aplikasi: WebP 1080 × 720, paling besar 120 KB.
   - Tampilan bersih seperti referensi: di atas foto ada lapisan putih 78% → 45% → 0% dari atas ke bawah, sehingga logo, sapaan dan status bar tetap memakai teks gelap.
-  - Bila foto gagal dimuat, header memakai gradasi `langitAtas` → `langitBawah`.
-- **Thumbnail pemantauan berjalan:** memakai foto daun yang dipotret petani sendiri. Di mockup diwakili foto daun blas berlisensi domain publik.
+  - **Batas foto dan bidang putih:** di Beranda dan Cuaca, bidang putih naik dengan sudut atas `radius.lembar` (28 dp) menutupi bagian bawah foto, bukan garis lurus. S00 Sambutan memakai gelombang dua lapis seperti pematang sawah: lapisan `#DCEFD2` di atas lapisan putih, tinggi 40 dp. Gelombang hanya dipakai di S00.
+- Bila foto gagal dimuat, header memakai gradasi `langitAtas` → `langitBawah`.
 - **Foto lahan:** opsional (PRD P02). Di mockup diwakili foto Unsplash (`lahan-sawah-lor.webp` untuk padi rapat dan `lahan-sawah-kidul.webp` untuk bibit muda di sawah tergenang). Lahan tanpa foto menampilkan ilustrasi `padi.png` di atas wadah hijau.
 - **Foto daun petani:** selalu ditampilkan utuh pada pratinjau dan hasil. Di daftar riwayat dipotong persegi 64 dp. Petani bisa mengetuk foto untuk melihat ukuran penuh.
 - **Gambar referensi panduan:** paling banyak 3 per kondisi. Ditampilkan sebagai galeri geser dengan rasio 4:3.
@@ -174,7 +177,7 @@ Setiap komponen di bawah dipakai di semua layar dengan bentuk yang sama. Membuat
 | **Tombol di atas foto** | Pil putih 94% dengan teks `tinta`, tinggi 56 dp. Hanya di layar kamera dan pratinjau |
 | **Tombol kedua** (OutlinedButton) | Pil, tinggi 56 dp, garis `garis` 1,5 dp, teks `tinta` |
 | **Tombol teks** (TextButton) | Teks `primer`, area sentuh 48 dp. Untuk "Lihat semua", "Lihat sumber" dan "Ubah" |
-| **Tombol kamera** | Lingkaran 64 dp berwarna `tintaPekat` dengan ikon `photo_camera` putih. Berada di tengah navigasi bawah, menonjol 20 dp ke atas. Label TalkBack: "Periksa daun" |
+| **Tombol kamera** | Lingkaran 48 dp berwarna `primer`. Ikon `photo_camera` putih terisi 24 dp. Berada di tengah navigasi bawah, sejajar dengan ikon lain di dalam bilah. Hijau dipilih karena tetap terlihat di bawah matahari. Label TalkBack: "Periksa daun" |
 | **Rana kamera** | Lingkaran putih 72 dp dengan cincin putih 4 dp |
 | **Kartu lahan** | Thumbnail 104 × 80 dp (`radius.sedang`), nama lahan (`judulKartu`), chip varietas (hijau), chip luas (biru), "Hari ke-45" (`isiKecil`) |
 | **Kartu cuaca** | Putih 94% di atas foto. Baris lokasi berupa chip dengan ikon pin, suhu `angkaBesar`, tanggal, chip kondisi dan kelembapan, ilustrasi 64 dp di kanan, serta atribusi `mikro` di bawah. Di bawahnya ada dua tile (Curah hujan, Angin) dengan angka 26 sp tebal |
@@ -182,36 +185,32 @@ Setiap komponen di bawah dipakai di semua layar dengan bentuk yang sama. Membuat
 | **Chip kondisi** | Wadah dan teks sesuai warna kondisi, dengan titik 8 dp di depan nama kondisi |
 | **Tile angka** | Warna `kartuTegas`, `radius.sedang`, ikon 3D 24 dp dan label `chip` di atas, angka 26–34 sp di bawah. Tiga tile per baris. Jika teks diperbesar, tile berpindah ke satu kolom |
 | **Langkah bernomor** | Nomor dalam lingkaran 28 dp `wadahPrimer`, judul langkah `judulKartu`, isi `isi`, lalu tautan "Sumber: [judul singkat]" |
-| **Butir centang** (pemantauan) | Kartu `kartu`, judul langkah di kiri, kotak centang 24 dp di kanan dengan area sentuh 48 dp, seperti referensi. Saat dicentang, kotak terisi `primer` dan baris "Dikerjakan 16 Des" muncul. Judul tidak dicoret agar tetap terbaca |
 | **Banner status** | Bidang penuh lebar dengan ikon, satu kalimat dan satu aksi. Jenis: offline (`kartuTegas`), peringatan mutu (amber), sinkronisasi tertunda (biru). Tidak memakai garis tebal di satu sisi |
 | **Bottom sheet** | Sudut atas 28 dp dengan pegangan. Dipakai untuk panduan foto, sumber, pilih lahan dan filter. Bisa ditutup dengan geser, tombol "Tutup" dan tombol Kembali |
 | **Dialog** | Hanya untuk keputusan atas data: hapus, ganti data saat pulihkan, peringatan privasi ZIP dan keluar dari admin. Tombol berbahaya diberi teks yang menyebut akibatnya ("Ganti dan Pulihkan") |
 | **Snackbar** | Untuk hasil singkat ("Hasil tersimpan", "Panduan diperbarui"). Bisa membawa aksi ("Lihat") |
 | **Bidang input** | Label menetap di atas bidang, isi 17 sp, galat tepat di bawah bidang, dan bidang opsional ditandai "(opsional)" |
 | **Keadaan kosong** | Ilustrasi 3D 64 dp, satu judul, satu kalimat dan satu tombol |
-| **Skeleton** | Hanya untuk daftar yang belum siap setelah 300 ms. Mengikuti bentuk kartu akhir |
+| **Skeleton** | Satu-satunya tampilan saat memuat data. Rinciannya di bagian 7.4 |
 | **Bilah atas** | Layar turunan memakai tombol kembali bulat putih 40 dp (area sentuh 48 dp) di atas foto, atau bilah atas M3 kecil di layar tanpa foto |
-| **Navigasi bawah** | Lima slot: Beranda, Lahan, [kamera], Riwayat, Profil. Label selalu tampil, tinggi 72 dp |
+| **Navigasi bawah** | Bilah kaca cair (liquid glass) melayang berisi lima slot: Beranda, Lahan, [kamera], Riwayat, Profil. Label selalu tampil, tinggi 56 dp, sudut penuh. Isi layar tembus di belakangnya, jadi daftar yang bisa digulir diberi ruang bawah 100 dp |
 
 ---
 
 ## 5. Peta layar dan navigasi
 
 ```
-Splash sistem Android (selama aplikasi dimuat)
+Splash (warna polos dari sistem, lalu animasi 2,1 detik)
 Mode petani (aplikasi langsung dibuka di sini)
 ├─ S00 Sambutan (hanya instalasi pertama, bisa dilewati)
 ├─ Navigasi bawah
 │  ├─ S01 Beranda
 │  │   ├─ S14 Cuaca (kartu cuaca, atau menu Lainnya)
-│  │   ├─ S15 Info penyakit → S16 Detail penyakit → lembar Sumber
-│  │   ├─ S11 Daftar pemantauan → S10 Detail pemantauan
-│  │   └─ S13 Statistik
+│  │   └─ S15 Info penyakit → S16 Detail penyakit → lembar Sumber
 │  ├─ S17 Lahan → S18 Detail lahan, S19 Form lahan
 │  ├─ [Kamera] S02 Kamera → lembar S03 Panduan foto
 │  │            → S04 Pratinjau → S05 Hasil
 │  │                              (Daun sehat / Belum dikenali / Gagal)
-│  │                              → S10 Pemantauan
 │  ├─ S12 Riwayat → S05 Hasil tersimpan
 │  └─ S20 Profil & pengaturan
 │        ├─ Ukuran teks, suara, Perbarui konten
@@ -237,30 +236,34 @@ Aturan navigasi:
 
 Data pada mockup adalah data contoh: Sawah Lor, Sawah Kidul, skor 92% dan seterusnya. Data itu bukan hasil uji.
 
-### Splash (layar pembuka sistem)
-- Memakai SplashScreen bawaan Android 12 ke atas, diatur langsung di folder `android/` tanpa paket tambahan. Android 8–11 (minSdk 26) memakai `launch_background.xml` berisi logo diam di latar putih.
-- Isi: latar putih, logo SIPADI (daun dalam bingkai pindai) di tengah, dan wordmark "SI**PADI**" sebagai gambar branding di bawah. Aturan Android: ikon 240 dp dengan area aman berbentuk lingkaran 160 dp, jadi kotak logo harus muat di dalam lingkaran itu.
-- **Animasi logo saat aplikasi dibuka (atas permintaan pengguna):** total 1000 ms, berjalan sekali.
+### Splash (layar pembuka)
+- **Gagasan:** fajar menyingsing di sawah terasering. Malai padi tumbuh, tulisan "sipadi" naik, lalu dua bulir jatuh dari malai dan menjadi titik kedua huruf i.
+- **Latar:** foto asli sawah terasering dan gunung di Bengkulu Utara (sumber di bagian 10), dipisah menjadi tiga lapis agar bisa bergerak: langit, sawah dan kabut. Langit asli diganti langit fajar dan warnanya diolah supaya tulisan putih terbaca.
+- **Malai:** gambar vektor yang sama dengan logo, tanpa kotak dan dengan hijau yang lebih cerah agar terlihat di langit gelap. Tiga daun, tangkai dan dua belas bulir digambar terpisah agar bisa bergerak sendiri. Lebar sekitar 145 dp.
+- **Tulisan logo:** putih, lebar 138 dp (sebelumnya 214 dp). Ikon status bar berwarna putih.
+- **Berat:** tiga berkas WebP, total sekitar 220 KB (`docs/mockup/aset/splash/`).
+- **Animasi:** total 2,1 detik, berjalan sekali, tanpa suara.
 
   | Waktu | Gerakan | Kurva |
   |---|---|---|
-  | 0–260 ms | Kotak hijau muncul dari skala 82% ke 100% sambil memudar masuk | emphasizedDecelerate |
-  | 120–420 ms | Empat sudut bingkai merapat 7 dp dari luar | emphasizedDecelerate |
-  | 260–560 ms | Batang padi tergambar dari bawah ke atas | standard |
-  | 420–680 ms | Daun membuka dari pangkalnya (skala 30% → 100%) | emphasizedDecelerate |
-  | 525–885 ms | Delapan bulir muncul berurutan, selang 45 ms | emphasizedDecelerate |
-  | 700–1000 ms | Satu garis mint menyapu dari atas ke bawah bingkai, lalu hilang | emphasizedAccelerate |
-  | 600–900 ms | Wordmark "SIPADI" di bawah naik 6 dp sambil memudar masuk | standard |
+  | 0–1500 ms | Warna polos #0A2B27 memudar menjadi suasana fajar | ease-out |
+  | 0–2100 ms | Sawah mendekat pelan (skala 1,09 → 1), langit bergeser 14 dp, kabut hanyut ke samping | ease-out eksponensial |
+  | 420–1060 ms | Tangkai tumbuh dari bawah ke ujung | standard |
+  | 240–1140 ms | Tiga daun membuka dari pangkal, selang 90 ms | ease-out eksponensial |
+  | 640–1685 ms | Dua belas bulir muncul dari bawah ke ujung, selang 44 ms | ease-out eksponensial |
+  | 1000–1825 ms | Enam huruf naik dari balik garis dasar, selang 45 ms | ease-out eksponensial |
+  | 1100–2100 ms dan sesudahnya | Malai berayun kecil (paling jauh 1,5°) lalu tenang | ease-in-out |
+  | 1480–2080 ms | Dua bulir jatuh dan berhenti sebagai titik huruf i, selang 120 ms, tanpa memantul | jatuh ease-in, geser ease-out |
 
-- **Implementasi:** animasi dibuat sebagai `AnimatedVectorDrawable` dan dipasang lewat `windowSplashScreenAnimatedIcon` dengan `windowSplashScreenAnimationDuration` 1000 di `values-v31/styles.xml`. Paket `flutter_native_splash` hanya mendukung ikon diam, jadi berkas animasi ini dipasang manual di folder `android/`. Android 11 ke bawah menampilkan logo diam.
-  - **Catatan implementasi (16 Des 2026):** semua drawable logo dibuat oleh `tool/buat_drawable_logo.py` dari data `logo-sipadi.svg`. Wordmark "SIPADI" dipasang sebagai `windowSplashScreenBrandingImage`. Gambar branding Android 12 tidak bisa dianimasikan, jadi gerakan wordmark (600–900 ms) tidak ada di aplikasi: wordmark langsung tampil. Setiap bulir muncul selama 160 ms agar bulir terakhir selesai tepat di 1000 ms.
-- **Tetap ringan:** animasi berjalan di sistem sebelum Flutter siap, jadi tidak menambah waktu tunggu. Tidak ada timer tambahan, tidak ada layar splash kedua di Flutter, dan tidak memakai Lottie. Bila aplikasi sudah siap sebelum 1000 ms, splash boleh langsung berganti.
-- **Kurangi gerakan:** bila skala animasi di pengaturan pengembang atau aksesibilitas dimatikan, sistem langsung menampilkan logo akhir tanpa animasi.
-- **Mockup:** layar Splash memutar animasi yang sama dan punya tombol "Putar ulang animasi".
-- Setelah splash selesai, aplikasi membuka S00 bila baru diinstal, atau S01 bila sudah pernah dibuka. Pergantiannya berupa crossfade bawaan sistem.
+- **Rencana implementasi (belum dikerjakan):** splash bawaan Android hanya bisa menampilkan ikon, warna latar dan gambar branding, jadi adegan ini tidak muat di sana. Splash sistem cukup berlatar polos #0A2B27 dengan ikon transparan, sama dengan bingkai pertama animasi. Setelah Flutter siap, satu layar pembuka Flutter melanjutkan animasinya. Tiga lapis foto digerakkan dengan `Transform`, sedangkan malai dan tulisan digambar dengan satu `CustomPainter`. Tidak perlu paket tambahan, video atau Lottie. Setelan ikon beranimasi dan branding yang sekarang ada di folder `android/` diganti saat itu.
+- **Waktu tunggu:** layar ini menambah paling lama 2,1 detik saat aplikasi dibuka dari keadaan tertutup. Aplikasi memuat data dan model selama animasi berjalan. Ketukan di mana saja langsung melewatinya. Layar ini tidak muncul saat pengguna kembali dari aplikasi lain.
+- **HP lemah:** uji di HP RAM 2 GB. Bila ada bingkai yang tersendat, gerakan kabut dihapus lebih dulu, lalu gerakan mendekat pada foto. Animasi malai dan tulisan dipertahankan.
+- **Kurangi gerakan:** bila animasi dimatikan di pengaturan HP, layar pembuka dilewati dan aplikasi langsung masuk ke layar pertama.
+- **Mockup:** animasi berjalan saat layarnya terlihat dan berulang bila diketuk. Pengulangan ini hanya ada di mockup.
+- Setelah selesai, aplikasi membuka S00 bila baru diinstal, atau S01 bila sudah pernah dibuka, dengan animasi keluar 300 ms: sawah memudar, dan malai mengecil ke posisi logo di header.
 
 ### S00 Sambutan (instalasi pertama)
-- Isi: header foto sawah, logo SIPADI, satu kalimat "Periksa daun padi langsung dari HP, tetap bisa tanpa internet.", bidang "Nama panggilan (opsional)", tombol utama "Mulai", dan tombol teks "Lewati".
+- Isi: header foto sawah, logo SIPADI, judul "Daun sehat, panen selamat.", kalimat "Foto daun padi Anda, lihat dugaan penyakit dan cara menanganinya. Bisa tanpa sinyal.", bidang "Nama panggilan (opsional)", tombol utama "Mulai", dan tombol teks "Lewati".
 - Izin lokasi dan lahan tidak ditanyakan di sini. Izin lokasi diminta saat cuaca dibuka; lahan ditawarkan lewat keadaan kosong di beranda (PRD P01).
 
 ### S01 Beranda
@@ -275,26 +278,25 @@ Posisi berikut diukur dari gambar referensi. Layar referensi lebarnya 366 px, ha
 | Kartu cuaca | 126 | margin 16, tinggi 122, sudut 14 | Putih 86%, bayangan tipis |
 | Dua tile cuaca | 258 | masing-masing 160 × 86, jarak 8 | Berada penuh di dalam header, 16 dp dari tepi bawahnya |
 | Judul "Menu utama" | 376 | 20 sp tebal | — |
-| Ikon menu | 410 | lingkaran 46, label 13,5 sp | Lima kolom sama lebar |
+| Ikon menu | 410 | lingkaran 46, label 13,5 sp | Empat kolom sama lebar |
 | Kartu lahan 1 dan 2 | 490 dan 602 | tinggi 100, jarak 12, foto 136 × 76 | Kartu kedua sebagian tertutup navigasi, seperti referensi |
-| Navigasi bawah | 674 | tinggi 86 | Tombol kamera hitam 64 menonjol ke atas |
+| Navigasi bawah | 684 | tinggi 56, melayang 12 dp di atas area gestur | Tombol kamera hijau 48 sejajar di dalam bilah |
 
 1. **Kartu cuaca:**
    - Chip lokasi abu-abu tanpa garis.
    - "27°C" 31 sp tebal, garis tegak, lalu tanggal.
    - Chip "Berawan" dan "Kelembapan 78%" abu-abu.
    - Ilustrasi awan-matahari 76 dp di kanan.
-   - "WeatherAPI.com" 10 sp di pojok kanan atas. Teks ini wajib menurut PRD; di referensi tidak ada.
+   - Tanpa tulisan sumber di kartu. WeatherAPI.com dicantumkan di daftar sumber pada Profil, karena paket gratisnya mewajibkan nama atau logo.
    - Kartu diketuk membuka S14.
    - Tanpa lokasi atau offline: kartu berisi "Lihat cuaca di sawah Anda" dengan tombol "Pilih wilayah". Tile cuaca disembunyikan, dan header dipendekkan menjadi 280 dp.
    - Data kedaluwarsa: kartu diganti satu baris "Cuaca belum tersedia".
 2. **Dua tile cuaca:** label dengan ikon kecil di atas, lalu angka 25 sp tebal di bawah.
-3. **Menu utama:** Lahan, Penyakit, Pantau, Statistik dan Lainnya.
-   - Lahan membuka S17, Penyakit S15, Pantau S11 dan Statistik S13.
-   - Lainnya membuka lembar bawah berisi Cuaca (S14), Panduan foto (S03) dan Tentang aplikasi (S23).
+3. **Menu utama:** Lahan, Penyakit, Cuaca dan Lainnya.
+   - Lahan membuka S17, Penyakit S15 dan Cuaca S14.
+   - Lainnya membuka lembar bawah berisi Panduan foto (S03) dan Tentang aplikasi (S23).
 4. **Kartu lahan** langsung di bawah menu, tanpa judul, sama seperti referensi. Isinya foto, nama, chip varietas dan luas, serta umur tanaman (PRD P02). Jika belum ada lahan: kartu "Daftarkan sawah Anda" dan tombol "Tambah lahan".
-5. **Pemantauan berjalan** (hanya bila ada, di bawah kartu lahan): kartu dengan thumbnail daun, chip kondisi, nama lahan, "2 dari 4 langkah dikerjakan" dan "Periksa ulang: Kamis 07.00". Ini bukan persentase progres, yang dilarang PRD.
-6. **Navigasi bawah** dengan tombol kamera.
+5. **Navigasi bawah** dengan tombol kamera.
 
 ### S02 Kamera
 - Pratinjau kamera layar penuh.
@@ -320,10 +322,9 @@ Ditutup dengan tombol "Mengerti".
   - "Ganti foto" (tombol putih bergaris).
   - "Ya, periksa daun padi ini" (tombol utama hijau).
 - **Saat memeriksa:**
-  - Label tombol berubah menjadi "Memeriksa daun…" dengan spinner kecil.
-  - Kedua tombol nonaktif untuk mencegah ketukan ganda.
-  - Bingkai sudut berdenyut pelan.
-  - Foto tetap di tempat, dan tidak ada progres buatan.
+  - Foto langsung pindah ke tempatnya di layar hasil, dan bagian di bawahnya tampil sebagai skeleton layar S05.
+  - Satu tombol nonaktif bertuliskan "Memeriksa daun…" di bawah, untuk mencegah ketukan ganda.
+  - Tombol kembali membatalkan pemeriksaan. Tidak ada progres buatan.
 - **Foto rusak atau kosong:** dialog "Foto tidak terbaca atau kosong. Ambil foto lain." dengan tombol "Ambil foto lain".
 
 ### S05 Hasil (penyakit dikenali)
@@ -346,7 +347,7 @@ Ditutup dengan tombol "Mengerti".
 - **Galeri** contoh gambar kondisi, paling banyak 3.
 - **"Panduan versi 3 · diperbarui 10 Des 2026"** dalam `mikro`.
 - **Bilah aksi bawah (sebelum disimpan):** "Foto ulang" (tombol kedua) dan "Simpan hasil" (tombol utama).
-- **Bilah aksi bawah (sesudah disimpan):** snackbar "Hasil tersimpan" muncul, lalu bilah berganti menjadi "Mulai pemantauan" (tombol utama) dan "Selesai" (tombol teks).
+- **Bilah aksi bawah (sesudah disimpan):** snackbar "Hasil tersimpan" muncul, lalu bilah berganti menjadi "Periksa daun lain" (tombol kedua) dan "Selesai" (tombol utama).
 - **Simpan gagal:** pratinjau tetap tampil dan snackbar "Gagal menyimpan. Coba lagi." disertai aksi "Coba lagi".
 
 ### S06 Hasil daun sehat
@@ -368,21 +369,6 @@ Ditutup dengan tombol "Mengerti".
 - Tombol utama "Coba lagi" dan tombol kedua "Ganti foto".
 - Pesan ini dibedakan dari skor rendah (PRD 5.3).
 
-### S10 Detail pemantauan
-- **Kepala ringkas:** thumbnail foto awal, chip kondisi, nama lahan, "Dimulai 15 Des".
-- **Pengingat:** kartu dengan ikon kalender, "Periksa ulang Kamis, 18 Des 07.00" dan tombol teks "Ubah". Jika izin notifikasi ditolak, tampil banner "Notifikasi tidak diizinkan. Anda tetap bisa memeriksa ulang manual." dengan aksi "Izinkan".
-- **Langkah penanganan:** butir centang persis seperti referensi.
-- **Timeline:** garis vertikal di kiri dengan entri berurutan waktu.
-  - Pemeriksaan: thumbnail 64 dp, kondisi, skor dan waktu.
-  - Catatan: teks dalam tanda kutip.
-  - Semua foto bisa dibuka.
-- **Bilah bawah:** "Periksa ulang" (tombol utama) dan "Tulis catatan" (tombol kedua).
-- **Menu ⋮:** Hapus rangkaian. Dialog konfirmasinya menyebut jumlah foto: "Hapus rangkaian ini beserta 3 foto?"
-
-### S11 Daftar pemantauan
-- Kartu per rangkaian yang aktif, diurutkan dari pengingat terdekat.
-- Keadaan kosong: "Belum ada pemantauan. Mulai dari hasil yang sudah disimpan."
-
 ### S12 Riwayat
 - **Bilah atas:** judul "Riwayat", ikon cari dan menu "Ekspor PDF".
 - **Baris FilterChip:** Tanggal, Kondisi, Lahan. Masing-masing membuka bottom sheet pilihan.
@@ -390,18 +376,11 @@ Ditutup dengan tombol "Mengerti".
 - **Keadaan kosong:** "Belum ada pemeriksaan tersimpan" dengan tombol utama "Periksa daun".
 - **Hasil saring kosong:** "Tidak ada hasil untuk saringan ini" dengan tombol teks "Hapus saringan".
 
-### S13 Statistik
-- **Saringan:** periode (7 hari, 30 hari, semua) dan lahan.
-- **Angka utama:** "24 pemeriksaan tersimpan".
-- **Distribusi kondisi:** bilah horizontal untuk empat kondisi dengan nama dan jumlah tertulis, misalnya "Blas daun · 9".
-- **Daftar per lahan.**
-- **Catatan tetap:** "Angka ini menghitung pemeriksaan yang disimpan, bukan luas sawah yang terserang." (PRD P08).
-
 ### S14 Cuaca
 - **Kondisi kini:** suhu besar, kondisi, kelembapan, curah hujan dan angin.
 - **Prakiraan 3 hari:** tiga baris berisi hari, ilustrasi, suhu maksimum dan minimum, serta peluang hujan.
 - **Lokasi:** "Kec. Sukamaju · dari GPS" disertai tombol "Ganti wilayah".
-- **Atribusi:** "Data cuaca dari WeatherAPI.com · diperbarui 08.30".
+- **Waktu data:** "Diperbarui 08.30". Sumber data dicantumkan di Profil.
 - **Keadaan:** lokasi ditolak (pilih wilayah manual), offline (data berlaku dengan jam), dan kuota habis ("Cuaca belum tersedia. Pemeriksaan daun tetap bisa dipakai.").
 
 ### S15 Info penyakit
@@ -415,12 +394,12 @@ Ditutup dengan tombol "Mengerti".
 - **Sumber:** daftar berisi judul, penulis atau lembaga dan tahun, dengan tombol "Buka tautan" yang nonaktif saat offline dan berketerangan "Perlu internet untuk membuka tautan". Identitas sumber tetap terbaca saat offline.
 
 ### S17 Lahan
-- Daftar kartu lahan dengan tombol FAB biasa "Tambah lahan" di kanan bawah. Layar ini memakai bilah atas, bukan navigasi kamera menonjol.
+- Daftar kartu lahan dengan tombol FAB biasa "Tambah lahan" di kanan bawah. Layar ini memakai bilah atas, dan navigasi bawah tetap tampil.
 - Keadaan kosong: "Belum ada lahan."
 
 ### S18 Detail lahan
 - Foto atau ilustrasi lahan, nama, chip varietas dan luas, "Ditanam 1 Nov 2026 · Hari ke-45", dan catatan.
-- Daftar rangkaian pemeriksaan di lahan ini.
+- Daftar pemeriksaan tersimpan di lahan ini.
 - Menu: Ubah, Hapus. Dialog hapus: "Riwayat pemeriksaan tetap disimpan."
 
 ### S19 Form lahan
@@ -466,7 +445,7 @@ Jika berhasil, tampil ringkasan. Jika gagal: "Data lama tetap aman."
 - Bilah atas: chip "Mode admin" berwarna `tintaPekat` dengan teks putih. Chip ini menjadi penanda tetap di semua layar admin.
 - Bidang: Email, Kata sandi (dengan tombol tampil/sembunyi), tautan "Lupa kata sandi", tombol utama "Masuk".
 - **Keadaan:**
-  - Sedang masuk: spinner pada tombol.
+  - Sedang masuk: tombol nonaktif bertuliskan "Masuk…".
   - Email atau sandi salah: galat di bawah bidang sandi.
   - Akun tanpa hak admin: kartu galat "Akun ini tidak memiliki akses admin."
   - Server tidak terjangkau: "Belum bisa memeriksa akses. Coba lagi." dengan tombol "Coba lagi".
@@ -506,16 +485,17 @@ Prinsip: gerak menjelaskan keadaan dan kesinambungan, bukan hiasan. Hanya ada sa
 
 | Token | Durasi | Kurva Flutter | Dipakai untuk |
 |---|---|---|---|
-| `gerak.sentuh` | 100 ms | `Curves.easeOut` | Tekan tombol, centang |
+| `gerak.sentuh` | 100 ms | `Curves.easeOut` | Tekan tombol |
 | `gerak.pendek` | 200 ms | `Easing.standard` | Ganti keadaan, chip, crossfade angka |
 | `gerak.sedang` | 300 ms | `Easing.emphasizedDecelerate` | Masuk kartu, buka bagian, sheet naik |
 | `gerak.panjang` | 400 ms | `Easing.emphasizedDecelerate` | Foto ke hasil (momen khas) |
-| `gerak.keluar` | 150 ms | `Easing.emphasizedAccelerate` | Semua animasi keluar. Keluar selalu lebih cepat dari masuk |
+| `gerak.keluar` | 150 ms | `Easing.emphasizedAccelerate` | Semua animasi keluar, kecuali splash (300 ms) dan elemen yang kembali ke tempat asalnya (200–300 ms). Keluar selalu lebih cepat dari masuk |
+| `gerak.pegas` | mengikuti jari | `SpringDescription.withDampingRatio`, rasio 1 | Tekan tombol kamera dan rana, lepas geseran. Tidak pernah memantul |
 
 ### 7.2. Momen khas: foto menjadi hasil
 
-1. **Pratinjau → memeriksa.** Bingkai sudut berdenyut (opasitas 0,6 ↔ 1, 1,2 detik, linear) hanya selama inferensi berjalan. Label tombol berganti dengan crossfade 200 ms.
-2. **Memeriksa → hasil.** Foto berpindah dengan `Hero` dari pratinjau layar penuh ke kepala hasil setinggi 300 dp selama 400 ms. Bersamaan dengan itu, kartu hasil naik 32 dp dan memudar masuk selama 300 ms dengan jeda 100 ms. Chip kondisi mengisi warnanya selama 200 ms setelah kartu tiba.
+1. **Pratinjau → memeriksa.** Foto berpindah dengan `Hero` dari pratinjau layar penuh ke kepala hasil setinggi 300 dp selama 400 ms. Bersamaan dengan itu, kartu hasil naik 32 dp dan memudar masuk selama 300 ms dengan jeda 100 ms, masih berupa skeleton.
+2. **Memeriksa → hasil.** Skeleton berganti menjadi isi dengan crossfade 200 ms begitu model selesai. Bila model selesai sebelum foto tiba di tempatnya, skeleton tidak ditampilkan. Chip kondisi mengisi warnanya selama 200 ms.
 3. Bagian lain langsung tampil tanpa animasi berurutan.
 
 ### 7.3. Gerak lain
@@ -525,39 +505,79 @@ Prinsip: gerak menjelaskan keadaan dan kesinambungan, bukan hiasan. Hanya ada sa
 | Pindah tab navigasi bawah | Fade-through 200 ms, tanpa geser |
 | Buka layar turunan | Transisi halaman Android bawaan Flutter dengan predictive back aktif (`PredictiveBackPageTransitionsBuilder`). Nama builder dicek ulang di versi Flutter proyek |
 | Rana kamera | Kilat putih opasitas 0 → 0,6 → 0 selama 120 ms, ditambah getar ringan (`HapticFeedback.lightImpact`) |
-| Centang langkah | Kotak terisi dengan skala 0,9 → 1 selama 100 ms, ditambah getar ringan. Baris "Dikerjakan" memudar masuk 200 ms |
-| Simpan hasil berhasil | Snackbar naik, lalu bilah aksi bertukar dengan crossfade 200 ms |
-| Bottom sheet, dialog, snackbar | Bawaan Material 3 |
+| Simpan hasil berhasil | Tombol berubah menjadi "Tersimpan", lihat bagian 7.8 |
+| Bottom sheet, dialog, snackbar | Masuk bawaan Material 3, keluar 150 ms. Sheet yang digeser memakai pegas, lihat bagian 7.8 |
 | Perbarui cuaca atau panduan | Angka berganti dengan crossfade 200 ms. Tidak ada pemutar layar penuh |
 | Bagian buka-tutup | `AnimatedSize` 300 ms dan ikon panah berputar 180° |
-| Daftar dimuat lama (> 300 ms) | Skeleton dengan denyut opasitas 1,2 detik. Berhenti begitu data tersedia |
-| TTS sedang berbicara | Tombol "Dengarkan" berganti menjadi "Hentikan" dengan ikon gelombang statis. Tidak ada animasi gelombang berulang |
+| Data belum siap | Skeleton, lihat bagian 7.4 |
+| TTS sedang berbicara | Tombol "Dengarkan" berubah menjadi "Hentikan" dengan ikon berhenti, lihat bagian 7.8. Tidak ada animasi gelombang berulang |
 
-### 7.4. Batasan untuk HP kelas bawah
+### 7.4. Memuat data: skeleton
 
-- Tanpa `BackdropFilter`, Lottie, Rive, paralaks atau shader.
-- Animasi berulang hanya dua: denyut bingkai saat memeriksa dan skeleton. Keduanya berhenti saat selesai atau saat layar tidak terlihat.
+Semua pemuatan data memakai skeleton. Tidak ada lingkaran berputar atau layar kosong saat menunggu.
+
+- **Bentuk:** balok `#E1E7E2` bersudut 6 dp yang letak dan ukurannya sama dengan isi aslinya, sehingga tidak ada yang bergeser saat data tiba.
+- **Gerak:** satu kilau tipis menyapu dari kiri ke kanan setiap 1,4 detik. Kilau berupa satu gradasi putih transparan yang digeser, bukan shader.
+- **Kapan muncul:** bila data belum siap setelah 300 ms, lalu berganti menjadi isi dengan crossfade 200 ms. Tidak ada durasi minimum. Data dari SQLite biasanya siap lebih cepat, jadi skeleton paling sering terlihat di cuaca, panduan dan mode admin. Skeleton hasil pemeriksaan (S04) tampil segera setelah foto berpindah.
+- **Yang langsung tampil:** judul, menu, navigasi bawah, saringan, nama petani dan foto sawah, karena semuanya sudah ada di aplikasi.
+
+| Layar | Bagian yang memakai skeleton |
+|---|---|
+| S01 Beranda | Kartu cuaca, dua tile cuaca, kartu lahan |
+| S04 Memeriksa | Kartu hasil dan semua bagian di bawahnya |
+| S12 Riwayat | Judul tanggal dan baris pemeriksaan |
+| S14 Cuaca | Kartu cuaca dan baris prakiraan |
+| S15 dan S16 Info penyakit | Kartu dan isi panduan, hanya bila sedang diperbarui |
+| S17 dan S18 Lahan | Kartu lahan dan ringkasannya |
+| A02 dan A05 Admin | Daftar panduan, versi dan aktivitas |
+
+**Pengecualian:** pekerjaan yang tidak punya bentuk isi tidak memakai skeleton. Masuk admin, membuat ZIP, memulihkan data dan mengekspor PDF memakai tombol nonaktif dengan teks kerja, misalnya "Membuat cadangan…". Publikasi panduan (A04) tetap memakai daftar langkah.
+
+### 7.5. Batasan untuk HP kelas bawah
+
+- Tanpa `BackdropFilter`, Lottie, Rive atau shader. Lapisan foto yang bergerak hanya ada di splash.
+- Animasi berulang hanya satu, yaitu kilau skeleton. Kilau berhenti saat data tiba atau saat layar tidak terlihat.
 - Bungkus bagian yang beranimasi dengan `RepaintBoundary`.
-- Hanya animasikan opasitas dan transformasi, kecuali `AnimatedSize` pada bagian buka-tutup.
+- Hanya animasikan opasitas dan transformasi, kecuali `AnimatedSize` pada bagian buka-tutup, `AnimatedList` pada daftar, dan tombol yang melebar menjadi form.
 - Dekode gambar sesuai ukuran tampil (`cacheWidth`/`ResizeImage`). Foto header memakai WebP.
 - Pratinjau kamera memakai resolusi `ResolutionPreset.high`, bukan `max`.
 
-### 7.5. Kurangi gerakan
+### 7.6. Kurangi gerakan
 
 Jika `MediaQuery.disableAnimations` bernilai benar (pengaturan "Hapus animasi" Android):
-- Semua perpindahan dan skala menjadi seketika.
+- Semua perpindahan, pegas dan skala menjadi seketika. `Hero` dimatikan dengan `HeroMode(enabled: false)`.
 - Crossfade dipertahankan 100 ms agar perubahan keadaan tetap terlihat.
-- Denyut bingkai dan skeleton menjadi statis dengan teks "Memeriksa daun…" atau "Memuat…".
+- Skeleton tampil tanpa kilau. Pembaca layar mendengar "Memeriksa daun…" atau "Memuat…".
 - Getar tetap berjalan karena itu umpan balik, bukan gerak.
 
-### 7.6. Yang dilarang
+### 7.7. Yang dilarang
 
-- Garis laser atau pindai bergerak di layar kamera atau saat memeriksa, karena terkesan sebagai progres palsu. Pengecualiannya hanya satu sapuan garis pada animasi logo splash.
-- Persen progres buatan.
+- Garis laser atau pindai bergerak di layar kamera atau saat memeriksa, karena terkesan sebagai progres palsu.
+- Lingkaran berputar untuk memuat data, dan persen progres buatan.
 - Durasi loading minimum.
 - Konfeti, efek memantul, dan animasi kenyal.
-- Kartu muncul berurutan di setiap layar. Kemunculan bulir berurutan di animasi logo splash adalah satu-satunya pengecualian.
-- Animasi pembuka yang menahan petani lebih lama, misalnya layar intro, timer, atau Lottie. Animasi ikon splash bawaan sistem selama 1 detik (bagian 6, Splash) diizinkan.
+- Kartu muncul berurutan di setiap layar. Kemunculan berurutan di animasi splash adalah satu-satunya pengecualian.
+- Animasi pembuka lain di luar splash 2,1 detik di bagian 6, misalnya layar intro, durasi minimum tambahan, atau Lottie. Splash itu harus bisa dilewati dengan satu ketukan.
+
+### 7.8. Animasi tambahan (disetujui 28 Desember 2026)
+
+Contoh yang bisa dicoba ada di mockup, bagian "8 · Gerak". Belum dikerjakan di Flutter.
+
+| Animasi | Diterapkan di | Cara kerja | Widget |
+|---|---|---|---|
+| **Reduce motion** | Seluruh aplikasi | Mengikuti pengaturan "Hapus animasi" di HP, sesuai bagian 7.6. Dikerjakan paling awal karena semua animasi lain bergantung padanya | `MediaQuery.disableAnimations` |
+| **Shared element** | Pratinjau → Hasil; foto Riwayat → detail hasil; foto lahan di Beranda atau Lahan → Detail lahan; gambar Info penyakit → Detail penyakit | Foto yang sama membesar ke layar berikutnya selama 400 ms, lalu kembali ke tempatnya selama 300 ms | `Hero`, dengan tag yang menyertakan layar asal supaya lahan yang tampil di Beranda dan Lahan tidak bentrok |
+| **Exit animation** | Splash → layar pertama; hapus lahan atau riwayat; tutup sheet, dialog dan snackbar | Kartu yang dihapus memudar dan bergeser 24 dp selama 150 ms. Splash keluar selama 300 ms | `AnimatedList`, `AnimatedSwitcher` |
+| **Layout animation** | Buka-tutup bagian di Hasil dan Detail penyakit; tambah, hapus atau urungkan hapus lahan; saringan Riwayat; urutkan langkah di editor admin | Kartu lain bergeser mengisi ruang selama 300 ms, tidak melompat | `AnimatedSize`, `AnimatedList`, `ReorderableListView` |
+| **Spring** | Tombol kamera dan rana saat ditekan (skala 0,88); bottom sheet saat dilepas dari geseran; kartu yang digeser di editor admin | Mengikuti kecepatan jari. Sheet menutup bila digeser lebih dari 40% tingginya atau dilepas dengan cepat | `SpringSimulation` |
+| **Morph** | "Dengarkan" ↔ "Hentikan"; "Simpan hasil" → "Tersimpan" dengan centang; ikon navigasi garis ↔ terisi; tombol "Tambah lahan" → form lahan | Isi berganti di tempat selama 200–250 ms. Tombol "Tambah lahan" melebar menjadi form selama 300 ms dan menutup selama 200 ms | `AnimatedSwitcher`, `AnimatedContainer`, transisi halaman sendiri |
+
+**Yang sengaja tidak dipakai**
+- Stagger di luar splash, termasuk di layar Hasil. Daftar dan hasil yang sering dibuka terasa lambat bila muncul berurutan.
+- Pegas yang memantul, karena terkesan main-main di aplikasi yang memberi dugaan penyakit.
+- Shared element untuk kartu tanpa foto, karena perubahan ukuran teksnya terlihat pecah.
+
+Semuanya memakai widget bawaan Flutter, tanpa paket tambahan.
 
 ---
 
@@ -571,8 +591,6 @@ Jika `MediaQuery.disableAnimations` bernilai benar (pengaturan "Hapus animasi" A
   | periksa | deteksi, scan |
   | hasil | prediksi, output |
   | Skor model | akurasi, persen kepastian |
-  | Pemantauan | tracking |
-  | Periksa ulang | — |
   | Lahan | kebun, petak |
   | Panduan | konten |
 
@@ -604,7 +622,7 @@ Jika `MediaQuery.disableAnimations` bernilai benar (pengaturan "Hapus animasi" A
 
 ## 9. Aksesibilitas
 
-- Target sentuh minimal 48 × 48 dp dengan jarak minimal 8 dp. Rana kamera 72 dp dan tombol kamera navigasi 64 dp.
+- Target sentuh minimal 48 × 48 dp dengan jarak minimal 8 dp. Rana kamera 72 dp dan tombol kamera navigasi 48 dp.
 - Kontras sesuai tabel 3.1. Teks di atas foto selalu berada di dalam kartu putih 94% atau di atas lapisan gelap 40%, tidak langsung di atas foto.
 - Diuji pada skala teks 200% dan lebar layar 360 dp:
   - Tile berubah menjadi satu kolom.
@@ -628,7 +646,8 @@ Jika `MediaQuery.disableAnimations` bernilai benar (pengaturan "Hapus animasi" A
 | Material Symbols Rounded | Unduh font varian | Apache 2.0 |
 | Fluent Emoji 3D (20 berkas) | Sudah ada di `docs/mockup/aset/fluent/` | MIT. Perkecil ke 128 px sebelum masuk APK |
 | Foto beranda (header, lahan, thumbnail) | Sudah ada untuk mockup di `docs/mockup/aset/foto/` | Unsplash dan Wikimedia Commons; sumber di bawah tabel ini. Sebelum masuk APK, unduh ulang dalam ukuran 1080 px |
-| Logo SIPADI | Sudah ada: `docs/mockup/aset/logo/logo-sipadi.svg` | Perlu diekspor ke adaptive icon Android (lapisan depan, lapisan belakang dan monokrom) dan ke `AnimatedVectorDrawable` untuk splash |
+| Logo SIPADI | Sudah ada di `docs/mockup/aset/logo/`: `logo-sipadi.svg`, `tanda-sipadi.svg`, `tulisan-sipadi.svg`, `tulisan-sipadi-putih.svg` | Perlu diekspor ke adaptive icon Android (lapisan depan, lapisan belakang dan monokrom) |
+| Splash | Sudah ada di `docs/mockup/aset/splash/`: `langit.webp`, `sawah.webp`, `kabut.webp` | Pindahkan ke `assets/` saat implementasi |
 | Gambar referensi 4 kondisi | **Belum ada** | Dari admin atau sumber resmi, paling banyak 3 per kondisi |
 | Konten panduan awal | **Belum ada** | Teks pada mockup hanya contoh dan bukan anjuran agronomis |
 
@@ -636,10 +655,10 @@ Jika `MediaQuery.disableAnimations` bernilai benar (pengaturan "Hapus animasi" A
 
 | Berkas | Sumber | Pembuat | Lisensi |
 |---|---|---|---|
+| `splash/langit.webp`, `splash/sawah.webp` | commons.wikimedia.org, "File:Pemandangan terasering di bawah gunung pagi hari.jpg" (Bengkulu Utara) | RahmadHimawan Photography | CC BY-SA 4.0. Wajib menyebut nama, lisensi dan bahwa foto diubah. Foto hasil olahan juga berlisensi CC BY-SA 4.0 |
 | `header-sawah.webp` | unsplash.com/photos/y8AMHJMRdBA (Penebel, Tabanan, Bali) | Polina Kocheva | Unsplash License |
 | `lahan-sawah-lor.webp` | unsplash.com/photos/k5xKNM10CKE | Winston Chen | Unsplash License |
 | `lahan-sawah-kidul.webp` | unsplash.com/photos/gjXJO-hb2U0 | Deepavali Gaind | Unsplash License |
-| `pantau-blas.webp` | Wikimedia Commons, "Rice blast Magnaporthe grisea" | tidak tercantum | Domain publik |
 | `aset/fluent/*.png` | Microsoft Fluent Emoji 3D | Microsoft | MIT |
 | `aset/ref/*.png` | Potongan dari gambar referensi pengguna | Pengguna | Hanya untuk mockup; untuk aplikasi perlu versi resolusi tinggi |
 

@@ -1,8 +1,12 @@
 # SIPADI | Sistem Identifikasi Penyakit Padi
 
-**Draf PRD fungsional dan teknis 0.12 · 14 Desember 2026 · Flutter untuk Android**
+**Draf PRD fungsional dan teknis 0.13 · 18 Desember 2026 · Flutter untuk Android**
 
 Judul penelitian *Sistem Deteksi Penyakit Padi Menggunakan MobileNetV2 dengan Rekomendasi Penanganan Berbasis Mobile*.
+
+**Keputusan versi 0.13**
+
+Fitur tambahan dipangkas menjadi tiga, yaitu lahan, cuaca dan suara (TTS), mengikuti revisi proposal. Pemantauan (foto pemeriksaan ulang, catatan, daftar centang, pengingat dan timeline) serta statistik dikeluarkan dari cakupan. Tabel rangkaian, langkah, catatan dan pengingat pada rancangan data lokal ikut dihapus. ID kebutuhan P05, P06 dan P08 serta skenario U08 dan U17–U19 tidak dipakai lagi. ID lain tidak dinomori ulang agar rujukan tetap cocok. Hasil uji SQLite pada bagian 9 berasal dari skema sebelum pemangkasan dan perlu diulang.
 
 **Keputusan versi 0.12**
 
@@ -10,7 +14,7 @@ Bagian 12 membagi pengembangan menjadi lima tahap mengikuti jadwal penelitian. T
 
 **Pengujian**
 
-Bagian 5.3 merangkum penanganan kesalahan. Bagian 6 menetapkan 10 skenario black-box inti, 3 uji unit, 2 uji integrasi, 2 pengukuran teknis dan 1 evaluasi SUS. Daftar U01–U35 dari versi 0.10 dipertahankan di lampiran sebagai variasi untuk pengembang. Hasil aplikasi Android dan SUS masih menunggu pelaksanaan.
+Bagian 5.3 merangkum penanganan kesalahan. Bagian 6 menetapkan 10 skenario black-box inti, 3 uji unit, 2 uji integrasi, 2 pengukuran teknis dan 1 evaluasi SUS. Daftar U01–U35 dari versi 0.10 (tanpa U08 dan U17–U19) dipertahankan di lampiran sebagai variasi untuk pengembang. Hasil aplikasi Android dan SUS masih menunggu pelaksanaan.
 
 **Sesi admin dan privasi**
 
@@ -28,17 +32,13 @@ SIPADI memeriksa pembaruan panduan saat aplikasi dibuka atau kembali aktif denga
 
 Setiap panduan memuat maksimal tiga gambar referensi. Pengendalian kimia bersifat opsional, terpisah dari langkah umum dan wajib memiliki sumber resmi jika diisi. Hasil untuk `leaf_blight` memakai nama **Hawar Daun** sesuai proposal. Lihat bagian 3.2 dan variasi U20–U23 di lampiran.
 
-**Pemantauan**
-
-Pemantauan mencakup foto awal dan foto pemeriksaan ulang, catatan, daftar centang penanganan, pengingat lokal dan timeline perkembangan. Bagian 4.1 menjelaskan alurnya. Variasi U18 dan U19 di lampiran melengkapi pengujian.
-
 **Keputusan model yang tetap berlaku**
 
 SIPADI menggunakan MobileNetV2 TFLite asli dengan empat kelas, tanpa OOD, model tambahan, atau pelatihan ulang. Petani meninjau foto sebelum pemeriksaan. Aplikasi memeriksa mutu foto dan memakai skor tertinggi untuk menentukan kapan perlu meminta foto ulang. Angka 73,59% masih menjadi kandidat ambang untuk pengujian Android.
 
 ## 1. Tujuan dan keputusan utama
 
-Petani dapat memeriksa foto daun padi, membaca atau mendengarkan panduan, lalu mencatat tindak lanjut meski koneksi di sawah terputus. Admin memperbarui panduan dan gambar dari aplikasi yang sama. Petani tidak perlu memasang APK baru setiap kali panduan berubah.
+Petani dapat memeriksa foto daun padi, membaca atau mendengarkan panduan, lalu menyimpan hasil pemeriksaan meski koneksi di sawah terputus. Admin memperbarui panduan dan gambar dari aplikasi yang sama. Petani tidak perlu memasang APK baru setiap kali panduan berubah.
 
 | Keputusan | Batas penerapan |
 |---|---|
@@ -92,7 +92,7 @@ Gunakan satu akun Drive khusus SIPADI dan izin terbatas `drive.file`. Login Fire
 | Sinkronkan perangkat | Unduh versi baru ke area sementara. Periksa gambar lalu aktifkan konten lokal yang lengkap. Jika jaringan terputus, petani tetap melihat versi sebelumnya. |
 
 **Batas privasi**  
-Siapa pun yang memiliki tautan gambar terbit dapat membacanya. Hanya gunakan gambar edukasi yang boleh dibagikan. Jangan membuka seluruh folder Drive untuk publik. Jika pengaturan akun melarang akses publik, tunda penerbitan gambar dan beri tahu admin. Simpan foto hasil deteksi, koordinat pribadi dan catatan petani di luar folder ini.
+Siapa pun yang memiliki tautan gambar terbit dapat membacanya. Hanya gunakan gambar edukasi yang boleh dibagikan. Jangan membuka seluruh folder Drive untuk publik. Jika pengaturan akun melarang akses publik, tunda penerbitan gambar dan beri tahu admin. Simpan foto hasil deteksi, koordinat pribadi dan data lahan petani di luar folder ini.
 
 ## 3. Batas model dan konten
 
@@ -123,9 +123,8 @@ Gunakan pratinjau yang sudah ada. Hindari dialog tambahan untuk setiap foto. Saj
 | Gagal membuka berkas atau seluruh piksel sama | “Foto tidak terbaca atau kosong. Ambil foto lain.” | Hentikan sebelum inferensi. Pertahankan foto asli di galeri. |
 | Foto tampak gelap, terlalu terang atau buram | Sarankan perbaikan sesuai masalah. Beri pilihan ulang atau lanjut setelah ditinjau. | Peringatan saja sampai batas mutu teruji pada perangkat. |
 | Foto dapat diproses | “Pastikan satu daun padi terlihat jelas dan memenuhi bingkai.” Tampilkan pilihan **Ganti foto** dan **Ya, periksa daun padi ini**. | Jika diganti atau dibatalkan, jangan jalankan model dan jangan simpan hasil. |
-| Skor maksimum di bawah ambang | “Gambar belum dapat dikenali. Coba foto ulang satu daun padi dengan lebih jelas.” | Jangan tampilkan rekomendasi spesifik, simpan ke riwayat atau tambah hitungan statistik. |
-| Skor maksimum sama dengan atau melebihi ambang | Tampilkan prediksi, skor, contoh gambar, ciri kondisi dan panduan yang sesuai. Beri pilihan **Foto ulang** dan **Simpan hasil**. | Simpan ke riwayat dan statistik hanya setelah petani memilih simpan. Mulai pemantauan tetap opsional. |
-| Foto ulang dari pemantauan gagal atau dibatalkan | Kembali ke pemantauan yang sedang berjalan. | Jangan ubah foto awal, catatan, centang atau jadwal lama. |
+| Skor maksimum di bawah ambang | “Gambar belum dapat dikenali. Coba foto ulang satu daun padi dengan lebih jelas.” | Jangan tampilkan rekomendasi spesifik atau simpan ke riwayat. |
+| Skor maksimum sama dengan atau melebihi ambang | Tampilkan prediksi, skor, contoh gambar, ciri kondisi dan panduan yang sesuai. Beri pilihan **Foto ulang** dan **Simpan hasil**. | Simpan ke riwayat hanya setelah petani memilih simpan. |
 
 Pilihan simpan manual di atas adalah usulan untuk mengurangi pencatatan foto yang keliru. Uji kemudahannya bersama petani. Gunakan skor asli sebelum pembulatan. Tampilkan keterangan singkat bahwa pemeriksaan hanya ditujukan untuk daun padi. Jangan menyatakan “objek bukan daun padi” hanya karena skornya rendah.
 
@@ -138,13 +137,13 @@ Gunakan empat skor dari keluaran asli model. Jangan sertakan model eksperimen, v
 
 ### 3.2. Konten dan aturan publikasi
 
-Satu versi panduan menjadi sumber informasi untuk hasil pemeriksaan baru dan ensiklopedia. Saat petani memulai pemantauan, aplikasi menyalin langkah umum dari versi yang dipilih ke daftar centang. Perubahan berikutnya tidak mengubah centang atau panduan pada hasil lama.
+Satu versi panduan menjadi sumber informasi untuk hasil pemeriksaan baru dan ensiklopedia. Riwayat menyimpan versi panduan yang ditampilkan saat hasil disimpan, sehingga perubahan berikutnya tidak mengubah hasil lama.
 
 | Bagian | Aturan |
 |---|---|
 | Nama dan waktu | Aplikasi menetapkan nama dari pemetaan kelas dan mencatat waktu terbit. Petani dapat melihat kapan panduan terakhir diperbarui. |
 | Gambar referensi | Maksimal tiga gambar per kondisi per versi, termasuk daun sehat. Batas ini tidak berlaku untuk foto pemeriksaan petani. |
-| Penanganan dan pencegahan | Pisahkan tindakan yang dapat dicentang dari informasi pencegahan dan penjelasan kapan perlu meminta bantuan penyuluh. |
+| Penanganan dan pencegahan | Pisahkan langkah penanganan dari informasi pencegahan dan penjelasan kapan perlu meminta bantuan penyuluh. |
 | Hawar Daun | Gunakan nama Hawar Daun pada hasil, panduan, riwayat, suara dan PDF. Jelaskan bahwa penyebabnya perlu dikonfirmasi di lapangan. Prediksi foto tidak memastikan penyebab bakteri. |
 | Daun sehat | Tampilkan ciri, pemeliharaan dan pencegahan. Sembunyikan bagian penyebab penyakit dan pengendalian kimia. |
 | Sumber | Hubungkan setiap rekomendasi dengan sumbernya. Cantumkan judul, penulis atau lembaga, tahun jika tersedia dan tautan. Satu sumber dapat mendukung beberapa langkah. Tampilkan identitas sumber saat offline. |
@@ -154,7 +153,7 @@ Satu versi panduan menjadi sumber informasi untuk hasil pemeriksaan baru dan ens
 - Panduan awal tidak memuat bahan aktif, merek dagang atau dosis. Admin dapat menambahkan informasi pengendalian kimia di bagian tersendiri pada panduan penyakit.
 - Jika bagian ini kosong, sembunyikan dari tampilan petani. Jika diisi, setiap anjuran wajib merujuk sumber resmi yang relevan, misalnya publikasi Dinas Pertanian. Admin memeriksa kesesuaian isi dengan sumber sebelum menerbitkan.
 - Aplikasi memeriksa kelengkapan rujukan. Jika rujukan wajib belum ada, pertahankan draf, tandai bagian yang perlu dilengkapi dan biarkan versi terbit tetap aktif. Terapkan aturan yang sama saat memulihkan versi.
-- Tampilkan informasi ini bersama sumbernya secara terpisah. Jangan masukkan otomatis ke daftar centang. Pengujian menilai fungsi pengelolaan dan penyajian sumber. Validitas agronomis konten tambahan berada di luar cakupan pengujian aplikasi.
+- Tampilkan informasi ini bersama sumbernya secara terpisah. Jangan campurkan dengan langkah penanganan umum. Pengujian menilai fungsi pengelolaan dan penyajian sumber. Validitas agronomis konten tambahan berada di luar cakupan pengujian aplikasi.
 
 Dasar keputusan mengacu pada proposal, Subbab 1.5 butir 8 dan 10, Subbab 2.2.2 serta Tabel 2.2.
 
@@ -166,39 +165,25 @@ Dasar keputusan mengacu pada proposal, Subbab 1.5 butir 8 dan 10, Subbab 2.2.2 s
 | P02 | Kelola lahan sederhana | Hanya nama lahan yang wajib. Foto, lokasi, luas, varietas, tanggal tanam dan catatan bersifat opsional. Jika ada tanggal tanam, hitung umur tanaman dalam hari. Menghapus lahan tetap mempertahankan riwayat. |
 | P03 | Periksa daun | Petani dapat membuka panduan foto, memakai kamera atau galeri, melihat pratinjau, mengambil ulang dan menjalankan MobileNetV2 TFLite di perangkat. Jika kamera ditolak, galeri tetap tersedia. |
 | P04 | Pahami hasil | Tampilkan foto, waktu, kelas, skor serta informasi sesuai kondisi. Petani dapat melihat ensiklopedia tanpa melakukan deteksi. |
-| P05 | Pantau penanganan | Dari hasil tersimpan, petani dapat memulai pemantauan, mencentang langkah penanganan, menulis catatan, mengatur pengingat lokal dan memeriksa ulang daun. |
-| P06 | Lihat timeline perkembangan | Tampilkan foto awal, hasil pemeriksaan ulang dan catatan menurut waktu dalam satu rangkaian. Petani dapat membuka setiap foto. Centang tetap terhubung ke langkah panduan semula meski admin memperbarui konten. |
 | P07 | Telusuri riwayat | Petani dapat mencari, menyaring menurut tanggal, kondisi dan lahan, melihat detail, mengaitkan lahan, menghapus riwayat serta mengekspor PDF. |
-| P08 | Lihat statistik | Tampilkan jumlah pemeriksaan dan distribusi prediksi per tanggal atau lahan. Angka mewakili pemeriksaan yang disimpan. Jangan menafsirkannya sebagai luas sawah terserang. |
 | P09 | Akses teks dan suara | Petani dapat mengubah ukuran teks, mendengarkan hasil, panduan dan ensiklopedia dalam bahasa Indonesia, serta menghentikan suara. Jika suara lokal belum tersedia, teks tetap dapat dibaca. |
-| P10 | Lihat cuaca | Gunakan WeatherAPI dengan GPS opsional atau wilayah pilihan. Tampilkan sumber, lokasi, waktu pengamatan dan prakiraan tiga hari. Jika lokasi ditolak, deteksi tetap berjalan. |
+| P10 | Lihat cuaca | Gunakan WeatherAPI dengan GPS opsional atau wilayah pilihan. Tampilkan lokasi, waktu pengamatan dan prakiraan tiga hari; sumber data dicantumkan di Profil. Jika lokasi ditolak, deteksi tetap berjalan. |
 | P11 | Cadangkan dan pulihkan | Petani dapat mengekspor dan mengimpor ZIP secara manual tanpa akun. Aplikasi hanya mengganti data petani setelah validasi dan konfirmasi. Jika petani membatalkan atau proses gagal, data lama tetap tersedia. |
 | P12 | Terima pembaruan otomatis | Saat koneksi pulih melalui Wi-Fi atau data seluler, aplikasi aktif memeriksa versi keempat panduan tanpa perlu ketukan. Pengguna tetap dapat membaca panduan lokal dan melakukan identifikasi. |
-
-### 4.1. Pemantauan sederhana
-
-1. Petani memilih **Mulai pemantauan** pada hasil yang sudah disimpan. Foto awal dan hasilnya menjadi entri pertama. Aplikasi menyalin langkah penanganan dari versi panduan yang digunakan.
-2. Petani dapat mencentang langkah yang sudah dilakukan, menulis catatan singkat dan memilih waktu pengingat pemeriksaan ulang. Semua pilihan ini opsional.
-3. Petani memilih **Periksa ulang** dari rangkaian yang sama. Setelah hasil memenuhi ambang dan petani memilih **Simpan hasil**, aplikasi menambahkan foto, tanggal, waktu dan prediksi ke timeline. Foto awal tetap tersedia.
-4. Petani dapat melihat foto awal dan foto berikutnya dengan membuka masing-masing entri. Catatan muncul sesuai waktu pencatatan. Petani tidak perlu mengisi laporan perkembangan terpisah.
-
-**Batas fitur**
-
-Timeline hanya memuat pemeriksaan yang disimpan dan catatan petani. Perubahan centang dan pengingat tidak menghasilkan entri. Tidak ada layar perbandingan khusus, riwayat setiap tindakan, persentase progres atau kewajiban mengubah status pemantauan. Aplikasi tidak menyimpulkan kesembuhan atau efektivitas penanganan dari perubahan prediksi atau skor.
 
 ## 5. Data dan konektivitas
 
 | Lokasi | Data dan perilaku |
 |---|---|
 | Aset APK | Model TFLite, label terverifikasi, informasi awal empat kelas dan gambar awal yang boleh dibagikan. |
-| SQLite | Profil, lahan, pemeriksaan, pemantauan, langkah, catatan, pengingat, versi konten lokal dan lokasi berkas. |
+| SQLite | Profil, lahan, pemeriksaan, panduan lokal, cache cuaca dan lokasi berkas. |
 | Penyimpanan perangkat | Foto petani, salinan gambar edukasi dan berkas yang sedang diproses. Petani memilih tujuan ekspor PDF atau cadangan. |
 | Firestore Spark | Konten terbit dapat dibaca tanpa akun. Hanya admin berwenang yang dapat mengelola draf, versi, referensi dan log. |
 | Google Drive | Berkas gambar edukasi. Pertahankan gambar yang masih dirujuk versi yang dapat dipulihkan. |
 | WeatherAPI Free | Periksa pembaruan saat halaman aktif dan data berusia setidaknya 15 menit. Batasi penyimpanan kondisi terkini hingga 60 menit dan prakiraan hingga 24 jam. Tampilkan waktu data. Hapus data kedaluwarsa. |
 
 **Usulan pengamanan cuaca**  
-Gunakan perantara gratis seperti Cloudflare Workers Free untuk menyimpan kunci WeatherAPI di sisi server dan membatasi permintaan. Kirim hanya informasi lokasi yang diperlukan untuk cuaca. Tampilkan atribusi WeatherAPI.com. Gangguan layanan cuaca tidak boleh menahan proses deteksi atau pembukaan aplikasi.
+Gunakan perantara gratis seperti Cloudflare Workers Free untuk menyimpan kunci WeatherAPI di sisi server dan membatasi permintaan. Kirim hanya informasi lokasi yang diperlukan untuk cuaca. Cantumkan atribusi WeatherAPI.com di daftar sumber pada Profil (wajib pada paket gratis). Gangguan layanan cuaca tidak boleh menahan proses deteksi atau pembukaan aplikasi.
 
 ### 5.1. Sinkronisasi otomatis panduan
 
@@ -218,7 +203,7 @@ Aplikasi langsung membuka data lokal. Pada instalasi pertama, aplikasi mengisi S
 1. Bandingkan versi tiap kelas dengan versi aktif di SQLite. Jika sama dan salinan lokal lengkap, lewati unduhan gambar. Ambil hanya gambar yang berubah, hilang atau rusak.
 2. Periksa kelengkapan teks, sumber dan gambar sebelum mengaktifkan versi baru per kelas. Jika unduhan gagal, pertahankan versi lengkap terakhir. Saat koneksi pulih, periksa kembali versi server sebelum mencoba ulang.
 3. Tampilkan waktu pemeriksaan terakhir yang berhasil dan status pembaruan di pengaturan. Jika sebagian panduan belum lengkap, tandai pembaruan tertunda. Tindakan manual mengikuti aturan yang sama.
-4. Pertahankan versi panduan pada riwayat dan daftar centang yang sudah dibuat. Jadwal pembaruan cuaca tetap mengikuti aturan WeatherAPI di atas.
+4. Pertahankan versi panduan pada riwayat yang sudah tersimpan. Jadwal pembaruan cuaca tetap mengikuti aturan WeatherAPI di atas.
 
 ### 5.2. Pencadangan dan pemulihan manual
 
@@ -227,9 +212,8 @@ SIPADI menjalankan pencadangan hanya saat petani memilih **Cadangkan Data**. Fit
 | Data | Perlakuan |
 |---|---|
 | Profil, pengaturan petani dan lahan | Sertakan dalam ZIP. Izin perangkat tetap mengikuti pengaturan HP tujuan. |
-| Riwayat, foto dan pemantauan | Sertakan hasil pemeriksaan beserta foto, hubungan antarpemeriksaan, catatan, daftar centang dan jadwal pengingat. |
+| Riwayat dan foto | Sertakan hasil pemeriksaan beserta foto dan hubungannya ke lahan. |
 | Panduan yang terkait riwayat | Sertakan versi dan berkas yang diperlukan agar riwayat lama dapat dibaca tanpa internet. Pertahankan versi panduan aktif pada HP tujuan. |
-| Timeline dan statistik | Susun kembali dari pemeriksaan dan catatan yang dipulihkan agar hasil tidak terhitung ganda. |
 | Data yang dikecualikan | Jangan sertakan berkas model, cache cuaca, draf admin, kredensial atau token akses. |
 
 **Ekspor ZIP tanpa kata sandi**
@@ -244,7 +228,6 @@ SIPADI menjalankan pencadangan hanya saat petani memilih **Cadangkan Data**. Fit
 2. Tampilkan tanggal cadangan serta jumlah lahan, pemeriksaan dan foto. Tampilkan juga jumlah pemeriksaan yang ada di HP tujuan. Jika datanya berbeda, petani dapat membatalkan untuk mengekspor data saat ini terlebih dahulu.
 3. Minta konfirmasi dengan pesan “Semua data petani di HP ini akan diganti dengan isi cadangan. Data yang tidak ada di cadangan akan hilang dari aplikasi.” Sediakan pilihan **Batal** dan **Ganti dan Pulihkan**.
 4. Setelah konfirmasi, ganti data petani beserta foto yang dikelola aplikasi sebagai satu kesatuan. Jangan gabungkan riwayat lama dan baru. Pertahankan data sebelumnya sampai pemulihan berhasil. Jika proses gagal atau terputus, kembalikan kondisi semula. Foto asli di galeri dan berkas ZIP tetap utuh.
-5. Setelah berhasil, batalkan pengingat dari data yang diganti dan jadwalkan kembali pengingat mendatang dari cadangan jika izin tersedia. Tampilkan ringkasan hasil pemulihan.
 
 ### 5.3. Penanganan kesalahan
 
@@ -253,9 +236,9 @@ Tulis pesan singkat dalam bahasa Indonesia dan beri satu tindakan yang jelas. Gu
 | Situasi | Respons SIPADI |
 |---|---|
 | Kamera ditolak atau foto bermasalah | Tawarkan galeri atau pengaturan jika izin ditolak. Minta foto lain jika berkas rusak. Beri saran untuk foto gelap atau buram sesuai bagian 3.1. |
-| Inferensi gagal atau skor rendah | Bedakan kegagalan menjalankan model dari skor di bawah ambang. Tawarkan coba lagi atau foto ulang sesuai penyebabnya. Jangan membuat hasil, rekomendasi atau statistik palsu. |
+| Inferensi gagal atau skor rendah | Bedakan kegagalan menjalankan model dari skor di bawah ambang. Tawarkan coba lagi atau foto ulang sesuai penyebabnya. Jangan membuat hasil atau rekomendasi palsu. |
 | Jaringan hilang atau kuota habis | Gunakan indikator offline tanpa dialog berulang jika jaringan terputus. Pertahankan panduan lengkap terakhir. Terapkan percobaan ulang sesuai bagian 5.1 saat jaringan tersedia dan hentikan permintaan jika kuota habis. |
-| Cuaca, lokasi, suara atau notifikasi tidak tersedia | Tawarkan wilayah manual, tampilkan data cuaca yang masih berlaku atau pesan singkat. Sediakan teks saat suara tidak tersedia dan izinkan pemeriksaan ulang manual. |
+| Cuaca, lokasi atau suara tidak tersedia | Tawarkan wilayah manual, tampilkan data cuaca yang masih berlaku atau pesan singkat. Sediakan teks saat suara tidak tersedia. |
 | Penyimpanan penuh, PDF atau ZIP gagal | Pertahankan pratinjau jika hasil belum tersimpan. Minta pengguna mengosongkan ruang bila perlu. Izinkan percobaan ulang tanpa menggandakan data. Jika impor gagal, pertahankan data lama. |
 | Akses atau publikasi admin gagal | Tolak akses yang tidak sah. Tandai kolom atau sumber yang kurang, pertahankan draf dan versi terbit terakhir, lalu tawarkan coba lagi jika unggahan gagal. |
 | Riwayat masih kosong | Jelaskan bahwa belum ada pemeriksaan tersimpan dan tawarkan pemeriksaan pertama. |
@@ -282,7 +265,7 @@ Rencana ini mengikuti Gambar 2.6, Gambar 3.1, Subbab 1.6, Tabel 3.3 dan Subbab 3
 | UT02 | Simpan satu hasil ke penyimpanan uji, baca kembali lalu simulasikan kegagalan penyimpanan berikutnya. | Foto, kelas, skor dan versi panduan sesuai data awal. Transaksi gagal tidak menambah baris atau menghapus hasil pertama. |
 | UT03 | Bandingkan versi lokal dengan versi server yang sama, lebih lama dan lebih baru. | Hanya versi lebih baru yang lengkap dapat menggantikan versi aktif. Versi baru yang belum lengkap tetap tertunda. |
 | IT01 | Jalankan satu foto acuan per kelas melalui prapemrosesan Flutter, TFLite dan pemetaan panduan. Gunakan foto dengan hasil acuan yang memenuhi ambang. | Input RGB 224 × 224 sesuai spesifikasi. Indeks prediksi cocok dengan hasil TFLite acuan untuk foto yang sama. Nama, skor dan panduan sesuai pemetaan. |
-| IT02 | Siapkan riwayat lokal. Terbitkan revisi uji di Firestore dan gambar di Drive. Putuskan koneksi saat unduhan, lalu sambungkan lagi. | SQLite mempertahankan versi lama saat unduhan terputus. Setelah lengkap, teks dan gambar berganti bersama tepat satu kali. Riwayat dan centang lama utuh. |
+| IT02 | Siapkan riwayat lokal. Terbitkan revisi uji di Firestore dan gambar di Drive. Putuskan koneksi saat unduhan, lalu sambungkan lagi. | SQLite mempertahankan versi lama saat unduhan terputus. Setelah lengkap, teks dan gambar berganti bersama tepat satu kali. Riwayat lama utuh. |
 
 ### Sepuluh skenario black-box
 
@@ -292,9 +275,9 @@ Gunakan data uji dan akun khusus pengujian. Siapkan satu foto padi dengan skor r
 |---|---|---|
 | BB01 | Pada instalasi baru, aktifkan mode pesawat. Tanpa login, ambil foto daun padi dengan kamera, konfirmasi dan periksa. | Petani dapat membuka aplikasi, menjalankan identifikasi dan membaca panduan awal beserta sumbernya tanpa internet untuk hasil yang memenuhi ambang. |
 | BB02 | Pilih foto acuan daun sehat dari galeri dan konfirmasi pemeriksaan. | Aplikasi menampilkan pratinjau, hasil Daun Sehat beserta skor dan panduan pemeliharaan. |
-| BB03 | Periksa foto berskor rendah, lalu ulangi dengan foto nonpadi. Catat kedua hasil. | Jika skor di bawah ambang, aplikasi meminta foto ulang tanpa rekomendasi, riwayat atau tambahan statistik. Jika foto nonpadi lolos, catat sebagai salah terima dan laporkan terpisah. |
-| BB04 | Simpan hasil pemeriksaan pada lahan, tutup aplikasi lalu buka riwayat tanpa internet. | Foto, waktu, lahan, prediksi dan panduan yang tersimpan dapat dibuka. Statistik bertambah satu kali. |
-| BB05 | Mulai pemantauan dari hasil tersimpan, centang langkah, tulis catatan dan simpan pemeriksaan ulang. | Centang bertahan. Timeline menampilkan foto awal, catatan dan foto ulang secara berurutan dalam satu rangkaian. |
+| BB03 | Periksa foto berskor rendah, lalu ulangi dengan foto nonpadi. Catat kedua hasil. | Jika skor di bawah ambang, aplikasi meminta foto ulang tanpa rekomendasi atau penambahan riwayat. Jika foto nonpadi lolos, catat sebagai salah terima dan laporkan terpisah. |
+| BB04 | Simpan hasil pemeriksaan pada lahan, tutup aplikasi lalu buka riwayat tanpa internet. | Foto, waktu, lahan, prediksi dan panduan yang tersimpan dapat dibuka. Riwayat bertambah satu entri. |
+| BB05 | Tambah satu lahan hanya dengan nama. Buka menu cuaca saat online, lalu ulangi dalam mode pesawat. Pilih Dengarkan pada hasil identifikasi. | Lahan tersimpan tanpa isian lain. Cuaca tampil saat online dan data tersimpan terakhir atau pesan keterangan tampil saat offline. Hasil dibacakan dalam bahasa Indonesia, atau pesan keterangan tampil bila mesin suara tidak tersedia. Identifikasi tetap berjalan pada semua kondisi. |
 | BB06 | Ketuk versi lima kali, masuk sebagai admin aktif, lalu keluar dan tekan tombol kembali. | Dasbor terbuka untuk admin. Setelah keluar, aplikasi kembali ke mode petani dan dasbor memerlukan login ulang. |
 | BB07 | Coba masuk dengan akun tanpa hak admin. Ulangi dengan akun yang haknya sudah dicabut. | Kedua akun ditolak saat membuka pengelolaan. Draf tidak terbuka dan konten terbit tidak berubah. |
 | BB08 | Sebagai admin aktif, perbarui deskripsi, gambar dan satu langkah rekomendasi beserta sumbernya. Simpan draf, terbitkan lalu buka riwayat perubahan. | Draf belum mengubah panduan publik. Publikasi menghasilkan versi baru dan log berisi identitas admin, tindakan, versi dan waktu. |
@@ -324,43 +307,24 @@ Gunakan data uji dan akun khusus pengujian. Siapkan satu foto padi dengan skor r
 
 ## 7. Rancangan data lokal
 
-**Contoh penggunaan**  
-Petani memulai pemantauan dari hasil yang disimpan pada Senin. Ia mencentang satu langkah dan mengatur pengingat untuk Kamis. Timeline berikut menunjukkan contoh data yang bisa ia tinjau.
-
-| Waktu | Entri timeline | Isi |
-|---|---|---|
-| Senin, 08.00 | Pemeriksaan awal | Foto pertama dan prediksi blas daun |
-| Selasa, 09.15 | Catatan petani | “Ada bercak di ujung daun.” |
-| Kamis, 08.30 | Pemeriksaan ulang | Foto kedua dan prediksi blas daun |
-
-Statistik mencatat dua pemeriksaan. Untuk menyusun timeline, baca pemeriksaan dan catatan dengan ID rangkaian yang sama dari SQLite, lalu urutkan dari waktu paling awal. Gunakan ID sebagai pembeda bila waktu sama. Tidak perlu tabel tambahan atau sinkronisasi ke Firestore.
-
-Satu rangkaian menyatukan foto awal dan semua pemeriksaan ulang yang sengaja dihubungkan petani. Menyimpan hasil **Deteksi baru** membuat rangkaian baru meskipun lahan dan kelasnya sama. **Periksa ulang** menambah foto dalam rangkaian yang dipilih.
+Satu pemeriksaan tersimpan sebagai satu baris pada tabel pemeriksaan dengan lahan yang opsional. Menyimpan hasil baru selalu menambah baris baru dan tidak menimpa hasil sebelumnya. Tidak perlu sinkronisasi riwayat ke Firestore.
 
 | Tabel | Kunci dan relasi penting | Aturan |
 |---|---|---|
 | profil | id tetap 1 | Satu profil lokal untuk seluruh basis data. Nama awal Petani. |
 | lahan | id | Nama wajib. Simpan luas dalam m² dan tanggal tanam lokal dalam format YYYY-MM-DD. Jangan menyimpan umur tanaman sebagai angka tetap. |
 | panduan | kelas + versi | Salinan teks, referensi, bagian opsional dan daftar gambar lokal sesuai versi. Versi 0 dari APK. Maksimal satu versi aktif per kelas. |
-| rangkaian | id, lahan_id opsional | Satu kelompok pemeriksaan. Waktu mulai bersifat opsional. Kolom selesai pada skema lama dapat dibiarkan kosong. Jika lahan dihapus, hubungan lahan menjadi kosong. |
-| pemeriksaan | id, rangkaian_id, kelas + versi | Satu foto, skor 0–1 dan identitas model per baris. Nomor urut unik dalam rangkaian. |
-| langkah | rangkaian_id + langkah_id | Salinan judul, isi dan urutan langkah saat pemantauan dimulai, beserta waktu pencetangan. |
-| catatan | id, rangkaian_id | Petani dapat menulis beberapa catatan pada waktu berbeda. |
-| pengingat | id, rangkaian_id | ID lokal dipakai untuk menjadwalkan dan membatalkan notifikasi. |
+| pemeriksaan | id, lahan_id opsional, kelas + versi | Satu foto, skor 0–1, identitas model dan versi panduan per baris. Jika lahan dihapus, hubungan lahan menjadi kosong. |
 | cache_cuaca | lokasi_id + jenis | Pisahkan data kondisi kini dan prakiraan agar batas simpannya dapat diterapkan masing-masing. |
 
-Gunakan ID teks unik dari aplikasi kecuali ID profil dan pengingat. Kolom berakhiran `_ms` menyimpan milidetik UTC sejak epoch. Tampilkan jam sesuai zona waktu setempat. Semua jalur foto merupakan jalur relatif di ruang penyimpanan aplikasi. Validasi JSON, nilai tanggal, foto dan satuan luas sebelum penyimpanan.
+Gunakan ID teks unik dari aplikasi kecuali ID profil. Kolom berakhiran `_ms` menyimpan milidetik UTC sejak epoch. Tampilkan jam sesuai zona waktu setempat. Semua jalur foto merupakan jalur relatif di ruang penyimpanan aplikasi. Validasi JSON, nilai tanggal, foto dan satuan luas sebelum penyimpanan.
 
 ### Relasi inti
 
 ```mermaid
 erDiagram
-    LAHAN o|--o{ RANGKAIAN : menaungi
-    RANGKAIAN ||--|{ PEMERIKSAAN : mencakup
+    LAHAN o|--o{ PEMERIKSAAN : memiliki
     PANDUAN ||--o{ PEMERIKSAAN : dirujuk
-    RANGKAIAN ||--o{ LANGKAH : menyimpan
-    RANGKAIAN ||--o{ CATATAN : memiliki
-    RANGKAIAN ||--o{ PENGINGAT : menjadwalkan
 ```
 
 Profil berlaku untuk satu instalasi. Cache cuaca berdiri sendiri agar penghapusan data cuaca tidak mengubah riwayat pemeriksaan.
@@ -368,11 +332,9 @@ Profil berlaku untuk satu instalasi. Cache cuaca berdiri sendiri agar penghapusa
 ### Operasi yang perlu dijaga oleh aplikasi
 
 - **Pemasangan awal.** Isi empat panduan awal dan validasi gambar dari aset dalam satu transaksi. Berhentikan aktivasi jika ada kelas kosong. Berkas SQL hanya membentuk struktur dan profil awal. Model, label serta isi panduan tetap perlu disiapkan.
-- **Simpan foto pertama.** Salin foto dari kamera atau galeri ke direktori aplikasi. Buat rangkaian dan pemeriksaan pertama dalam satu transaksi. Jika gagal, hapus salinan sementara. Jangan menghapus foto asli di galeri.
-- **Mulai pemantauan.** Salin langkah dari versi panduan yang dipilih petani. Gunakan ID langkah yang stabil. Simpan kondisi centang terakhir untuk setiap langkah.
-- **Pengingat.** Petani dapat mengubah atau membatalkan pengingat tanpa menghapus pemeriksaan dan catatan. Saat petani mengganti jadwal, batalkan notifikasi lama.
-- **Hapus.** Menghapus lahan mempertahankan pemeriksaan. Menghapus rangkaian turut menghapus baris pemeriksaan, catatan, langkah dan pengingatnya. Minta konfirmasi yang menyebut jumlah foto. Setelah transaksi berhasil, batalkan notifikasi dan hapus salinan foto yang tidak lagi digunakan.
-- **Cadangan ZIP manual.** Ikuti bagian 5.2. Sertakan data petani, panduan yang dirujuk dan berkas yang diperlukan. Gunakan manifest versi, ukuran dan checksum. Tolak jalur absolut atau jalur keluar folder. Validasi dalam direktori terpisah sebelum mengganti data. Setelah pemulihan, jadwalkan kembali pengingat mendatang jika diizinkan.
+- **Simpan foto pertama.** Salin foto dari kamera atau galeri ke direktori aplikasi. Tulis baris pemeriksaan dalam satu transaksi. Jika gagal, hapus salinan sementara. Jangan menghapus foto asli di galeri.
+- **Hapus.** Menghapus lahan mempertahankan pemeriksaan. Menghapus pemeriksaan turut menghapus salinan fotonya. Minta konfirmasi yang menyebut jumlah foto. Setelah transaksi berhasil, hapus salinan foto yang tidak lagi digunakan.
+- **Cadangan ZIP manual.** Ikuti bagian 5.2. Sertakan data petani, panduan yang dirujuk dan berkas yang diperlukan. Gunakan manifest versi, ukuran dan checksum. Tolak jalur absolut atau jalur keluar folder. Validasi dalam direktori terpisah sebelum mengganti data.
 
 ## 8. Rancangan Cloud Firestore dan Google Drive
 
@@ -414,9 +376,9 @@ Aturan akses menolak operasi yang tidak dinyatakan. Periksa akun Firebase dan st
 ## 9. Verifikasi dan batas pengujian
 
 **Hasil uji lokal**  
-Pada SQLite 3.53.1, seluruh 15 pengujian dengan data sintetis lulus. Pemeriksaan integritas database dan relasi juga dijalankan setelah setiap kasus. Pengujian mencakup penghapusan lahan, batas empat kelas, pemeliharaan progres, pemeriksaan ulang, kegagalan transaksi, status pengingat dan masa simpan cuaca. Paket teknis menyertakan skema, kode uji, dan catatan hasil.
+Pada SQLite 3.53.1, seluruh 15 pengujian dengan data sintetis lulus. Pengujian itu dijalankan pada skema versi 0.12 yang masih memuat pemantauan, sehingga sebagian kasusnya (pemeliharaan progres, pemeriksaan ulang dan status pengingat) tidak berlaku lagi. Ulangi pengujian pada skema yang sudah dipangkas, dengan kasus penghapusan lahan, batas empat kelas, kegagalan transaksi dan masa simpan cuaca.
 
-Hasil SQLite tersebut berasal dari pemeriksaan awal skema dan tidak menggantikan UT01–UT03 di Flutter. Pengujian SQLite belum memverifikasi izin Google, unggah dan unduh Drive, Firestore, pemutaran suara, notifikasi Android, inferensi model, atau pemulihan berkas nyata.
+Hasil SQLite tersebut berasal dari pemeriksaan awal skema dan tidak menggantikan UT01–UT03 di Flutter. Pengujian SQLite belum memverifikasi izin Google, unggah dan unduh Drive, Firestore, pemutaran suara, inferensi model, atau pemulihan berkas nyata.
 
 Urutan pekerjaan dan kriteria selesai tiap tahap tercantum di bagian 12.
 
@@ -424,7 +386,7 @@ Urutan pekerjaan dan kriteria selesai tiap tahap tercantum di bagian 12.
 
 - Uji satu publikasi dua perangkat melalui akun Drive yang mengizinkan akses baca publik. Gunakan gambar contoh yang boleh dibagikan dan verifikasi pengunduhan dalam mode petani tanpa akun.
 - Model dan label sudah diperiksa di Python. Pastikan hasil pada Android sesuai dengan bagian 11 dan validasi ambang keputusan sebelum rilis.
-- Uji apakah petani dapat menemukan rekomendasi, memulai pemantauan dan menemukan foto pemeriksaan ulang pada timeline. Catat keberhasilan tugas dan kendala sebelum mengukur kemudahan penggunaan dengan SUS.
+- Uji apakah petani dapat menemukan rekomendasi dan membuka kembali hasil yang tersimpan di riwayat. Catat keberhasilan tugas dan kendala sebelum mengukur kemudahan penggunaan dengan SUS.
 - Tentukan desain visual, batas ukuran gambar dan kebijakan penyimpanan versi setelah uji awal. Layanan daring belum diaktifkan untuk pengujian.
 
 ## 10. Struktur proyek Flutter
@@ -439,8 +401,7 @@ Kelompokkan kode berdasarkan fitur. Tiap layar memanggil ViewModel untuk menjala
 | `lib/features/deteksi/` | Kamera, galeri, validasi foto, konversi RGB, pemanggilan model dan pemetaan kelas. |
 | `lib/features/panduan/` | Ensiklopedia, rekomendasi, TTS dan pengunduhan versi konten. |
 | `lib/features/lahan/` | Pembuatan, pengeditan dan penghapusan lahan. |
-| `lib/features/pemantauan/` | Timeline foto dan catatan, pemeriksaan ulang, daftar centang dan pengingat lokal. |
-| `lib/features/riwayat/` | Filter pemeriksaan, statistik dan ekspor PDF. |
+| `lib/features/riwayat/` | Filter pemeriksaan dan ekspor PDF. |
 | `lib/features/cuaca/` | Lokasi opsional, pengambilan data dan masa berlaku cache. |
 | `lib/features/profil/` | Profil lokal, pengaturan, ekspor dan impor ZIP manual serta akses admin. |
 | `lib/features/admin/` | Autentikasi, dasbor, penyuntingan, publikasi, Drive, versi dan log. |
@@ -452,9 +413,9 @@ Kelompokkan kode berdasarkan fitur. Tiap layar memanggil ViewModel untuk menjala
 1. ViewModel memeriksa mutu foto dan menunggu konfirmasi pada pratinjau sesuai bagian 3.1. Tolak klik ganda selama pemeriksaan berjalan. Kegagalan cuaca atau sinkronisasi tidak menghambat inferensi.
 2. Layanan model memeriksa tensor, urutan label dan identitas model. Jika tidak cocok, jangan menampilkan hasil tebakan atau mencatat pemeriksaan palsu.
 3. Olah gambar mengikuti spesifikasi bagian 11. Gunakan pekerjaan asinkron untuk mencegah layar membeku. Gunakan ulang interpreter saat diperlukan dan tutup saat layanan dibuang.
-4. Ubah indeks keluaran menjadi ID panduan. Jika hasil meragukan, tawarkan pengambilan ulang. Untuk skor di bawah ambang, hentikan proses tanpa rekomendasi, pencatatan atau perubahan statistik.
+4. Ubah indeks keluaran menjadi ID panduan. Jika hasil meragukan, tawarkan pengambilan ulang. Untuk skor di bawah ambang, hentikan proses tanpa rekomendasi atau pencatatan.
 5. Jika skor memenuhi ambang, ambil panduan lokal dan tampilkan pratinjau hasil. Sesuai usulan bagian 3.1, tunggu pilihan Simpan hasil untuk menulis skor, foto, identitas model serta versi panduan yang ditampilkan. Jika penyimpanan gagal, pertahankan pratinjau dan berikan pilihan coba lagi.
-6. Tampilkan panduan dan pilihan pemantauan. Pemeriksaan ulang yang disimpan masuk ke rangkaian yang sama. Jangan menimpa hasil awal.
+6. Tampilkan panduan. Pemeriksaan ulang yang disimpan menjadi entri baru dan tidak menimpa hasil sebelumnya.
 
 ## 11. Model yang dipilih dan bukti pengujian
 
@@ -549,8 +510,8 @@ Bulan mengacu pada urutan bulan penelitian di Tabel 1.1 proposal, halaman 7. Pem
 |---|---|---|---|
 | 1. Deteksi offline | Bulan 4 | Siapkan Flutter, SQLite, empat panduan lokal dan model TFLite asli. Mulai dari galeri, lalu tambahkan kamera dan pemeriksaan kualitas foto. | Demo pertama berhasil. Uji satu foto acuan per kelas dan pastikan hasil dengan skor rendah tidak masuk riwayat. |
 | 2. Pembaruan panduan | Bulan 4–5 | Coba satu kelas dahulu. Hubungkan login admin, Firestore untuk teks dan Drive untuk gambar. Lanjutkan ke empat kelas, draf, publikasi, log dan pemulihan versi. | Admin menerbitkan satu revisi. HP petani menerima teks dan gambar saat Wi-Fi atau data seluler tersambung kembali. Jika unduhan terputus, versi lama tetap terbaca. |
-| 3. Pemantauan petani | Bulan 5 | Hubungkan lahan opsional, riwayat, checklist, catatan, pengingat dan pemeriksaan ulang ke timeline. | Foto awal dan foto ulang muncul dalam satu rangkaian. Revisi panduan dari admin tidak menghapus catatan atau centang lama. |
-| 4. Fitur pelengkap | Bulan 5 | Lengkapi ensiklopedia, statistik, TTS, ukuran teks, cuaca, PDF serta ekspor dan impor ZIP manual. | Cadangan dapat dipulihkan setelah konfirmasi. Deteksi tetap berjalan ketika cuaca, lokasi atau suara tidak tersedia. |
+| 3. Lahan dan riwayat | Bulan 5 | Hubungkan lahan opsional dengan riwayat, lalu tambahkan pencarian dan penyaringan riwayat. | Hasil pemeriksaan dapat dikaitkan dengan lahan dan dibuka kembali dari riwayat tanpa internet. Revisi panduan dari admin tidak mengubah hasil lama. |
+| 4. Fitur pelengkap | Bulan 5 | Lengkapi ensiklopedia, TTS, ukuran teks, cuaca, PDF serta ekspor dan impor ZIP manual. | Cadangan dapat dipulihkan setelah konfirmasi. Deteksi tetap berjalan ketika cuaca, lokasi atau suara tidak tersedia. |
 | 5. Pengujian dan Bab IV | Bulan 5–6 | Catat hasil teknis, perbaiki kegagalan dan uji ulang. Pada bulan 6, jalankan SUS setelah syarat teknis terpenuhi. | Bukti pengujian, rekap hasil dan kendala siap dibahas di Bab IV. |
 
 **Cara menjalankan pengujian**
@@ -569,7 +530,7 @@ Mulai dari proyek yang ada jika tersedia dan pertahankan kode yang sudah berfung
 
 ## Lampiran. Variasi untuk pengembang
 
-Gunakan daftar lama ini sesuai fitur yang berubah atau masalah yang ditemukan. Skenario U01–U35 bukan tambahan pada penyebut BB01–BB10. Cakupan pelaporan utama terbatas pada fungsi yang diuji. Jika kebutuhan penelitian berubah setelah konfirmasi dengan pengguna, dokumentasikan revisi sebelum pengujian.
+Gunakan daftar lama ini sesuai fitur yang berubah atau masalah yang ditemukan. Skenario U01–U35 (tanpa U08 dan U17–U19) bukan tambahan pada penyebut BB01–BB10. Cakupan pelaporan utama terbatas pada fungsi yang diuji. Jika kebutuhan penelitian berubah setelah konfirmasi dengan pengguna, dokumentasikan revisi sebelum pengujian.
 
 | ID | Skenario | Hasil yang diharapkan |
 |---|---|---|
@@ -580,29 +541,25 @@ Gunakan daftar lama ini sesuai fitur yang berubah atau masalah yang ditemukan. S
 | U05 | Putuskan jaringan saat unggah, lalu tekan coba lagi | Draf tetap ada, versi lama tetap aktif hingga berhasil, dan hanya satu versi baru terbit. |
 | U06 | Tolak izin berbagi gambar atau cabut akses Drive | Admin mendapat penjelasan dan pilihan pemulihan. Aplikasi tidak menerbitkan referensi gambar yang tidak dapat dibaca. |
 | U07 | Putuskan jaringan saat petani mengunduh gambar baru | Salinan lengkap terakhir tetap terbuka. Sinkronisasi berikutnya dapat dilanjutkan. |
-| U08 | Ubah urutan langkah ketika petani telah mencentang sebagian tindakan | Centang pemantauan lama tidak berpindah. Pemantauan baru memakai urutan terbaru. |
 | U09 | Pulihkan versi lama | Teks dan gambar lama dapat dibuka kembali setelah sinkronisasi. Riwayat versi sesudahnya tetap ada. |
 | U10 | Tolak lokasi, hilangkan suara lokal atau habiskan kuota cuaca | Petani tetap dapat memeriksa foto dan membaca rekomendasi. |
 | U11 | Pulihkan cadangan rusak, lalu uji cadangan valid pada perangkat lain | Upaya pertama tidak merusak data. Upaya kedua mengembalikan riwayat, foto, dan hubungan antarcatatan. |
 | U12 | Gunakan foto uji untuk setiap indeks keluaran model | Nama kelas dan konten sesuai berkas label. Prediksi daun sehat menampilkan pemeliharaan. |
-| U13 | Pilih berkas rusak atau gambar seragam | Aplikasi meminta foto baru tanpa menambah riwayat atau statistik. |
+| U13 | Pilih berkas rusak atau gambar seragam | Aplikasi meminta foto baru tanpa menambah riwayat. |
 | U14 | Pilih foto benda, lalu pilih Ganti foto pada pratinjau | Aplikasi tidak menjalankan inferensi dan tidak menyimpan foto itu. |
-| U15 | Uji skor tiruan sedikit di bawah, tepat pada, dan sedikit di atas ambang | Skor pertama memicu pesan gambar belum dikenali tanpa rekomendasi, penyimpanan atau perubahan statistik. Dua skor lainnya menampilkan hasil. |
+| U15 | Uji skor tiruan sedikit di bawah, tepat pada, dan sedikit di atas ambang | Skor pertama memicu pesan gambar belum dikenali tanpa rekomendasi atau penyimpanan. Dua skor lainnya menampilkan hasil. |
 | U16 | Masukkan foto bunga dan konfirmasi sebagai daun padi | Catat skor dan keputusan. Jika foto lolos, laporkan sebagai nonpadi yang keliru diterima. Pastikan petani dapat mengganti foto tanpa menyimpan hasil. |
-| U17 | Tolak atau batalkan foto ulang dari pemantauan | Timeline, foto, centang, pengingat dan statistik sebelumnya tetap utuh. |
-| U18 | Simpan foto awal, mulai pemantauan, centang satu langkah, tambah catatan, lalu simpan foto pemeriksaan ulang. Buka kembali aplikasi tanpa internet. | Timeline menampilkan foto awal, catatan dan foto berikutnya sesuai urutan waktu. Kedua foto dapat dibuka. Centang tetap tersimpan. Statistik menghitung dua pemeriksaan. |
-| U19 | Jadwalkan pengingat pemeriksaan ulang dengan izin notifikasi, lalu uji kembali dengan izin ditolak. | Saat diizinkan, pengingat lokal muncul sesuai jadwal tanpa internet. Jika izin ditolak, aplikasi menjelaskan kendalanya dan petani tetap bisa memeriksa ulang secara manual. |
 | U20 | Pilih tiga gambar, coba tambahkan gambar keempat lalu ganti satu gambar. | Aplikasi menolak penambahan keempat sebelum unggah. Setelah penggantian, petani melihat tiga gambar sesuai urutan versi baru. |
 | U21 | Terbitkan panduan tanpa pengendalian kimia. Lalu isi bagian itu tanpa rujukan resmi dan coba terbitkan kembali. | Publikasi pertama berhasil tanpa bagian kosong. Publikasi kedua tertahan, draf tetap ada dan petani masih melihat versi pertama. |
-| U22 | Lengkapi rujukan resmi, terbitkan, sinkronkan dan buka lagi tanpa jaringan. | Anjuran dan identitas sumber muncul terpisah di panduan. Daftar centang hanya berisi langkah umum. |
+| U22 | Lengkapi rujukan resmi, terbitkan, sinkronkan dan buka lagi tanpa jaringan. | Anjuran dan identitas sumber muncul terpisah di panduan. Langkah penanganan umum tetap terpisah dari anjuran pengendalian kimia. |
 | U23 | Periksa hasil indeks 2 dan 3 di hasil deteksi, ensiklopedia, riwayat, TTS dan PDF. | Indeks 2 tampil sebagai Hawar Daun tanpa kesimpulan penyebab bakteri. Indeks 3 menampilkan pemeliharaan tanpa bagian pengendalian kimia. |
 | U24 | Buka aplikasi tanpa jaringan. Terbitkan revisi panduan, lalu sambungkan Wi-Fi. Ulangi dengan data seluler pada hari yang sama. | Pada kedua percobaan, aplikasi memeriksa versi otomatis dan mengaktifkan revisi lengkap tanpa ketukan. Deteksi tetap tersedia. |
 | U25 | Hubungkan Wi-Fi tanpa akses internet lalu pulihkan akses tanpa mengganti Wi-Fi. | Aplikasi menggunakan panduan lokal, tidak menandai pemeriksaan berhasil saat server belum terjangkau dan mencoba ulang otomatis hingga terhubung. |
 | U26 | Tutup aplikasi saat offline, pulihkan koneksi dan buka kembali. Ulangi dengan aplikasi di latar belakang. | Aplikasi memeriksa versi saat aktif kembali. Jika salinan sudah lengkap dan versinya sama, aplikasi tidak mengunduh ulang gambar. |
-| U27 | Picu beberapa peristiwa koneksi selama unduhan dan tekan Perbarui Konten. | Hanya satu proses berjalan pada saat yang sama. Tidak ada aktivasi ganda, kehilangan centang atau perubahan isi riwayat lama. |
+| U27 | Picu beberapa peristiwa koneksi selama unduhan dan tekan Perbarui Konten. | Hanya satu proses berjalan pada saat yang sama. Tidak ada aktivasi ganda, kehilangan data atau perubahan isi riwayat lama. |
 | U28 | Aktifkan jaringan, lalu ekspor manual ke penyimpanan lokal dalam mode pesawat. | Koneksi hanya memicu pemeriksaan panduan. Ekspor manual menghasilkan satu ZIP tanpa login. Jumlah pemeriksaan dan foto sesuai data asal. |
-| U29 | Pilih ZIP valid pada HP berisi riwayat, periksa ringkasan lalu tekan Batal. | Riwayat, foto, pengaturan dan pengingat semula tetap utuh. |
-| U30 | Pulihkan ZIP berisi dua pemeriksaan pada HP yang memiliki tiga pemeriksaan berbeda. Konfirmasi penggantian lalu pulihkan ZIP yang sama sekali lagi. | Setiap pemulihan menghasilkan dua pemeriksaan. Tidak ada data ganda. Foto, timeline, centang dan statistik sesuai cadangan. Pengingat lama tidak aktif lagi. |
+| U29 | Pilih ZIP valid pada HP berisi riwayat, periksa ringkasan lalu tekan Batal. | Riwayat, foto dan pengaturan semula tetap utuh. |
+| U30 | Pulihkan ZIP berisi dua pemeriksaan pada HP yang memiliki tiga pemeriksaan berbeda. Konfirmasi penggantian lalu pulihkan ZIP yang sama sekali lagi. | Setiap pemulihan menghasilkan dua pemeriksaan. Tidak ada data ganda. Foto dan riwayat sesuai cadangan. |
 | U31 | Simulasikan kegagalan penulisan setelah konfirmasi, lalu buka ulang aplikasi. | Data dan foto sebelumnya tetap dapat digunakan. Tidak ada campuran data lama dan baru. Petani dapat mencoba kembali. |
 | U32 | Masuk sebagai admin, diamkan lebih dari 30 menit, tutup lalu buka ulang aplikasi. Ketuk versi lima kali saat online. | Aplikasi dibuka dalam mode petani. Setelah lima ketukan dan pemeriksaan hak aktif, dasbor terbuka tanpa login ulang jika sesi masih valid. |
 | U33 | Pilih Keluar, tekan tombol kembali, lalu ketuk versi lima kali. | Dasbor tetap tertutup. Aplikasi meminta login baru. Riwayat petani tetap ada. |

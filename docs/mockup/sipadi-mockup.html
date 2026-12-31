@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SIPADI · Mockup UI/UX v1.0</title>
+<title>SIPADI · Mockup UI/UX v1.1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0&display=swap" rel="stylesheet">
@@ -130,7 +130,7 @@ section.grp>p{margin:0 0 22px;color:var(--tinta-lembut);font-size:15px}
 .wtile .lb{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600}
 .wtile .lb img{width:22px;height:22px;border-radius:50%}
 .wtile .v{position:absolute;left:12px;bottom:10px;font-size:25px;font-weight:800;letter-spacing:-.3px}
-.menu5{display:grid;grid-template-columns:repeat(5,1fr);margin-top:14px}
+.menu5{display:grid;grid-template-columns:repeat(4,1fr);margin-top:14px}
 .menu5>div{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13.5px;font-weight:600}
 .menu5 img,.menu5 .more{width:46px;height:46px;border-radius:50%}
 .menu5 .more{background:#F6F5EE;display:flex;align-items:center;justify-content:center;color:var(--tinta)}
@@ -138,33 +138,96 @@ section.grp>p{margin:0 0 22px;color:var(--tinta-lembut);font-size:15px}
 .lh .th{width:136px;height:76px;border-radius:10px;flex:none}
 .lh .nm{font-size:17px;font-weight:700}
 
-/* animasi splash logo: total 1000 ms */
-.splash-anim *{transform-box:view-box}
-.splash-anim .a-bg{transform-origin:48px 48px;animation:a-bg 260ms cubic-bezier(.05,.7,.1,1) both}
-.splash-anim .a-c1,.splash-anim .a-c2,.splash-anim .a-c3,.splash-anim .a-c4{animation:a-c 300ms cubic-bezier(.05,.7,.1,1) 120ms both}
-.splash-anim .a-c1{--dx:-7px;--dy:-7px}.splash-anim .a-c2{--dx:7px;--dy:-7px}.splash-anim .a-c3{--dx:7px;--dy:7px}.splash-anim .a-c4{--dx:-7px;--dy:7px}
-.splash-anim .a-batang{stroke-dasharray:1;stroke-dashoffset:1;opacity:0;animation:a-draw 300ms cubic-bezier(.2,0,0,1) 260ms forwards}
-.splash-anim .a-daun{transform-origin:43.5px 64.5px;animation:a-pop 260ms cubic-bezier(.05,.7,.1,1) 420ms both}
-.splash-anim .a-g{transform-origin:center;transform-box:fill-box;animation:a-pop 200ms cubic-bezier(.05,.7,.1,1) both}
-.splash-anim .a-scan{opacity:0;animation:a-scan 300ms cubic-bezier(.3,0,.8,.15) 700ms both}
-.a-word{animation:a-fade 300ms ease 600ms both}
-@keyframes a-bg{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
-@keyframes a-c{from{opacity:0;transform:translate(var(--dx),var(--dy))}to{opacity:1;transform:none}}
-@keyframes a-draw{from{opacity:1;stroke-dashoffset:1}to{opacity:1;stroke-dashoffset:0}}
-@keyframes a-pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
-@keyframes a-scan{0%{opacity:0;transform:translateY(0)}20%{opacity:.95}100%{opacity:0;transform:translateY(57px)}}
-@keyframes a-fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.splash-anim *,.a-word{animation:none!important;stroke-dashoffset:0!important;opacity:1}.splash-anim .a-scan{display:none}}
-.replay{position:absolute;left:50%;transform:translateX(-50%);bottom:110px;display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;color:var(--primer);cursor:pointer;padding:8px 12px;border-radius:999px;background:var(--wadah-primer)}
+/* animasi splash: satu kali, total 2,1 detik. Tanpa kelas .main yang terlihat adalah bingkai akhir. */
+.sp{background:#0A2B27}
+.sp-adegan{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sp-malam{opacity:0}
+.sp-jr{transform:rotate(26deg)}
+.sp-huruf{transform-box:fill-box}
+.sp-malai{transform-origin:55px 83px}
+.sp-bulir{transform-origin:0 0}
+.sp-sawah{transform-origin:180px 760px}
+.sp.main .sp-malam{animation:sp-hilang 1500ms cubic-bezier(.33,0,.2,1) both}
+.sp.main .sp-langit{animation:sp-langit 2100ms cubic-bezier(.16,1,.3,1) both}
+.sp.main .sp-sawah{animation:sp-sawah 2100ms cubic-bezier(.16,1,.3,1) both}
+.sp.main .sp-kabut{animation:sp-kabut 5200ms cubic-bezier(.2,.6,.3,1) both}
+.sp.main .sp-batang{stroke-dasharray:1 2;animation:sp-batang 640ms cubic-bezier(.4,0,.2,1) 420ms both}
+.sp.main .sp-daun{animation:sp-daun 720ms cubic-bezier(.16,1,.3,1) calc(240ms + var(--i)*90ms) both}
+.sp.main .sp-bulir{animation:sp-bulir 560ms cubic-bezier(.16,1,.3,1) calc(640ms + var(--t)) both}
+.sp.main .sp-malai{animation:sp-ayun 1500ms cubic-bezier(.35,0,.3,1) 1100ms both}
+.sp.main .sp-huruf{animation:sp-huruf 600ms cubic-bezier(.16,1,.3,1) calc(1000ms + var(--i)*45ms) both}
+.sp.main .sp-jx{animation:sp-jx 480ms cubic-bezier(.3,.3,.6,1) calc(1480ms + var(--j)*120ms) both,sp-ada 1ms linear calc(1480ms + var(--j)*120ms) both}
+.sp.main .sp-jy{animation:sp-jy 480ms cubic-bezier(.55,.02,.85,.6) calc(1480ms + var(--j)*120ms) both}
+.sp.main .sp-jr{animation:sp-jr 480ms cubic-bezier(.3,.3,.6,1) calc(1480ms + var(--j)*120ms) both}
+.sp.tunda *{animation-play-state:paused!important}
+@keyframes sp-hilang{from{opacity:1}}
+@keyframes sp-langit{from{transform:translateY(-14px)}}
+@keyframes sp-sawah{from{transform:translateY(26px) scale(1.09)}}
+@keyframes sp-kabut{from{transform:translateX(var(--g))}}
+@keyframes sp-batang{from{stroke-dashoffset:1.04}}
+@keyframes sp-daun{from{opacity:0;transform:rotate(var(--a)) scale(.2)}40%{opacity:1}}
+@keyframes sp-bulir{from{opacity:0;transform:rotate(22deg) scale(.1)}45%{opacity:1}}
+@keyframes sp-ayun{28%{transform:rotate(1.5deg)}58%{transform:rotate(-.7deg)}82%{transform:rotate(.25deg)}}
+@keyframes sp-huruf{from{transform:translateY(1180px)}}
+@keyframes sp-ada{from{opacity:0}}
+@keyframes sp-jx{from{transform:translateX(var(--dx))}}
+@keyframes sp-jy{from{transform:translateY(var(--dy))}}
+@keyframes sp-jr{from{transform:rotate(calc(26deg + var(--r0)))}}
+@media (prefers-reduced-motion:reduce){.sp *{animation:none!important}}
+
+/* contoh gerak yang bisa dicoba */
+:where(.gr button){font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.gr button:focus-visible,.saklar input:focus-visible{outline:3px solid var(--primer);outline-offset:2px}
+.gr .lahan{width:100%;position:relative}
+.gr .buang{position:absolute!important;right:4px;top:4px;width:48px;height:48px;display:flex;align-items:center;justify-content:center;color:var(--tinta-lembut)}
+.gr .lapis{position:absolute;inset:0;background:#fff;visibility:hidden;z-index:22}
+.gr .terbang{position:absolute;z-index:30;visibility:hidden}
+.gr .g-tambah{position:absolute!important;right:16px;bottom:104px;height:56px;border-radius:16px;background:var(--wadah-primer)!important;color:var(--di-wadah-primer)!important;display:flex;align-items:center;gap:8px;padding:0 18px!important;font-weight:700;box-shadow:0 3px 8px rgba(0,0,0,.15);z-index:21;transition:transform 300ms cubic-bezier(.05,.7,.1,1)}
+.gr .kabar{position:absolute;left:16px;right:16px;bottom:98px;min-height:52px;border-radius:12px;background:var(--tinta);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 16px;font-size:15px;z-index:21;visibility:hidden}
+.gr .kabar button{color:#A9E3A4;font-weight:700;min-height:48px;padding:0 10px}
+.gr .ganti{display:inline-grid;justify-items:center;align-items:center}
+.gr .ganti>span{grid-area:1/1;display:inline-flex;align-items:center;gap:8px;transition:opacity 200ms,transform 250ms cubic-bezier(.2,0,0,1)}
+.gr .ganti>span:last-child,.gr .on>.ganti>span:first-child{opacity:0;transform:scale(.8)}
+.gr .on>.ganti>span:last-child{opacity:1;transform:none}
+.gr .btn.simpan{width:100%;transition:background-color 250ms,color 250ms}
+.gr .btn.simpan.on{background:var(--wadah-primer);color:var(--di-wadah-primer)}
+.gr .nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:600;color:var(--tinta-lembut)}
+.gr .nav button.on{color:var(--tinta)}
+.gr .nav .pill{position:relative}
+.gr .nav .pill::before{content:"";position:absolute;inset:0;border-radius:15px;background:var(--wadah-primer);transform:scaleX(.3);opacity:0;transition:transform 250ms cubic-bezier(.05,.7,.1,1),opacity 150ms}
+.gr .nav .on .pill{background:none}
+.gr .nav .on .pill::before{transform:none;opacity:1}
+.gr .nav .pill .ms{position:relative;transition:font-variation-settings 250ms}
+.gr .nav .on .ms{font-variation-settings:'FILL' 1,'wght' 400,'opsz' 24}
+.gr .nav button.cam{flex-direction:row;color:#fff;touch-action:none}
+.gr .tirai{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;z-index:40}
+.gr .sheet{z-index:41;visibility:hidden;touch-action:none;cursor:grab;user-select:none}
+.saklar{display:inline-flex;align-items:center;gap:10px;min-height:48px;font-weight:600;cursor:pointer}
+.saklar input{width:22px;height:22px;accent-color:var(--primer)}
+.diam .phone *{transition-duration:100ms!important;transition-property:opacity,color,background-color!important}
+
+
+/* skeleton: bentuk diambil dari layar aslinya */
+.skel .blk{color:transparent!important;background:#E1E7E2!important;border-color:transparent!important;box-shadow:none!important;filter:none!important;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.skel .blk *{visibility:hidden}
+.skel img.blk{object-position:-999px 0;border-radius:12px}
+.skel .chip.blk{border-radius:8px}
+.skel .wcard,.skel .wtile{background:rgba(255,255,255,.9)}
+.skel .kilau{position:relative;overflow:hidden}
+.skel .float.kilau{overflow:clip}
+.skel .abs.kilau{position:absolute}
+.skel .kilau::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.75) 50%,transparent 70%);transform:translateX(-100%);animation:kilau 1400ms cubic-bezier(.4,0,.3,1) infinite}
+@keyframes kilau{to{transform:translateX(100%)}}
+@media (prefers-reduced-motion:reduce){.skel .kilau::after{display:none}}
 
 /* nav */
-.nav{position:absolute;left:0;right:0;bottom:0;height:86px;background:#fff;border-top:1px solid var(--garis);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:16px;z-index:20}
+.nav{position:absolute;left:12px;right:12px;bottom:22px;height:68px;background:#fff;border-radius:24px;box-shadow:0 0 0 1px rgba(27,33,29,.06),0 8px 24px rgba(27,33,29,.18);display:grid;grid-template-columns:repeat(5,1fr);z-index:20}
 .nav>div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:600;color:var(--tinta-lembut)}
 .nav>div.on{color:var(--tinta)}
 .nav>div.on .pill{background:var(--wadah-primer);color:var(--di-wadah-primer)}
 .nav .pill{width:56px;height:30px;border-radius:15px;display:flex;align-items:center;justify-content:center}
-.nav .cam{width:64px;height:64px;border-radius:50%;background:var(--tinta);color:#fff;display:flex;align-items:center;justify-content:center;margin-top:-30px;box-shadow:0 6px 16px rgba(27,33,29,.28)}
-.nav .cam .ms{font-size:28px}
+.nav .cam{width:64px;height:64px;border-radius:50%;background:var(--primer);color:#fff;display:flex;align-items:center;justify-content:center;margin-top:-30px;box-shadow:0 0 0 4px #fff,0 8px 18px rgba(27,33,29,.34)}
+.nav .cam .ms{font-size:34px;font-variation-settings:'FILL' 1,'wght' 500}
 
 /* app bar */
 .appbar{height:56px;display:flex;align-items:center;gap:8px;padding:0 8px 0 4px;flex:none}
@@ -230,7 +293,6 @@ section.grp>p{margin:0 0 22px;color:var(--tinta-lembut);font-size:15px}
 .wx .row2{display:flex;align-items:center;justify-content:space-between;gap:8px;white-space:nowrap;margin-top:8px;padding-top:8px;border-top:1px solid var(--garis);font-size:13.5px;font-weight:600}
 .wx .row2 span{display:inline-flex;align-items:center;gap:4px}
 .brand{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;letter-spacing:-.4px;color:var(--tinta)}
-.brand b{color:var(--primer);font-weight:800}
 .hdr-txt,.hdr-txt .small{color:var(--tinta)}
 .hdr-txt b{color:var(--primer)}
 .empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:28px 12px}
@@ -273,12 +335,24 @@ section.grp>p{margin:0 0 22px;color:var(--tinta-lembut);font-size:15px}
 .mtab{width:100%;border-collapse:collapse;font-size:14px}
 .mtab td{padding:8px 6px;border-bottom:1px solid var(--garis);vertical-align:top}
 .mtab td:first-child{font-weight:700;white-space:nowrap}
+.nav .cam{width:56px;height:56px;margin-top:-24px;box-shadow:0 0 0 3px #fff,0 6px 14px rgba(27,33,29,.3)}
+.nav .cam .ms{font-size:28px}
+.nav[style]{box-shadow:none}
+.nav{height:56px;bottom:20px;padding:0 6px;border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.38) 55%,rgba(255,255,255,.52));
+ -webkit-backdrop-filter:blur(7px) saturate(1.8);backdrop-filter:url(#kaca) blur(3px) saturate(1.8);
+ box-shadow:inset 0 1px 1px #fff,inset 0 -1px 1px rgba(255,255,255,.8),inset 0 0 10px rgba(255,255,255,.55),0 0 0 1px rgba(27,33,29,.09),0 8px 22px rgba(27,33,29,.18)}
+.nav>div{gap:1px;line-height:14px;color:#323C35;text-shadow:0 0 5px rgba(255,255,255,.95)}
+.nav .pill{width:48px;height:26px;border-radius:13px}
+.nav .pill .ms{font-size:22px;text-shadow:none}
+.nav .cam{width:48px;height:48px;margin-top:0;box-shadow:0 3px 8px rgba(27,33,29,.28)}
+.nav .cam .ms{font-size:24px;text-shadow:none}
+.nav[style]{box-shadow:none;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;height:auto}
 </style>
 </head>
 <body>
 <div class="page">
 <header>
-  <h1>SIPADI · Mockup UI/UX v1.0</h1>
+  <h1>SIPADI · Mockup UI/UX v1.1</h1>
   <p>Mockup semua layar sesuai <b>PRD Draf 0.11</b> dan referensi desain pengguna. Aturan lengkap tema, komponen, animasi dan konsistensi ada di <b>docs/DESAIN_UIUX_SIPADI.md</b>. Foto di mockup digambar dengan CSS sebagai pengganti foto asli. Ikon 3D: Microsoft Fluent Emoji (MIT).</p>
   <span class="badge-contoh">Semua nama lahan, skor, tanggal dan teks panduan adalah data contoh, bukan hasil uji atau anjuran agronomis.</span>
 </header>
@@ -325,14 +399,14 @@ section.grp>p{margin:0 0 22px;color:var(--tinta-lembut);font-size:15px}
     <div class="flex col g10">
       <div class="btn p">Simpan hasil</div>
       <div class="btn o">Foto ulang</div>
-      <div class="flex g10 ac"><div class="nav" style="position:static;height:auto;border:0;display:block;padding:0"><div class="cam" style="margin:0"><span class="ms">photo_camera</span></div></div><span class="small muted">Tombol kamera 64 dp, hanya di navigasi bawah</span></div>
+      <div class="flex g10 ac"><div class="nav" style="position:static;height:auto;border:0;display:block;padding:0"><div class="cam" style="margin:0"><span class="ms">photo_camera</span></div></div><span class="small muted">Tombol kamera 48 dp, hanya di navigasi bawah</span></div>
       <div class="flex g8 wrap"><span class="chip g">IR64</span><span class="chip b">3.000 m²</span><span class="fchip on">Blas daun<span class="ms s18">close</span></span><span class="fchip">Lahan<span class="ms s18">expand_more</span></span></div>
     </div>
   </div>
   <div class="panel" style="grid-column:span 2">
     <h3>Animasi</h3>
     <table class="mtab">
-      <tr><td>sentuh 100 ms</td><td>Tekan tombol, centang (skala 0,9 → 1) + getar ringan</td></tr>
+      <tr><td>sentuh 100 ms</td><td>Tekan tombol</td></tr>
       <tr><td>pendek 200 ms</td><td>Ganti keadaan, crossfade angka/label, fade-through tab</td></tr>
       <tr><td>sedang 300 ms</td><td>Kartu hasil naik 32 dp, sheet, bagian buka-tutup</td></tr>
       <tr><td>panjang 400 ms</td><td><b>Momen khas:</b> foto pratinjau berpindah (Hero) menjadi kepala halaman hasil</td></tr>
@@ -349,40 +423,54 @@ section.grp>p{margin:0 0 22px;color:var(--tinta-lembut);font-size:15px}
 <p>Aplikasi langsung dibuka dalam mode petani. Sambutan hanya muncul sekali dan bisa dilewati.</p>
 <div class="row">
 
-<!-- SPLASH -->
+<!-- SPLASH: ketuk layar untuk memutar lagi -->
 <div class="shot">
-<div class="phone" style="background:#fff">
-  <div class="sb"><span>08.12</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
-  <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><svg id="splash-logo" class="splash-anim" viewBox="0 0 96 96" width="112" height="112" aria-label="Logo SIPADI">
-  <defs>
-    <linearGradient id="sp-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#36A852"/><stop offset=".6" stop-color="#1D7434"/><stop offset="1" stop-color="#11502A"/></linearGradient>
-    <radialGradient id="sp-hl" cx=".22" cy=".12" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient>
-    <linearGradient id="sp-gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFEB9C"/><stop offset=".55" stop-color="#F5C842"/><stop offset="1" stop-color="#D89A1E"/></linearGradient>
-    <linearGradient id="sp-lf" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8EDB72"/><stop offset="1" stop-color="#E4F9D6"/></linearGradient>
-  </defs>
-  <g class="a-bg"><rect width="96" height="96" rx="26" fill="url(#sp-bg)"/><rect width="96" height="96" rx="26" fill="url(#sp-hl)"/></g>
-  <g id="sudut" fill="none" stroke="#B4F2C4" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round">
-    <path class="a-c1" d="M17 32v-8a7 7 0 0 1 7-7h8"/><path class="a-c2" d="M64 17h8a7 7 0 0 1 7 7v8"/>
-    <path class="a-c3" d="M79 64v8a7 7 0 0 1-7 7h-8"/><path class="a-c4" d="M32 79h-8a7 7 0 0 1-7-7v-8"/>
+<div class="phone sp" id="splash">
+  <svg class="sp-adegan" viewBox="0 0 360 760" role="img" aria-label="Animasi pembuka SIPADI: fajar di sawah, malai padi tumbuh, dua bulir jatuh menjadi titik huruf i">
+    <defs>
+      <linearGradient id="sp-ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7A414"/><stop offset="1" stop-color="#E87F0C"/></linearGradient><linearGradient id="sp-gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBB416"/><stop offset="1" stop-color="#F39A12"/></linearGradient><linearGradient id="sp-gc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC52A"/><stop offset="1" stop-color="#F8AC14"/></linearGradient><linearGradient id="sp-ka" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2FD79A"/><stop offset="1" stop-color="#14B08F"/></linearGradient><linearGradient id="sp-kb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7DF29B"/><stop offset="1" stop-color="#4CC94C"/></linearGradient><linearGradient id="sp-ta" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#45E394"/><stop offset="1" stop-color="#17B893"/></linearGradient><linearGradient id="sp-tb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18AE92"/><stop offset="1" stop-color="#0C7F76"/></linearGradient><linearGradient id="sp-rb" gradientUnits="userSpaceOnUse" x1="76" y1="50" x2="50" y2="98"><stop offset="0" stop-color="#35DDA6"/><stop offset="1" stop-color="#12A08A"/></linearGradient><mask id="sp-tumbuh" maskUnits="userSpaceOnUse" x="0" y="0" width="96" height="104"><path class="sp-batang" pathLength="1" d="M55 83C81 59 77 19 45 6" fill="none" stroke="#fff" stroke-width="7"/></mask>
+      <clipPath id="sp-jendela"><rect x="-14" y="-888" width="2888" height="1160"/></clipPath>
+    </defs>
+    <image class="sp-langit" href="aset/splash/langit.webp" width="360" height="760" preserveAspectRatio="none"/>
+    <image class="sp-sawah" href="aset/splash/sawah.webp" y="390.33" width="360" height="369.67" preserveAspectRatio="none"/>
+    <image class="sp-kabut" style="--g:-46px" href="aset/splash/kabut.webp" x="-90" y="432" width="470" height="92" preserveAspectRatio="none" opacity=".8"/>
+    <image class="sp-kabut" style="--g:38px" href="aset/splash/kabut.webp" x="40" y="462" width="430" height="74" preserveAspectRatio="none" opacity=".55"/>
+    <rect class="sp-malam" x="-1" y="-1" width="362" height="762" fill="#0A2B27"/>
+    <g transform="translate(97.8 109.2) scale(1.75)">
+      <g class="sp-daun" style="--i:2;--a:14deg;transform-origin:13px 94px"><path d="M13 27C27 37 33.5 50 28.5 62C24.5 72 14.5 77 13 94C5 83 6 69 11 57C16 46 19 38 13 27Z" fill="url(#sp-ka)"/><path d="M13 27C27 37 33.5 50 28.5 62C24.5 72 14.5 77 13 94C11 80 19.5 71 22.5 58C24.5 47 21 37 13 27Z" fill="url(#sp-kb)"/></g>
+      <g class="sp-daun" style="--i:1;--a:10deg;transform-origin:42px 101px"><path d="M46.5 52C29 60 20.5 72 24 85C27 93 34 98 42 101C37.5 90 42 82 49.5 76.5C56 71 54 60 46.5 52Z" fill="url(#sp-ta)"/><path d="M46.5 52C45 65 32.5 72 32.5 86C33.5 92 37 97 42 101C37.5 90 42 82 49.5 76.5C56 71 54 60 46.5 52Z" fill="url(#sp-tb)"/></g>
+      <g class="sp-daun" style="--i:0;--a:-12deg;transform-origin:48px 101px"><path d="M48 101C42 90 46 82 56 78C69 73 81 68 86 55C89 73 79 83 67 88C58.5 91.5 51.5 93 48 101ZM53 91C57.5 83.5 69 82 77.5 71C73 82.5 61.5 84.5 53 91Z" fill="url(#sp-rb)" fill-rule="evenodd"/></g>
+      <g class="sp-malai">
+      <g mask="url(#sp-tumbuh)"><path d="M56.29 84.40L60.90 79.51L64.78 74.30L67.93 68.85L70.36 63.22L72.07 57.48L73.06 51.69L73.35 45.92L72.94 40.23L71.83 34.70L70.04 29.37L67.55 24.33L64.40 19.63L60.58 15.34L56.09 11.52L50.96 8.23L45.19 5.54L44.81 6.46L50.38 9.25L55.27 12.59L59.49 16.41L63.04 20.65L65.92 25.24L68.13 30.12L69.68 35.24L70.56 40.52L70.78 45.91L70.34 51.35L69.23 56.77L67.46 62.12L65.02 67.34L61.92 72.37L58.15 77.14L53.71 81.60Z" fill="url(#sp-rb)"/></g>
+      <g transform="translate(67.94 57.58) rotate(-31.6)"><g class="sp-bulir" style="--t:0ms"><path d="M0 0C-4.79 -3.10 -5.03 -9.62 0 -15.52C5.03 -9.62 4.79 -3.10 0 0Z" fill="url(#sp-ga)"/></g></g>
+      <g transform="translate(73.46 56.08) rotate(39.1)"><g class="sp-bulir" style="--t:44ms"><path d="M0 0C-4.77 -3.09 -5.01 -9.58 0 -15.45C5.01 -9.58 4.77 -3.09 0 0Z" fill="url(#sp-ga)"/></g></g>
+      <g transform="translate(69.55 46.96) rotate(-45.3)"><g class="sp-bulir" style="--t:88ms"><path d="M0 0C-4.70 -3.05 -4.94 -9.45 0 -15.24C4.94 -9.45 4.70 -3.05 0 0Z" fill="url(#sp-ga)"/></g></g>
+      <g transform="translate(74.55 44.28) rotate(25.3)"><g class="sp-bulir" style="--t:132ms"><path d="M0 0C-4.68 -3.03 -4.92 -9.40 0 -15.17C4.92 -9.40 4.68 -3.03 0 0Z" fill="url(#sp-ga)"/></g></g>
+      <g transform="translate(68.57 36.58) rotate(-59.6)"><g class="sp-bulir" style="--t:176ms"><path d="M0 0C-4.62 -2.99 -4.85 -9.27 0 -14.95C4.85 -9.27 4.62 -2.99 0 0Z" fill="url(#sp-gb)"/></g></g>
+      <g transform="translate(72.76 32.79) rotate(10.9)"><g class="sp-bulir" style="--t:220ms"><path d="M0 0C-4.59 -2.98 -4.82 -9.23 0 -14.88C4.82 -9.23 4.59 -2.98 0 0Z" fill="url(#sp-gb)"/></g></g>
+      <g transform="translate(65.04 26.91) rotate(-74.6)"><g class="sp-bulir" style="--t:264ms"><path d="M0 0C-4.53 -2.93 -4.75 -9.09 0 -14.67C4.75 -9.09 4.53 -2.93 0 0Z" fill="url(#sp-gb)"/></g></g>
+      <g transform="translate(67.85 21.75) rotate(-4.9)"><g class="sp-bulir" style="--t:308ms"><path d="M0 0C-4.50 -2.92 -4.73 -9.05 0 -14.59C4.73 -9.05 4.50 -2.92 0 0Z" fill="url(#sp-gc)"/></g></g>
+      <g transform="translate(59.00 18.41) rotate(-90.2)"><g class="sp-bulir" style="--t:352ms"><path d="M0 0C-4.44 -2.88 -4.66 -8.92 0 -14.39C4.66 -8.92 4.44 -2.88 0 0Z" fill="url(#sp-gc)"/></g></g>
+      <g transform="translate(59.87 12.27) rotate(-21.2)"><g class="sp-bulir" style="--t:396ms"><path d="M0 0C-4.41 -2.86 -4.63 -8.86 0 -14.29C4.63 -8.86 4.41 -2.86 0 0Z" fill="url(#sp-gc)"/></g></g>
+      <g transform="translate(51.21 11.98) rotate(-104.6)"><g class="sp-bulir" style="--t:440ms"><path d="M0 0C-4.36 -2.82 -4.58 -8.76 0 -14.12C4.58 -8.76 4.36 -2.82 0 0Z" fill="url(#sp-gc)"/></g></g>
+      <g transform="translate(46.20 6.49) rotate(-71.9)"><g class="sp-bulir" style="--t:484ms"><path d="M0 0C-4.20 -2.79 -4.41 -8.64 0 -13.93C4.41 -8.64 4.20 -2.79 0 0Z" fill="url(#sp-gc)"/></g></g>
+    </g></g>
+    <g transform="translate(111.0 334) scale(0.04883)">
+      <g clip-path="url(#sp-jendela)" fill="none" stroke="#fff" stroke-width="122" stroke-linecap="round" stroke-linejoin="round">
+        <path class="sp-huruf" style="--i:0" d="M357 -421C323 -477 273 -499 215 -499C137 -499 79 -457 79 -393C79 -315 153 -298 221 -282C297 -264 367 -245 367 -169C367 -103 305 -61 223 -61C155 -61 97 -87 61 -145"/>
+        <path class="sp-huruf" style="--i:1" d="M575 -499V-61"/>
+        <path class="sp-huruf" style="--i:2" d="M821 -499V200M821 -280a219 219 0 1 1 438 0a219 219 0 1 1 -438 0Z"/>
+        <path class="sp-huruf" style="--i:3" d="M1447 -280a219 219 0 1 1 438 0a219 219 0 1 1 -438 0ZM1885 -499V-61"/>
+        <path class="sp-huruf" style="--i:4" d="M2081 -280a219 219 0 1 1 438 0a219 219 0 1 1 -438 0ZM2519 -800V-61"/>
+        <path class="sp-huruf" style="--i:5" d="M2765 -499V-61"/>
+      </g>
   </g>
-  <path id="daun" class="a-daun" d="M43.5 64.5C34 65.5 27 60 24.5 51c9.6.4 16.6 5.6 19 13.5Z" fill="url(#sp-lf)"/>
-  <path id="batang" class="a-batang" pathLength="1" d="M43 74C42 60 47 45 60 29" fill="none" stroke="#F3F8EC" stroke-width="2.8" stroke-linecap="round"/>
-  <g id="bulir" fill="url(#sp-gr)">
-    <g class="a-g" style="animation-delay:525ms"><ellipse rx="3.28" ry="6.23" transform="translate(49.15 57.04) rotate(48.5)"/></g>
-    <g class="a-g" style="animation-delay:570ms"><ellipse rx="3.13" ry="5.94" transform="translate(42.25 50.78) rotate(-11.9)"/></g>
-    <g class="a-g" style="animation-delay:615ms"><ellipse rx="2.97" ry="5.65" transform="translate(51.61 50.34) rotate(55.6)"/></g>
-    <g class="a-g" style="animation-delay:660ms"><ellipse rx="2.82" ry="5.36" transform="translate(45.64 43.04) rotate(-5.0)"/></g>
-    <g class="a-g" style="animation-delay:705ms"><ellipse rx="2.67" ry="5.07" transform="translate(55.14 43.42) rotate(62.1)"/></g>
-    <g class="a-g" style="animation-delay:750ms"><ellipse rx="2.51" ry="4.78" transform="translate(50.17 35.22) rotate(1.1)"/></g>
-    <g class="a-g" style="animation-delay:795ms"><ellipse rx="2.36" ry="4.49" transform="translate(59.79 36.27) rotate(67.9)"/></g>
-    <g class="a-g" style="animation-delay:840ms"><ellipse rx="2.79" ry="5.90" transform="translate(61.55 27.09) rotate(39.1)"/></g>
-  </g>
-
-  <rect class="a-scan" x="18" y="18" width="60" height="3" rx="1.5" fill="#B4F2C4"/></svg></div>
-  <div class="replay" onclick="replaySplash()"><span class="ms s18">replay</span>Putar ulang animasi</div>
-  <div class="brand a-word" style="position:absolute;left:0;right:0;bottom:56px;font-size:20px"><span>SI<b>PADI</b></span></div>
+    <g transform="translate(139.66 297.28)"><g class="sp-jx" style="--dx:70.3px;--j:0"><g class="sp-jy" style="--dy:-115.2px"><g class="sp-jr" style="--r0:-71deg"><g transform="scale(0.9615)"><path transform="translate(0 7.62)" d="M0 0C-4.70 -3.05 -4.94 -9.45 0 -15.24C4.94 -9.45 4.70 -3.05 0 0Z" fill="url(#sp-gc)"/></g></g></g></g></g>
+    <g transform="translate(246.61 297.28)"><g class="sp-jx" style="--dx:-48.6px;--j:1"><g class="sp-jy" style="--dy:-178.2px"><g class="sp-jr" style="--r0:-47deg"><g transform="scale(1.0248)"><path transform="translate(0 7.15)" d="M0 0C-4.41 -2.86 -4.63 -8.86 0 -14.29C4.63 -8.86 4.41 -2.86 0 0Z" fill="url(#sp-gc)"/></g></g></g></g></g>
+  </svg>
+  <div class="sb light"><span>08.12</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
 </div>
-<div class="cap"><b>Splash (layar pembuka sistem)</b>SplashScreen bawaan Android 12+ lewat flutter_native_splash: latar putih, logo bulir padi dalam bingkai pindai di tengah, nama di bawah. Ikon beranimasi 1 detik (kotak muncul, sudut merapat, batang tumbuh, daun membuka, bulir muncul, garis pindai menyapu sekali). Tidak ada timer tambahan. Klik "Putar ulang" untuk melihat lagi. Lalu S00 (instalasi pertama) atau S01.</div>
+<div class="cap"><b>Splash (layar pembuka)</b>Fajar menyingsing di sawah. Malai padi tumbuh, tulisan naik, lalu dua bulir jatuh dan menjadi titik huruf i. Berjalan sekali, 2,1 detik, lalu S00 (instalasi pertama) atau S01. Di mockup ini, ketuk layarnya untuk melihat lagi.</div>
 </div>
 
 <!-- S00 -->
@@ -391,11 +479,11 @@ section.grp>p{margin:0 0 22px;color:var(--tinta-lembut);font-size:15px}
   <div class="sky" style="position:absolute;inset:0 0 46% 0"><div class="field-gold" style="height:30%"></div></div>
   <div class="sb on-photo"><span>08.12</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
   <div style="position:absolute;top:56px;left:0;right:0;text-align:center">
-    <div class="brand hdr-txt" style="font-size:32px"><img src="aset/logo/logo-sipadi.svg" width="44" height="44" alt=""><span>SI<b>PADI</b></span></div>
+    <div class="brand hdr-txt" style="font-size:32px"><img src="aset/logo/tanda-sipadi.svg" width="58" height="58" alt=""><img src="aset/logo/tulisan-sipadi.svg" height="50" alt="sipadi"></div>
   </div>
-  <div style="position:absolute;left:0;right:0;bottom:0;top:46%;background:#fff;border-radius:28px 28px 0 0;padding:28px 20px 0;margin-top:-28px">
-    <div class="title-lg">Periksa daun padi langsung dari HP</div>
-    <p class="p17 muted" style="margin:8px 0 22px">Tetap bisa dipakai tanpa internet. Foto Anda tidak dikirim ke mana pun.</p>
+  <svg style="position:absolute;left:0;top:calc(46% - 67px);z-index:2" width="360" height="40" viewBox="0 0 360 40" aria-hidden="true"><path d="M0 15C58 1 124 4 188 17S302 29 360 7V40H0Z" fill="#DCEFD2" fill-opacity=".92"/><path d="M0 27C68 9 138 15 202 26S312 33 360 18V40H0Z" fill="#fff"/></svg><div style="position:absolute;left:0;right:0;bottom:0;top:46%;background:#fff;padding:14px 20px 0;margin-top:-28px">
+    <div class="title-lg">Daun sehat, panen selamat.</div>
+    <p class="p17 muted" style="margin:8px 0 22px">Foto daun padi Anda, lihat dugaan penyakit dan cara menanganinya. Bisa tanpa sinyal.</p>
     <div class="field"><label>Nama panggilan <i>(opsional)</i></label><div class="input ph">Contoh: Darto</div></div>
   </div>
   <div class="bar stack"><div class="btn p">Mulai</div><div class="tbtn" style="justify-content:center">Lewati</div></div>
@@ -406,10 +494,10 @@ section.grp>p{margin:0 0 22px;color:var(--tinta-lembut);font-size:15px}
 
 <!-- S01 -->
 <div class="shot">
-<div class="phone">
-  <div class="sky" style="position:absolute;left:0;right:0;top:0;height:360px"></div>
+<div data-layar="S01" class="phone">
+  <div class="sky" style="position:absolute;left:0;right:0;top:0;height:380px"></div><div style="position:absolute;left:0;right:0;top:350px;height:30px;background:#fff;border-radius:28px 28px 0 0;z-index:2"></div>
   <div class="sb on-photo"><span>08.12</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
-  <div class="abs" style="top:24px;left:0;right:0"><div class="brand hdr-txt" style="font-size:22px"><img src="aset/logo/logo-sipadi.svg" width="30" height="30" alt=""><span>SI<b>PADI</b></span></div></div>
+  <div class="abs" style="top:24px;left:0;right:0"><div class="brand hdr-txt" style="font-size:22px"><img src="aset/logo/tanda-sipadi.svg" width="38" height="38" alt=""><img src="aset/logo/tulisan-sipadi.svg" height="34" alt="sipadi"></div></div>
   <div class="abs flex ac jb" style="top:72px;left:16px;right:16px;height:46px">
     <div class="flex ac g10 hdr-txt"><img src="aset/ref/avatar.png" width="44" height="44" alt=""><div><div class="small" style="font-weight:500">Selamat pagi</div><div class="t17">Darto</div></div></div>
   </div>
@@ -417,7 +505,6 @@ section.grp>p{margin:0 0 22px;color:var(--tinta-lembut);font-size:15px}
     <span class="chip wloc"><span class="ms s18">location_on</span>Kec. Sukamaju</span>
     <div class="flex ac g8" style="margin-top:8px"><span class="num" style="font-size:31px;font-weight:800;letter-spacing:-.5px;line-height:1.1">27°C</span><span class="small" style="color:var(--tinta-lembut)">|&nbsp; 15 Des 2026</span></div>
     <div class="flex" style="margin-top:8px;gap:6px"><span class="chip wtag"><span class="ms s18">cloud</span>Berawan</span><span class="chip wtag"><span class="ms s18">humidity_mid</span>Kelembapan 78%</span></div>
-    <span class="mikro" style="position:absolute;right:14px;top:9px;font-size:10px">WeatherAPI.com</span>
     <img src="aset/fluent/cerah_berawan.png" width="72" height="72" alt="" style="position:absolute;right:12px;top:28px">
   </div>
   <div class="abs wtile" style="top:258px;left:16px;width:160px"><div class="lb"><img src="aset/ref/tile-hujan.png" alt="">Curah hujan</div><div class="v num">5,1 mm</div></div>
@@ -427,8 +514,7 @@ section.grp>p{margin:0 0 22px;color:var(--tinta-lembut);font-size:15px}
     <div class="menu5">
       <div><img src="aset/ref/menu-lahan.png" alt="">Lahan</div>
       <div><img src="aset/ref/menu-penyakit.png" alt="">Penyakit</div>
-      <div><img src="aset/ref/menu-pantau.png" alt="">Pantau</div>
-      <div><img src="aset/ref/menu-statistik.png" alt="">Statistik</div>
+      <div><span class="more" style="background:var(--wadah-langit)"><img src="aset/fluent/cerah_berawan.png" alt="" style="width:30px;height:30px;border-radius:0"></span>Cuaca</div>
       <div><span class="more"><span class="ms">more_horiz</span></span>Lainnya</div>
     </div>
     <div class="flex col g12" style="margin-top:22px">
@@ -445,29 +531,37 @@ section.grp>p{margin:0 0 22px;color:var(--tinta-lembut);font-size:15px}
   </div>
   <div class="gesture"></div>
 </div>
-<div class="cap"><b>S01 Beranda</b>Posisi mengikuti referensi: header foto sampai 360 dp (47%), kartu cuaca dan dua tile berada penuh di dalam header, menu lima ikon, lalu langsung kartu lahan. Pemantauan berjalan ada di bawah lahan (gulir).</div>
+<div class="cap"><b>S01 Beranda</b>Posisi mengikuti referensi: header foto sampai 360 dp (47%), kartu cuaca dan dua tile berada penuh di dalam header, menu empat ikon (Lahan, Penyakit, Cuaca, Lainnya), lalu langsung kartu lahan. Kartu lahan menampilkan umur tanaman (PRD P02).</div>
 </div>
 
-<!-- S01 lanjutan gulir -->
+<!-- S01 lembar Lainnya -->
 <div class="shot">
 <div class="phone">
-  <div class="sb"><span>08.12</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
-  <div class="abs" style="top:40px;left:16px;right:16px">
+  <div class="sky" style="position:absolute;left:0;right:0;top:0;height:380px"></div><div style="position:absolute;left:0;right:0;top:350px;height:30px;background:#fff;border-radius:28px 28px 0 0;z-index:2"></div>
+  <div class="sb on-photo"><span>08.12</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
+  <div class="abs" style="top:24px;left:0;right:0"><div class="brand hdr-txt" style="font-size:22px"><img src="aset/logo/tanda-sipadi.svg" width="38" height="38" alt=""><img src="aset/logo/tulisan-sipadi.svg" height="34" alt="sipadi"></div></div>
+  <div class="abs flex ac jb" style="top:72px;left:16px;right:16px;height:46px">
+    <div class="flex ac g10 hdr-txt"><img src="aset/ref/avatar.png" width="44" height="44" alt=""><div><div class="small" style="font-weight:500">Selamat pagi</div><div class="t17">Darto</div></div></div>
+  </div>
+  <div class="abs wcard" style="top:126px;left:16px;right:16px;height:122px">
+    <span class="chip wloc"><span class="ms s18">location_on</span>Kec. Sukamaju</span>
+    <div class="flex ac g8" style="margin-top:8px"><span class="num" style="font-size:31px;font-weight:800;letter-spacing:-.5px;line-height:1.1">27°C</span><span class="small" style="color:var(--tinta-lembut)">|&nbsp; 15 Des 2026</span></div>
+    <div class="flex" style="margin-top:8px;gap:6px"><span class="chip wtag"><span class="ms s18">cloud</span>Berawan</span><span class="chip wtag"><span class="ms s18">humidity_mid</span>Kelembapan 78%</span></div>
+    <img src="aset/fluent/cerah_berawan.png" width="72" height="72" alt="" style="position:absolute;right:12px;top:28px">
+  </div>
+  <div class="abs wtile" style="top:258px;left:16px;width:160px"><div class="lb"><img src="aset/ref/tile-hujan.png" alt="">Curah hujan</div><div class="v num">5,1 mm</div></div>
+  <div class="abs wtile" style="top:258px;right:16px;width:160px"><div class="lb"><img src="aset/ref/tile-angin.png" alt="">Angin</div><div class="v num">8 km/j</div></div>
+  <div class="abs" style="top:376px;left:16px;right:16px">
+    <div class="t20">Menu utama</div>
     <div class="menu5">
       <div><img src="aset/ref/menu-lahan.png" alt="">Lahan</div>
       <div><img src="aset/ref/menu-penyakit.png" alt="">Penyakit</div>
-      <div><img src="aset/ref/menu-pantau.png" alt="">Pantau</div>
-      <div><img src="aset/ref/menu-statistik.png" alt="">Statistik</div>
+      <div><span class="more" style="background:var(--wadah-langit)"><img src="aset/fluent/cerah_berawan.png" alt="" style="width:30px;height:30px;border-radius:0"></span>Cuaca</div>
       <div><span class="more"><span class="ms">more_horiz</span></span>Lainnya</div>
     </div>
     <div class="flex col g12" style="margin-top:22px">
     <div class="lh"><div class="th sawah"></div><div><div class="nm">Sawah Lor</div><div class="flex g8 mt8"><span class="chip g">IR64</span><span class="chip b num">3.000 m²</span></div><div class="small muted mt8">Hari ke-45</div></div></div>
     <div class="lh"><div class="th sawah2"></div><div><div class="nm">Sawah Kidul</div><div class="flex g8 mt8"><span class="chip g">Ciherang</span><span class="chip b num">1,2 ha</span></div><div class="small muted mt8">Hari ke-12</div></div></div>
-    </div>
-    <div class="t20" style="margin-top:24px">Pemantauan berjalan</div>
-    <div class="lh" style="margin-top:12px;align-items:center;height:auto">
-      <div class="th" style="width:64px;height:64px;background:#6E9A3A url(aset/foto/pantau-blas.webp) center/cover"></div>
-      <div style="min-width:0"><span class="chip k-blas" style="height:24px"><span class="dot"></span>Blas daun</span><div class="t17 mt4">Sawah Lor</div><div class="small muted">2 dari 4 langkah · Periksa ulang Kamis 07.00</div></div>
     </div>
   </div>
   <div class="nav">
@@ -477,17 +571,23 @@ section.grp>p{margin:0 0 22px;color:var(--tinta-lembut);font-size:15px}
     <div><span class="pill"><span class="ms">history</span></span>Riwayat</div>
     <div><span class="pill"><span class="ms">person</span></span>Profil</div>
   </div>
+  <div class="scrim"></div>
+  <div class="sheet">
+    <div class="hd"></div>
+    <div class="flex ac" style="gap:16px;min-height:56px;font-size:17px"><span class="ms">photo_camera</span>Panduan foto</div>
+    <div class="flex ac" style="gap:16px;min-height:56px;font-size:17px"><span class="ms">info</span>Tentang aplikasi</div>
+  </div>
   <div class="gesture"></div>
 </div>
-<div class="cap"><b>S01 Beranda · digulir</b>Setelah lahan: pemantauan berjalan. Kartu lahan menampilkan umur tanaman (PRD P02).</div>
+<div class="cap"><b>S01 · Lembar Lainnya</b>Dibuka dari menu Lainnya. Bisa ditutup dengan geser atau tombol Kembali.</div>
 </div>
 
 <!-- S01 baru/offline -->
 <div class="shot">
 <div class="phone">
-  <div class="sky" style="position:absolute;left:0;right:0;top:0;height:280px"></div>
+  <div class="sky" style="position:absolute;left:0;right:0;top:0;height:300px"></div><div style="position:absolute;left:0;right:0;top:270px;height:30px;background:#fff;border-radius:28px 28px 0 0;z-index:2"></div>
   <div class="sb on-photo"><span>08.12</span><span><span class="ms">signal_cellular_off</span><span class="ms">battery_5_bar</span></span></div>
-  <div class="abs" style="top:24px;left:0;right:0"><div class="brand hdr-txt" style="font-size:22px"><img src="aset/logo/logo-sipadi.svg" width="30" height="30" alt=""><span>SI<b>PADI</b></span></div></div>
+  <div class="abs" style="top:24px;left:0;right:0"><div class="brand hdr-txt" style="font-size:22px"><img src="aset/logo/tanda-sipadi.svg" width="38" height="38" alt=""><img src="aset/logo/tulisan-sipadi.svg" height="34" alt="sipadi"></div></div>
   <div class="abs flex ac jb" style="top:72px;left:16px;right:16px;height:46px">
     <div class="flex ac g10 hdr-txt"><img src="aset/ref/avatar.png" width="44" height="44" alt=""><div><div class="small" style="font-weight:500">Selamat pagi</div><div class="t17">Petani</div></div></div><span class="chip wh"><span class="ms s18">cloud_off</span>Offline</span>
   </div>
@@ -500,8 +600,7 @@ section.grp>p{margin:0 0 22px;color:var(--tinta-lembut);font-size:15px}
     <div class="menu5">
       <div><img src="aset/ref/menu-lahan.png" alt="">Lahan</div>
       <div><img src="aset/ref/menu-penyakit.png" alt="">Penyakit</div>
-      <div><img src="aset/ref/menu-pantau.png" alt="">Pantau</div>
-      <div><img src="aset/ref/menu-statistik.png" alt="">Statistik</div>
+      <div><span class="more" style="background:var(--wadah-langit)"><img src="aset/fluent/cerah_berawan.png" alt="" style="width:30px;height:30px;border-radius:0"></span>Cuaca</div>
       <div><span class="more"><span class="ms">more_horiz</span></span>Lainnya</div>
     </div>
     <div class="card flex ac g12" style="margin-top:22px"><img src="aset/ref/menu-lahan.png" width="44" height="44" alt=""><div style="flex:1"><div class="t17">Daftarkan sawah Anda</div><div class="small muted">Tidak wajib untuk memeriksa daun</div></div></div>
@@ -599,26 +698,8 @@ section.grp>p{margin:0 0 22px;color:var(--tinta-lembut);font-size:15px}
 <div class="cap"><b>S04 Pratinjau dan konfirmasi</b>Tata letak seperti layar 2 referensi. Banner mutu hanya memperingatkan, tidak memblokir. Inferensi baru berjalan setelah konfirmasi (PRD 3.1).</div>
 </div>
 
-<!-- S04b -->
-<div class="shot">
-<div class="phone" style="background:#000">
-  <div class="leafphoto" style="position:absolute;inset:0"><div class="blade"><i></i><i></i><i></i></div></div>
-  <div class="photo-dark" style="position:absolute;inset:0"></div>
-  <div class="sb on-photo light"><span>08.13</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
-  <div style="position:absolute;left:58px;right:58px;top:150px;height:320px;opacity:.75">
-    <i style="position:absolute;left:0;top:0;width:34px;height:34px;border-left:4px solid var(--bingkai);border-top:4px solid var(--bingkai);border-radius:10px 0 0 0"></i>
-    <i style="position:absolute;right:0;top:0;width:34px;height:34px;border-right:4px solid var(--bingkai);border-top:4px solid var(--bingkai);border-radius:0 10px 0 0"></i>
-    <i style="position:absolute;left:0;bottom:0;width:34px;height:34px;border-left:4px solid var(--bingkai);border-bottom:4px solid var(--bingkai);border-radius:0 0 0 10px"></i>
-    <i style="position:absolute;right:0;bottom:0;width:34px;height:34px;border-right:4px solid var(--bingkai);border-bottom:4px solid var(--bingkai);border-radius:0 0 10px 0"></i>
-  </div>
-  <div style="position:absolute;left:16px;right:16px;bottom:34px;display:flex;flex-direction:column;gap:10px;z-index:3">
-    <div class="btn p"><span style="width:20px;height:20px;border-radius:50%;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;display:inline-block"></span>Memeriksa daun…</div>
-    <div class="btn wh dis">Ganti foto</div>
-  </div>
-  <div class="gesture light"></div>
-</div>
-<div class="cap"><b>S04 · Memeriksa</b>Foto tetap di tempat. Bingkai berdenyut pelan hanya selama inferensi (< 1 detik). Kedua tombol nonaktif untuk mencegah ketukan ganda. Tanpa progres buatan.</div>
-</div>
+<!-- S04b: disalin dari S05 oleh skrip skeleton -->
+<div class="shot"><div data-skel="S05"></div><div class="cap"><b>S04 · Memeriksa</b>Foto daun langsung pindah ke tempatnya di layar hasil, isinya masih skeleton sampai model selesai (biasanya di bawah 1 detik). Tombol nonaktif agar tidak terketuk dua kali. Tombol kembali membatalkan.</div></div>
 
 <!-- S02b izin ditolak -->
 <div class="shot">
@@ -648,7 +729,7 @@ section.grp>p{margin:0 0 22px;color:var(--tinta-lembut);font-size:15px}
 
 <!-- S05 -->
 <div class="shot">
-<div class="phone">
+<div data-layar="S05" class="phone">
   <div class="leafphoto" style="position:absolute;left:0;right:0;top:0;height:300px"><div class="blade"><i></i><i></i><i></i></div></div>
   <div class="sb on-photo light"><span>08.14</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
   <div style="position:absolute;top:44px;left:14px;right:14px;display:flex;justify-content:space-between;z-index:3"><div class="backbtn"><span class="ms">arrow_back</span></div><div class="backbtn"><span class="ms">zoom_out_map</span></div></div>
@@ -694,7 +775,7 @@ section.grp>p{margin:0 0 22px;color:var(--tinta-lembut);font-size:15px}
   <div class="bar"><div class="btn o">Foto ulang</div><div class="btn p">Simpan hasil</div></div>
   <div class="gesture"></div>
 </div>
-<div class="cap"><b>S05 Hasil · digulir</b>Langkah bernomor dengan sumber. Di halaman hasil tidak ada kotak centang; centang baru ada di Pemantauan (PRD 4.1). Teks langkah hanya contoh.</div>
+<div class="cap"><b>S05 Hasil · digulir</b>Langkah bernomor dengan sumber. Teks langkah hanya contoh.</div>
 </div>
 
 <!-- S05c tersimpan -->
@@ -719,10 +800,10 @@ section.grp>p{margin:0 0 22px;color:var(--tinta-lembut);font-size:15px}
     </div>
   </div>
   <div class="snack"><span class="flex ac g8"><span class="ms s20" style="color:#9BE09F">check_circle</span>Hasil tersimpan</span><span class="a">Lihat</span></div>
-  <div class="bar"><div class="btn o" style="flex:0 0 auto;border:0;color:var(--primer)">Selesai</div><div class="btn p">Mulai pemantauan</div></div>
+  <div class="bar"><div class="btn o">Periksa daun lain</div><div class="btn p">Selesai</div></div>
   <div class="gesture"></div>
 </div>
-<div class="cap"><b>S05 Hasil · tersimpan</b>Snackbar muncul, lalu bilah aksi berganti dengan crossfade 200 ms. Pemantauan tetap opsional.</div>
+<div class="cap"><b>S05 Hasil · tersimpan</b>Snackbar muncul, lalu bilah aksi berganti menjadi "Periksa daun lain" dan "Selesai" dengan crossfade 200 ms.</div>
 </div>
 
 <!-- S06 sehat -->
@@ -745,7 +826,7 @@ section.grp>p{margin:0 0 22px;color:var(--tinta-lembut);font-size:15px}
       </div>
       <div class="h-sec">Pemeliharaan <span class="tbtn" style="color:var(--tinta)"><span class="ms">volume_up</span>Dengarkan</span></div>
       <div class="check"><img src="aset/fluent/tetes.png" alt=""><div style="flex:1"><div class="t17">Jaga pengairan teratur</div><div class="small muted">Periksa saluran air seminggu sekali.</div></div></div>
-      <div class="check mt8"><img src="aset/fluent/tunas.png" alt=""><div style="flex:1"><div class="t17">Pantau daun secara berkala</div><div class="small muted">Periksa ulang bila muncul bercak.</div></div></div>
+      <div class="check mt8"><img src="aset/fluent/tunas.png" alt=""><div style="flex:1"><div class="t17">Amati daun secara berkala</div><div class="small muted">Periksa lagi bila muncul bercak.</div></div></div>
     </div>
   </div>
   <div class="bar"><div class="btn o">Foto ulang</div><div class="btn p">Simpan hasil</div></div>
@@ -779,62 +860,35 @@ section.grp>p{margin:0 0 22px;color:var(--tinta-lembut);font-size:15px}
 </div>
 <div class="cap"><b>S07 Belum dikenali</b>Skor di bawah ambang (contoh: foto bunga). Tanpa rekomendasi, skor besar, maupun tombol simpan. Aplikasi tidak menyatakan "bukan daun padi" (PRD 3.1).</div>
 </div>
+
+<!-- S08 gagal -->
+<div class="shot">
+<div class="phone">
+  <div class="leafphoto" style="position:absolute;left:0;right:0;top:0;height:300px"><div class="blade"><i></i><i></i></div></div>
+  <div class="sb on-photo light"><span>08.24</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
+  <div style="position:absolute;top:44px;left:14px;z-index:3"><div class="backbtn"><span class="ms">arrow_back</span></div></div>
+  <div class="body" style="z-index:2">
+    <div style="margin-top:236px;background:#fff;border-radius:24px 24px 0 0;padding:16px 16px 0;min-height:600px">
+      <div class="banner err"><span class="ms s20">error</span><div><b>Pemeriksaan gagal dijalankan.</b><br>Coba lagi. Foto Anda masih ada.</div></div>
+    </div>
+  </div>
+  <div class="bar"><div class="btn o">Ganti foto</div><div class="btn p">Coba lagi</div></div>
+  <div class="gesture"></div>
+</div>
+<div class="cap"><b>S08 Model gagal berjalan</b>Dibedakan dari skor rendah (PRD 5.3). Tidak ada hasil maupun tombol simpan.</div>
+</div>
 </div>
 </section>
 
-<!-- ================= PEMANTAUAN & RIWAYAT ================= -->
+<!-- ================= RIWAYAT ================= -->
 <section class="grp">
-<h2>4 · Pemantauan, riwayat dan statistik</h2>
-<p>Daftar centang memakai gaya kartu referensi. Timeline memuat foto dan catatan yang diurutkan menurut waktu.</p>
+<h2>4 · Riwayat</h2>
+<p>Hasil yang disimpan petani, bisa dibuka kembali tanpa internet.</p>
 <div class="row">
-
-<!-- S10 -->
-<div class="shot">
-<div class="phone">
-  <div class="sb"><span>09.00</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
-  <div class="appbar"><span class="ib"><span class="ms">arrow_back</span></span><h3>Pemantauan</h3><span class="ib"><span class="ms">more_vert</span></span></div>
-  <div class="body pad">
-    <div class="flex g12 ac">
-      <div class="leafphoto" style="width:64px;height:64px;border-radius:12px;flex:none"><div class="blade"><i></i><i></i><i></i></div></div>
-      <div><span class="chip k-blas"><span class="dot"></span>Blas daun</span><div class="t17 mt4">Sawah Lor</div><div class="small muted">Dimulai 15 Des 2026</div></div>
-    </div>
-    <div class="card mt16 flex ac g12" style="padding:12px 8px 12px 14px"><img src="aset/fluent/kalender.png" width="36" height="36" alt=""><div style="flex:1"><div class="small muted">Pengingat periksa ulang</div><div class="t17 num">Kamis, 18 Des · 07.00</div></div><span class="tbtn" style="padding:0 8px">Ubah</span></div>
-    <div class="h-sec" style="margin-top:20px">Langkah penanganan <span class="small muted" style="font-weight:600">2 dari 4</span></div>
-    <div class="flex col g8">
-      <div class="check"><img src="aset/fluent/tunas.png" alt=""><div style="flex:1"><div class="t17">Bersihkan gulma</div><div class="small muted">Dikerjakan 16 Des</div></div><span class="bx on"><span class="ms">check</span></span></div>
-      <div class="check"><img src="aset/fluent/tetes.png" alt=""><div style="flex:1"><div class="t17">Atur pengairan</div><div class="small muted">Dikerjakan 16 Des</div></div><span class="bx on"><span class="ms">check</span></span></div>
-      <div class="check"><img src="aset/fluent/herba.png" alt=""><div style="flex:1"><div class="t17">Kurangi pupuk nitrogen</div></div><span class="bx"></span></div>
-    </div>
-  </div>
-  <div class="bar"><div class="btn o" style="flex:0 0 auto"><span class="ms">edit_note</span>Catatan</div><div class="btn p"><span class="ms">photo_camera</span>Periksa ulang</div></div>
-  <div class="gesture"></div>
-</div>
-<div class="cap"><b>S10 Detail pemantauan · atas</b>Butir centang persis seperti referensi. Ikon 3D pada butir adalah ikon umum per urutan, karena teks langkah ditulis admin. Tidak ada persentase progres.</div>
-</div>
-
-<!-- S10 timeline -->
-<div class="shot">
-<div class="phone">
-  <div class="sb"><span>09.00</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
-  <div class="appbar"><span class="ib"><span class="ms">arrow_back</span></span><h3>Pemantauan</h3><span class="ib"><span class="ms">more_vert</span></span></div>
-  <div class="body pad">
-    <div class="h-sec" style="margin-top:4px">Perkembangan</div>
-    <div class="tl">
-      <div class="e"><div class="when num">Kamis 18 Des · 07.10</div><div class="card mt8 flex g12 ac" style="padding:10px"><div class="leafphoto" style="width:64px;height:64px;border-radius:10px;flex:none"><div class="blade"><i></i><i></i></div></div><div><div class="small muted">Periksa ulang</div><div class="t17">Blas daun</div><div class="small muted num">Skor 81%</div></div></div></div>
-      <div class="e note"><div class="when num">Selasa 16 Des · 09.15</div><div class="card mt8" style="padding:12px 14px;font-size:16px;line-height:1.5">“Ada bercak di ujung daun.”</div></div>
-      <div class="e"><div class="when num">Senin 15 Des · 08.14</div><div class="card mt8 flex g12 ac" style="padding:10px"><div class="leafphoto" style="width:64px;height:64px;border-radius:10px;flex:none"><div class="blade"><i></i><i></i><i></i></div></div><div><div class="small muted">Pemeriksaan awal</div><div class="t17">Blas daun</div><div class="small muted num">Skor 92%</div></div></div></div>
-    </div>
-    <div class="mikro" style="line-height:1.5">Perubahan skor tidak menunjukkan kesembuhan (PRD 4.1).</div>
-  </div>
-  <div class="bar"><div class="btn o" style="flex:0 0 auto"><span class="ms">edit_note</span>Catatan</div><div class="btn p"><span class="ms">photo_camera</span>Periksa ulang</div></div>
-  <div class="gesture"></div>
-</div>
-<div class="cap"><b>S10 Detail pemantauan · timeline</b>Diurutkan dari yang terbaru. Semua foto bisa diketuk untuk dibuka.</div>
-</div>
 
 <!-- S12 Riwayat -->
 <div class="shot">
-<div class="phone">
+<div data-layar="S12" class="phone">
   <div class="sb"><span>09.05</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
   <div class="appbar" style="padding-left:16px"><h3>Riwayat</h3><span class="ib"><span class="ms">search</span></span><span class="ib"><span class="ms">picture_as_pdf</span></span></div>
   <div class="body">
@@ -886,28 +940,6 @@ section.grp>p{margin:0 0 22px;color:var(--tinta-lembut);font-size:15px}
 <div class="cap"><b>S12 Riwayat · kosong</b>Keadaan kosong: ilustrasi, satu kalimat, satu tombol (PRD 5.3).</div>
 </div>
 
-<!-- S13 Statistik -->
-<div class="shot">
-<div class="phone">
-  <div class="sb"><span>09.06</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
-  <div class="appbar"><span class="ib"><span class="ms">arrow_back</span></span><h3>Statistik</h3></div>
-  <div class="body pad">
-    <div class="seg"><div>7 hari</div><div class="on">30 hari</div><div>Semua</div></div>
-    <div class="flex g8 mt12"><span class="fchip">Semua lahan<span class="ms s18">expand_more</span></span></div>
-    <div class="card mt16"><div class="small muted">Pemeriksaan tersimpan</div><div class="num" style="font-size:34px;font-weight:800">24</div></div>
-    <div class="h-sec">Menurut kondisi</div>
-    <div class="flex col g12">
-      <div><div class="flex jb" style="font-weight:600"><span>Blas daun</span><span class="num">9</span></div><div class="hbar mt4"><i style="width:75%;background:var(--k-blas)"></i></div></div>
-      <div><div class="flex jb" style="font-weight:600"><span>Daun sehat</span><span class="num">8</span></div><div class="hbar mt4"><i style="width:66%;background:var(--k-sehat)"></i></div></div>
-      <div><div class="flex jb" style="font-weight:600"><span>Bercak cokelat</span><span class="num">5</span></div><div class="hbar mt4"><i style="width:42%;background:var(--k-bercak)"></i></div></div>
-      <div><div class="flex jb" style="font-weight:600"><span>Hawar Daun</span><span class="num">2</span></div><div class="hbar mt4"><i style="width:17%;background:var(--k-hawar)"></i></div></div>
-    </div>
-    <div class="banner off mt24"><span class="ms s20">info</span><div>Angka ini menghitung pemeriksaan yang disimpan, bukan luas sawah yang terserang.</div></div>
-  </div>
-  <div class="gesture"></div>
-</div>
-<div class="cap"><b>S13 Statistik</b>Bilah horizontal dengan nama dan jumlah tertulis, jadi tidak bergantung pada warna. Catatan tetap sesuai PRD P08.</div>
-</div>
 </div>
 </section>
 
@@ -919,7 +951,7 @@ section.grp>p{margin:0 0 22px;color:var(--tinta-lembut);font-size:15px}
 
 <!-- S15 info -->
 <div class="shot">
-<div class="phone">
+<div data-layar="S15" class="phone">
   <div class="sb"><span>09.10</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
   <div class="appbar"><span class="ib"><span class="ms">arrow_back</span></span><h3>Info penyakit</h3></div>
   <div class="body pad">
@@ -967,8 +999,8 @@ section.grp>p{margin:0 0 22px;color:var(--tinta-lembut);font-size:15px}
 
 <!-- S14 cuaca -->
 <div class="shot">
-<div class="phone">
-  <div class="sky" style="position:absolute;left:0;right:0;top:0;height:330px;border-radius:0 0 28px 28px;overflow:hidden"><div class="field-gold" style="height:26%"></div></div>
+<div data-layar="S14" class="phone">
+  <div style="position:absolute;left:0;right:0;top:326px;height:30px;background:#fff;border-radius:28px 28px 0 0;z-index:2"></div><div class="sky" style="position:absolute;left:0;right:0;top:0;height:356px;overflow:hidden"><div class="field-gold" style="height:26%"></div></div>
   <div class="sb on-photo"><span>09.12</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
   <div style="position:absolute;top:44px;left:14px;z-index:3"><div class="backbtn"><span class="ms">arrow_back</span></div></div>
   <div class="body" style="z-index:2"><div class="pad" style="padding-top:96px">
@@ -982,7 +1014,7 @@ section.grp>p{margin:0 0 22px;color:var(--tinta-lembut);font-size:15px}
       <div class="flex ac g12" style="min-height:56px;border-bottom:1px solid var(--garis)"><span style="width:70px;font-weight:700">Rabu</span><img src="aset/fluent/hujan.png" width="32" height="32" alt=""><span style="flex:1" class="muted">Hujan · 85%</span><span class="num" style="font-weight:700">28° / 23°</span></div>
       <div class="flex ac g12" style="min-height:56px"><span style="width:70px;font-weight:700">Kamis</span><img src="aset/fluent/cerah.png" width="32" height="32" alt=""><span style="flex:1" class="muted">Cerah · 10%</span><span class="num" style="font-weight:700">31° / 24°</span></div>
     </div>
-    <div class="flex jb ac mt12"><span class="mikro">Data cuaca dari WeatherAPI.com · diperbarui 08.30</span><span class="tbtn">Ganti wilayah</span></div>
+    <div class="flex jb ac mt12"><span class="mikro">Diperbarui 08.30</span><span class="tbtn">Ganti wilayah</span></div>
   </div></div>
   <div class="gesture"></div>
 </div>
@@ -991,7 +1023,7 @@ section.grp>p{margin:0 0 22px;color:var(--tinta-lembut);font-size:15px}
 
 <!-- S17 Lahan -->
 <div class="shot">
-<div class="phone">
+<div data-layar="S17" class="phone">
   <div class="sb"><span>09.14</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
   <div class="appbar" style="padding-left:16px"><h3>Lahan</h3></div>
   <div class="body pad">
@@ -1012,6 +1044,25 @@ section.grp>p{margin:0 0 22px;color:var(--tinta-lembut);font-size:15px}
   <div class="gesture"></div>
 </div>
 <div class="cap"><b>S17 Lahan</b>Lahan tanpa foto memakai ilustrasi padi. Tombol tambah berupa FAB berlabel.</div>
+</div>
+
+<!-- S18 detail lahan -->
+<div class="shot">
+<div class="phone">
+  <div class="sb"><span>09.15</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
+  <div class="appbar"><span class="ib"><span class="ms">arrow_back</span></span><h3>Sawah Lor</h3><span class="ib"><span class="ms">more_vert</span></span></div>
+  <div class="body pad">
+    <div style="height:170px;border-radius:16px;background:url(aset/foto/lahan-sawah-lor.webp) center/cover"></div>
+    <div class="flex g8 mt12"><span class="chip g">IR64</span><span class="chip b num">3.000 m²</span></div>
+    <div class="t17 mt8 num">Ditanam 1 Nov 2026 · Hari ke-45</div>
+    <div class="card mt12" style="padding:12px 14px"><div class="small muted">Catatan</div><div>Dekat saluran irigasi utama.</div></div>
+    <div class="h-sec" style="margin-top:20px">Pemeriksaan di lahan ini</div>
+    <div class="flex g12 ac" style="padding:10px 0;border-bottom:1px solid var(--garis)"><div class="leafphoto" style="width:64px;height:64px;border-radius:10px;flex:none"><div class="blade"><i></i><i></i><i></i></div></div><div style="flex:1"><span class="chip k-blas" style="height:24px"><span class="dot"></span>Blas daun</span><div style="font-weight:600;margin-top:4px">15 Des · 08.14</div></div><span class="num" style="font-weight:800;font-size:17px">92%</span></div>
+    <div class="flex g12 ac" style="padding:10px 0;border-bottom:1px solid var(--garis)"><div class="leafphoto" style="width:64px;height:64px;border-radius:10px;flex:none"><div class="blade"></div></div><div style="flex:1"><span class="chip k-sehat" style="height:24px"><span class="dot"></span>Daun sehat</span><div style="font-weight:600;margin-top:4px">1 Des · 07.30</div></div><span class="num" style="font-weight:800;font-size:17px">97%</span></div>
+  </div>
+  <div class="gesture"></div>
+</div>
+<div class="cap"><b>S18 Detail lahan</b>Menu di kanan atas: Ubah dan Hapus. Menghapus lahan tidak menghapus riwayat pemeriksaan.</div>
 </div>
 
 <!-- S19 Form lahan -->
@@ -1118,11 +1169,11 @@ section.grp>p{margin:0 0 22px;color:var(--tinta-lembut);font-size:15px}
   <div class="appbar"><span class="ib"><span class="ms">arrow_back</span></span><h3>Tentang aplikasi</h3></div>
   <div class="body pad" style="text-align:center">
     <img src="aset/logo/logo-sipadi.svg" width="72" height="72" alt="" style="margin-top:28px">
-    <div style="font-size:28px;font-weight:800">SIPADI</div>
+    <div style="margin-top:6px"><img src="aset/logo/tulisan-sipadi.svg" height="56" alt="sipadi"></div>
     <div class="muted mt4">Sistem Identifikasi Penyakit Padi</div>
     <div class="card mt24" style="text-align:left"><div class="setrow" style="border:0;min-height:48px"><div class="tx"><b>Versi</b><span class="num">1.0.0 · model 4063fa01</span></div></div></div>
     <p class="small muted mt16" style="line-height:1.55;text-align:left">Tugas akhir: Sistem Deteksi Penyakit Padi Menggunakan MobileNetV2 dengan Rekomendasi Penanganan Berbasis Mobile.</p>
-    <p class="mikro" style="line-height:1.55;text-align:left">Ikon 3D: Microsoft Fluent Emoji (MIT). Cuaca: WeatherAPI.com. Font: Plus Jakarta Sans (OFL).</p>
+    <p class="mikro" style="line-height:1.55;text-align:left">Foto pembuka: RahmadHimawan Photography, Wikimedia Commons, CC BY-SA 4.0 (diolah). Ikon 3D: Microsoft Fluent Emoji (MIT). Cuaca: WeatherAPI.com. Font: Plus Jakarta Sans (OFL).</p>
   </div>
   <div class="snack" style="bottom:40px"><span>2 ketukan lagi</span></div>
   <div class="gesture"></div>
@@ -1132,9 +1183,55 @@ section.grp>p{margin:0 0 22px;color:var(--tinta-lembut);font-size:15px}
 </div>
 </section>
 
+<!-- ================= SKELETON ================= -->
+<section class="grp" id="skeleton">
+<h2>7 · Memuat data (skeleton)</h2>
+<p>Bentuknya sama persis dengan layar aslinya. Muncul bila data belum siap setelah 300 ms, lalu berganti halus menjadi isi.</p>
+<div class="row">
+<div class="shot"><div data-skel="S01"></div><div class="cap"><b>Beranda</b>Foto sawah, menu dan judul langsung tampil karena sudah ada di aplikasi. Hanya cuaca dan lahan yang memakai skeleton.</div></div>
+<div class="shot"><div data-skel="S12"></div><div class="cap"><b>Riwayat</b>Saringan bisa langsung dipakai, baris pemeriksaan menyusul.</div></div>
+<div class="shot"><div data-skel="S14"></div><div class="cap"><b>Cuaca</b>Paling sering terlihat karena menunggu internet.</div></div>
+<div class="shot"><div data-skel="S15"></div><div class="cap"><b>Info penyakit</b>Tampil hanya bila panduan sedang diperbarui dari internet.</div></div>
+<div class="shot"><div data-skel="S17"></div><div class="cap"><b>Lahan</b>Bentuk kartunya sama dengan kartu asli, jadi tidak ada yang bergeser saat data tiba.</div></div>
+</div>
+</section>
+
+<!-- ================= GERAK ================= -->
+<section class="grp" id="gerak">
+<h2>8 · Gerak (bisa dicoba)</h2>
+<p>Ketuk dan geser di dalam layar. Centang pilihan di bawah untuk melihat versinya saat "Hapus animasi" aktif di HP.</p>
+<label class="saklar"><input type="checkbox" id="diam">Kurangi gerakan</label>
+<div class="row">
+<div class="shot"><div class="phone gr" id="g1"><div class="sb"><span>09.14</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
+  <div class="appbar" style="padding-left:16px"><h3>Lahan</h3></div>
+  <div class="body pad"><div class="flex col g12"><button class="lahan" data-foto="sawah" data-nama="Sawah Lor"><div class="th sawah"></div><div><div class="nm">Sawah Lor</div><div class="flex g8 mt8"><span class="chip g">IR64</span></div><div class="small muted mt8">Hari ke-45</div></div></button><button class="lahan" data-foto="sawah2" data-nama="Sawah Kidul"><div class="th sawah2"></div><div><div class="nm">Sawah Kidul</div><div class="flex g8 mt8"><span class="chip g">Ciherang</span></div><div class="small muted mt8">Hari ke-12</div></div></button></div></div><div class="nav"><div><span class="pill"><span class="ms">home</span></span>Beranda</div><div class="on"><span class="pill"><span class="ms f">map</span></span>Lahan</div><div><div class="cam" aria-label="Periksa daun"><span class="ms">photo_camera</span></div></div><div><span class="pill"><span class="ms">history</span></span>Riwayat</div><div><span class="pill"><span class="ms">person</span></span>Profil</div></div>
+  <div class="lapis"><div class="sb"><span>09.14</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div><div class="appbar"><button class="ib" aria-label="Kembali"><span class="ms">arrow_back</span></button><h3></h3></div>
+    <div class="body pad"><div style="height:170px"></div><div class="isi"><div class="t17 mt12 num">Ditanam 1 Nov 2026</div><div class="card mt12" style="padding:12px 14px"><div class="small muted">Catatan</div><div>Dekat saluran irigasi utama.</div></div></div></div></div>
+  <div class="terbang"></div><div class="gesture" style="z-index:31"></div></div>
+<div class="cap"><b>Foto berpindah layar (shared element)</b>Ketuk satu lahan. Fotonya membesar ke layar detail, lalu kembali ke kartunya saat ditutup. Dipakai juga di Pratinjau ke Hasil, Riwayat dan Info penyakit.</div></div>
+<div class="shot"><div class="phone gr" id="g2"><div class="sb"><span>09.14</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
+  <div class="appbar" style="padding-left:16px"><h3>Lahan</h3></div>
+  <div class="body pad"><div class="flex col g12 daftar"><div class="lahan" data-foto="sawah" data-nama="Sawah Lor"><div class="th sawah"></div><div><div class="nm">Sawah Lor</div><div class="flex g8 mt8"><span class="chip g">IR64</span></div><div class="small muted mt8">Hari ke-45</div></div><button class="buang" aria-label="Hapus Sawah Lor"><span class="ms">delete</span></button></div><div class="lahan" data-foto="sawah2" data-nama="Sawah Kidul"><div class="th sawah2"></div><div><div class="nm">Sawah Kidul</div><div class="flex g8 mt8"><span class="chip g">Ciherang</span></div><div class="small muted mt8">Hari ke-12</div></div><button class="buang" aria-label="Hapus Sawah Kidul"><span class="ms">delete</span></button></div><div class="lahan" data-foto="sawah" data-nama="Sawah Wetan"><div class="th sawah"></div><div><div class="nm">Sawah Wetan</div><div class="flex g8 mt8"><span class="chip g">Inpari 32</span></div><div class="small muted mt8">Hari ke-60</div></div><button class="buang" aria-label="Hapus Sawah Wetan"><span class="ms">delete</span></button></div></div></div>
+  <button class="g-tambah"><span class="ms">add</span>Tambah lahan</button>
+  <div class="kabar" role="status"><span>Lahan dihapus</span><button>Urungkan</button></div><div class="nav"><div><span class="pill"><span class="ms">home</span></span>Beranda</div><div class="on"><span class="pill"><span class="ms f">map</span></span>Lahan</div><div><div class="cam" aria-label="Periksa daun"><span class="ms">photo_camera</span></div></div><div><span class="pill"><span class="ms">history</span></span>Riwayat</div><div><span class="pill"><span class="ms">person</span></span>Profil</div></div>
+  <div class="lapis" style="z-index:30"><div class="sb"><span>09.14</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div><div class="isi"><div class="appbar"><button class="ib" aria-label="Tutup"><span class="ms">close</span></button><h3>Tambah lahan</h3></div>
+    <div class="body pad"><div class="field"><label>Nama lahan</label><div class="input muted">Contoh: Sawah Lor</div></div><div class="field"><label>Varietas <i>(opsional)</i></label><div class="input muted">Contoh: IR64</div></div></div></div></div>
+  <div class="gesture" style="z-index:31"></div></div>
+<div class="cap"><b>Keluar, menyesuaikan, berubah bentuk</b>Hapus satu lahan: kartunya keluar 150 ms, kartu lain bergeser mengisi ruang. Ketuk "Tambah lahan": tombolnya melebar menjadi form.</div></div>
+<div class="shot"><div class="phone gr" id="g3"><div class="sb"><span>09.14</span><span><span class="ms">signal_cellular_alt</span><span class="ms">battery_5_bar</span></span></div>
+  <div class="appbar" style="padding-left:16px"><h3>Penanganan</h3></div>
+  <div class="body pad"><div class="card"><div class="flex jb ac"><div class="t17">Blas daun</div><button class="tbtn dengar" style="color:var(--tinta)"><span class="ganti"><span><span class="ms">volume_up</span>Dengarkan</span><span><span class="ms">stop_circle</span>Hentikan</span></span></button></div><div class="p17">Kurangi pupuk urea dan jaga jarak tanam agar daun cepat kering.</div></div>
+    <button class="btn p simpan mt16"><span class="ganti"><span>Simpan hasil</span><span><span class="ms">check</span>Tersimpan</span></span></button>
+    <button class="btn wh mt12 buka" style="width:100%">Buka panduan foto</button></div><div class="nav"><button class="on"><span class="pill"><span class="ms">home</span></span>Beranda</button><button><span class="pill"><span class="ms">map</span></span>Lahan</button><div><button class="cam" aria-label="Periksa daun"><span class="ms">photo_camera</span></button></div><button><span class="pill"><span class="ms">history</span></span>Riwayat</button><button><span class="pill"><span class="ms">person</span></span>Profil</button></div>
+  <div class="tirai"></div><div class="sheet"><div class="hd"></div><div style="font-size:22px;font-weight:800">Cara mengambil foto</div><p class="p17 mt12">1. Pilih satu daun.<br>2. Tunjukkan bercaknya.<br>3. Cari cahaya terang dan tahan tangan.</p><button class="btn p mt24" style="width:100%">Mengerti</button></div>
+  <div class="gesture" style="z-index:42"></div></div>
+<div class="cap"><b>Pegas dan perubahan tombol</b>Tekan tombol kamera dan geser lembar panduan ke bawah: geraknya mengikuti jari dan berhenti tanpa memantul. Ketuk Dengarkan, Simpan hasil dan ikon navigasi untuk melihat perubahannya.</div></div>
+</div>
+</section>
+
 <!-- ================= ADMIN ================= -->
 <section class="grp">
-<h2>7 · Mode admin</h2>
+<h2>9 · Mode admin</h2>
 <p>Komponennya sama dengan mode petani. Pembedanya chip hitam "Mode admin" dan latar abu kehijauan.</p>
 <div class="row">
 
@@ -1256,11 +1353,14 @@ section.grp>p{margin:0 0 22px;color:var(--tinta-lembut);font-size:15px}
 <section style="margin-top:56px">
 <h2>Logo, ikon dan kredit</h2>
 <div class="flex g12 wrap" style="gap:24px;align-items:flex-end;margin:12px 0 20px">
-  <div class="cap" style="width:200px"><img src="aset/logo/logo-sipadi.svg" width="96" height="96" alt=""><b>Bulir dalam bingkai pindai (dipakai)</b>Padi dan kamera dalam satu tanda. Tetap terbaca di 20 px.</div>
-  <div class="cap" style="width:200px"><img src="aset/logo/opsi2-bulir-emas.svg" width="96" height="96" alt=""><b>Bulir emas (alternatif)</b>Lebih hangat, tetapi tidak menyiratkan fungsi memeriksa.</div>
-  <div class="cap" style="width:200px"><img src="aset/logo/opsi1-daun-pindai-v2.svg" width="96" height="96" alt=""><b>Daun berbercak (alternatif)</b>Bercerita tentang penyakit, tetapi kurang terasa "padi".</div>
+  <div class="cap" style="width:200px"><img src="aset/logo/logo-sipadi.svg" width="128" height="128" alt=""><b>Ikon aplikasi</b>Malai padi melengkung, tangkainya menyatu ke daun pita. Dipakai di layar HP dan layar Tentang.</div>
+  <div class="cap" style="width:200px"><img src="aset/logo/tanda-sipadi.svg" width="128" height="128" alt=""><b>Tanda tanpa kotak</b>Dipakai di header dan splash.</div>
+  <div class="cap" style="width:200px"><span class="flex ac" style="gap:14px;height:72px"><img src="aset/logo/logo-sipadi.svg" width="72" height="72" alt=""><img src="aset/logo/logo-sipadi.svg" width="48" height="48" alt=""><img src="aset/logo/logo-sipadi.svg" width="30" height="30" alt=""></span><b>Ukuran kecil</b>72, 48 dan 30 dp.</div>
+  <div class="cap" style="width:240px"><img src="aset/logo/tulisan-sipadi.svg" height="84" alt="sipadi"><b>Tulisan logo</b>Huruf digambar sendiri, titik i berupa bulir padi.</div>
+  <div class="cap" style="width:240px"><span style="display:inline-block;background:#14532B;border-radius:16px;padding:6px 14px"><img src="aset/logo/tulisan-sipadi-putih.svg" height="72" alt="sipadi" style="display:block"></span><b>Tulisan logo putih</b>Untuk latar hijau tua.</div>
 </div>
 <ul class="cap" style="max-width:900px;padding-left:18px">
+<li><b style="display:inline">Foto splash</b> · RahmadHimawan Photography, Wikimedia Commons ("Pemandangan terasering di bawah gunung pagi hari"), Bengkulu Utara · CC BY-SA 4.0 · langit diganti, warna diolah</li>
 <li><b style="display:inline">Foto header</b> · Polina Kocheva, Unsplash (unsplash.com/photos/y8AMHJMRdBA), Penebel, Tabanan, Bali · Unsplash License</li>
 <li><b style="display:inline">Foto Sawah Lor</b> · Winston Chen, Unsplash (unsplash.com/photos/k5xKNM10CKE) · Unsplash License</li>
 <li><b style="display:inline">Foto Sawah Kidul</b> · Deepavali Gaind, Unsplash (unsplash.com/photos/gjXJO-hb2U0) · Unsplash License</li>
@@ -1272,7 +1372,66 @@ section.grp>p{margin:0 0 22px;color:var(--tinta-lembut);font-size:15px}
 
 </div>
 <script>
-function replaySplash(){for(const el of [document.getElementById('splash-logo'),document.querySelector('.a-word')]){const c=el.cloneNode(true);el.replaceWith(c)}}
+// splash: main saat terlihat, ulang saat diketuk
+const sp=document.getElementById('splash');
+sp.classList.add('main','tunda');
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){sp.classList.remove('tunda');o.disconnect()}},{threshold:.3}).observe(sp);
+// skeleton: salin layar asli, lalu ubah isinya menjadi balok
+const wadah={S01:'.wcard,.wtile,.lh',S05:'.body>div>*',S12:'.grouplb,.body .pad .flex.g12',S14:'.float,.h-sec+.flex.col>div,.h-sec~.jb',S15:'.body .pad>*,.body.pad>*',S17:'.lahan'};
+document.querySelectorAll('[data-skel]').forEach(t=>{
+  const k=t.dataset.skel,p=document.querySelector('[data-layar="'+k+'"]').cloneNode(true);
+  p.removeAttribute('data-layar');p.classList.add('skel');p.setAttribute('aria-label','Memuat…');
+  p.querySelectorAll(wadah[k]).forEach(w=>{
+    w.classList.add('kilau');
+    w.querySelectorAll('img,.chip,.btn,.tbtn,.ms,.th,.leafphoto,[style*="background"]').forEach(e=>e.parentElement.closest('.blk')||e.classList.add('blk'));
+    const j=document.createTreeWalker(w,NodeFilter.SHOW_TEXT),n=[];while(j.nextNode())n.push(j.currentNode);
+    n.forEach(x=>{if(!x.data.trim()||x.parentElement.closest('.blk'))return;const b=document.createElement('span');b.className='blk';x.replaceWith(b);b.append(x)});
+  });
+  if(k==='S05')p.querySelector('.bar').innerHTML='<div class="btn p dis" style="flex:1">Memeriksa daun…</div>';
+  t.replaceWith(p);
+});
+// contoh gerak
+{const q=(a,b)=>a.querySelector(b),G=document.getElementById('gerak'),cb=document.getElementById('diam'),hp=matchMedia('(prefers-reduced-motion:reduce)');
+const diam=()=>cb.checked;cb.checked=hp.matches;const setel=()=>G.classList.toggle('diam',cb.checked);cb.onchange=setel;setel();
+const MASUK='cubic-bezier(.05,.7,.1,1)',KELUAR='cubic-bezier(.3,0,.8,.15)';
+const gerak=(e,k,ms,easing=MASUK,delay=0)=>e.animate(k,{duration:diam()?1:ms,easing,delay:diam()?0:delay,fill:'both'}).finished;
+const pudar=(e,a,b,ms,delay=0)=>e.animate({opacity:[a,b]},{duration:diam()?100:ms,delay:diam()?0:delay,fill:'both'}).finished;
+// pegas dengan redaman kritis: tidak pernah memantul
+const pegas=(o,ke,set,v=0,w=24)=>{cancelAnimationFrame(o.r);if(diam()){o.x=ke;set(ke);return}
+  const d=o.x-ke,t0=performance.now();const f=n=>{const t=(n-t0)/1000,x=(d+(v+w*d)*t)*Math.exp(-w*t);o.x=ke+x;set(o.x);if(t<.6)o.r=requestAnimationFrame(f);else{o.x=ke;set(ke)}};o.r=requestAnimationFrame(f)};
+const kotak=(e,p)=>{const a=e.getBoundingClientRect(),b=p.getBoundingClientRect();return{left:a.left-b.left-p.clientLeft,top:a.top-b.top-p.clientTop,width:a.width,height:a.height}};
+const px=(r,b)=>({left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:b+'px'});
+// 1. foto berpindah
+{const p=document.getElementById('g1'),d=q(p,'.lapis'),f=q(p,'.terbang'),besar=q(d,'.body>div');let th,sibuk;
+ p.querySelectorAll('.lahan').forEach(k=>k.onclick=async()=>{if(sibuk)return;sibuk=1;th=q(k,'.th');q(d,'h3').textContent=k.dataset.nama;f.className='terbang '+k.dataset.foto;
+  f.style.visibility=d.style.visibility='visible';th.style.visibility='hidden';pudar(d,0,1,200);pudar(q(d,'.isi'),0,1,300,100);
+  await gerak(f,[px(kotak(th,p),10),px(kotak(besar,p),16)],400);sibuk=0;q(d,'button').focus({preventScroll:true})});
+ q(d,'button').onclick=async()=>{if(sibuk)return;sibuk=1;pudar(d,1,0,150);await gerak(f,[px(kotak(besar,p),16),px(kotak(th,p),10)],300);
+  f.style.visibility=d.style.visibility='hidden';th.style.visibility='';sibuk=0;th.closest('button').focus({preventScroll:true})}}
+// 2. keluar, tata letak, tombol menjadi form
+{const p=document.getElementById('g2'),l=q(p,'.daftar'),s=q(p,'.kabar'),t=q(p,'.g-tambah'),d=q(p,'.lapis');let batal,sibuk;
+ const geser=ubah=>{const a=[...l.children],y=new Map(a.map(e=>[e,e.getBoundingClientRect().top]));ubah();[...l.children].forEach(e=>{if(!y.has(e))return;const b=y.get(e)-e.getBoundingClientRect().top;if(b)gerak(e,{transform:[`translateY(${b}px)`,'none']},300)})};
+ const tutup=()=>{if(s.style.visibility==='visible'){t.style.transform='';pudar(s,1,0,150).then(()=>s.style.visibility='hidden')}};let jam;
+ l.onclick=async e=>{const b=e.target.closest('.buang');if(!b||sibuk)return;sibuk=1;const k=b.closest('.lahan'),n=k.nextElementSibling;pudar(k,1,0,150);await gerak(k,{transform:['none','translateX(24px)']},150,KELUAR);
+  geser(()=>k.remove());sibuk=0;batal=()=>{geser(()=>l.insertBefore(k,n&&n.parentNode===l?n:null));k.getAnimations().forEach(a=>a.cancel());pudar(k,0,1,200)};
+  s.style.visibility='visible';t.style.transform='translateY(-56px)';pudar(s,0,1,200);gerak(s,{transform:['translateY(16px)','none']},300);clearTimeout(jam);jam=setTimeout(tutup,6000)};
+ q(s,'button').onclick=()=>{if(batal){batal();batal=null;clearTimeout(jam);tutup()}};
+ const c=()=>{const r=kotak(t,p);return`inset(${r.top}px ${p.clientWidth-r.left-r.width}px ${p.clientHeight-r.top-r.height}px ${r.left}px round 16px)`};
+ t.onclick=()=>{if(sibuk)return;d.style.visibility='visible';if(diam())pudar(d,0,1,100);else d.getAnimations().forEach(a=>a.cancel());gerak(d,{clipPath:[c(),'inset(0px 0px 0px 0px round 0px)'],backgroundColor:['#E3F1DF','#fff']},300);pudar(q(d,'.isi'),0,1,200,100);q(d,'button').focus({preventScroll:true})};
+ q(d,'button').onclick=async()=>{sibuk=1;pudar(q(d,'.isi'),1,0,100);await gerak(d,{clipPath:['inset(0px 0px 0px 0px round 0px)',c()],backgroundColor:['#fff','#E3F1DF']},200);d.style.visibility='hidden';sibuk=0;t.focus({preventScroll:true})}}
+// 3. pegas dan tombol
+{const p=document.getElementById('g3'),k=q(p,'.cam'),s=q(p,'.sheet'),t=q(p,'.tirai');
+ p.querySelectorAll('.dengar,.simpan').forEach(b=>{const l=b.querySelectorAll('.ganti>span'),a=()=>l.forEach((e,i)=>e.setAttribute('aria-hidden',b.classList.contains('on')!==!!i));a();b.onclick=()=>{b.classList.toggle('on');a()}});
+ p.querySelectorAll('.nav>button').forEach(b=>b.onclick=()=>{q(p,'.nav>.on').classList.remove('on');b.classList.add('on')});
+ const c={x:1},sc=x=>k.style.transform=`scale(${x})`;k.onpointerdown=()=>pegas(c,.88,sc,0,38);k.onpointerup=k.onpointerleave=k.onpointercancel=()=>pegas(c,1,sc);
+ const o={x:0},H=()=>s.offsetHeight,ss=x=>{s.style.transform=`translateY(${Math.max(0,x)}px)`;t.style.opacity=1-Math.max(0,x)/H();s.style.visibility=x>=H()-1?'hidden':'visible'};
+ const lepas=v=>{t.style.pointerEvents='none';pegas(o,H(),ss,v)},naik=v=>{t.style.pointerEvents='auto';pegas(o,0,ss,v)};
+ q(p,'.buka').onclick=()=>{o.x=H();naik(0)};t.onclick=q(s,'button').onclick=()=>lepas(0);
+ let y0,x0,j=[];s.onpointerdown=e=>{if(e.target.closest('button'))return;cancelAnimationFrame(o.r);s.setPointerCapture(e.pointerId);y0=e.clientY;x0=o.x;j=[[e.timeStamp,y0]]};
+ s.onpointermove=e=>{if(y0==null)return;o.x=Math.max(0,x0+e.clientY-y0);ss(o.x);j.push([e.timeStamp,e.clientY]);j=j.slice(-5)};
+ s.onpointerup=s.onpointercancel=()=>{if(y0==null)return;y0=null;const a=j[0],b=j[j.length-1],v=b[0]>a[0]?(b[1]-a[1])/(b[0]-a[0])*1000:0;(v>500||(o.x>H()*.4&&v>-300))?lepas(v):naik(v)}}
+}
+sp.addEventListener('click',()=>{sp.classList.remove('main','tunda');void sp.offsetWidth;sp.classList.add('main')});
 </script>
-</body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="kaca" x="0" y="0" width="336" height="56" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feImage href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22336%22%20height%3D%2256%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22x%22%3E%3Cstop%20stop-color%3D%22%23000%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f00%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id%3D%22y%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23000%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230f0%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%22336%22%20height%3D%2256%22%20fill%3D%22%23000%22/%3E%3Crect%20width%3D%22336%22%20height%3D%2256%22%20rx%3D%2228%22%20fill%3D%22url%28%23x%29%22/%3E%3Crect%20width%3D%22336%22%20height%3D%2256%22%20rx%3D%2228%22%20fill%3D%22url%28%23y%29%22%20style%3D%22mix-blend-mode%3Ascreen%22/%3E%3Crect%20x%3D%2213%22%20y%3D%2211%22%20width%3D%22310%22%20height%3D%2234%22%20rx%3D%2217%22%20fill%3D%22%23808000%22%20style%3D%22filter%3Ablur%287px%29%22/%3E%3C/svg%3E" width="336" height="56" result="peta"/><feDisplacementMap in="SourceGraphic" in2="peta" scale="26" xChannelSelector="R" yChannelSelector="G"/></filter></svg></body>
 </html>

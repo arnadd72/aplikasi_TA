@@ -32,7 +32,7 @@ SIPADI memeriksa daun sepenuhnya offline di HP petani. Panduannya dikelola kelom
 ## Operating Context
 
 - Pemeriksaan dilakukan di sawah. Sinyal bisa putus kapan saja.
-- Data petani disimpan di SQLite: profil, lahan, pemeriksaan, rangkaian pemantauan, catatan, dan pengingat.
+- Data petani disimpan di SQLite: profil, lahan, pemeriksaan, panduan lokal, dan cache cuaca.
 - Panduan disinkronkan otomatis dari Firestore setiap kali koneksi pulih.
 - Cadangan berupa ZIP manual tanpa akun.
 - Pengujian dan evaluasi: black-box BB01–BB10, unit UT01–UT03, integrasi IT01–IT02, pengukuran K01–K02, dan SUS dengan 20–30 petani.
@@ -42,9 +42,9 @@ SIPADI memeriksa daun sepenuhnya offline di HP petani. Panduannya dikelola kelom
 - **Model tetap**, tanpa OOD, model kedua, atau pelatihan ulang. Empat kelas: indeks 0 Bercak cokelat, 1 Blas daun, 2 Hawar Daun, 3 Daun sehat. Kandidat ambang skor maksimum 0,73588014.
 - **Foto di luar padi bisa lolos.** Contoh: foto bunga mendapat skor 99,82% sebagai Blas daun. Aplikasi tidak boleh mengklaim memverifikasi spesies tanaman. Hasil disajikan sebagai prediksi pada foto.
 - **Alur pemeriksaan:** pratinjau dengan konfirmasi "Ya, periksa daun padi ini". Hasil disimpan hanya setelah petani memilih "Simpan hasil". Skor di bawah ambang tidak menghasilkan rekomendasi, riwayat, maupun statistik.
-- **Fitur petani:** lahan, pemantauan (daftar centang, catatan, pengingat lokal, timeline, periksa ulang), riwayat dan PDF, statistik, ensiklopedia empat kondisi, TTS, ukuran teks, cuaca WeatherAPI, cadangan dan pemulihan ZIP, serta sinkronisasi panduan otomatis.
+- **Fitur petani:** lahan, riwayat dan PDF, ensiklopedia empat kondisi, TTS, ukuran teks, cuaca WeatherAPI, cadangan dan pemulihan ZIP, serta sinkronisasi panduan otomatis.
 - **Fitur admin:** login Firebase, dasbor empat kondisi, editor dengan paling banyak 3 gambar per kondisi, draf, publikasi, riwayat versi, pemulihan versi, dan log aktivitas.
-- **Istilah tetap:** "Hawar Daun" (bukan "hawar daun bakteri"), "Skor model", "Pemantauan", "Periksa ulang", "Rangkaian".
+- **Istilah tetap:** "Hawar Daun" (bukan "hawar daun bakteri"), "Skor model".
 - **Belum diputuskan:** tema gelap, ukuran maksimum gambar admin, dan kebijakan penyimpanan versi.
 
 ## Brand Commitments
