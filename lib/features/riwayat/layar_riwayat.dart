@@ -16,6 +16,7 @@ import '../deteksi/pemeriksaan.dart';
 import '../lahan/lahan.dart';
 import '../lahan/pilih_lahan.dart';
 import 'baris_riwayat.dart';
+import 'ekspor_pdf.dart';
 
 enum _Rentang {
   hariIni('Hari ini', 1),
@@ -28,7 +29,7 @@ enum _Rentang {
   final int hari;
 }
 
-/// S12 Riwayat. Ekspor PDF menyusul terpisah.
+/// S12 Riwayat.
 class LayarRiwayat extends ConsumerStatefulWidget {
   const LayarRiwayat({super.key});
 
@@ -82,7 +83,8 @@ class _LayarRiwayatState extends ConsumerState<LayarRiwayat> {
   Widget build(BuildContext context) {
     final riwayat = ref.watch(riwayatProvider);
     final lahan = ref.watch(lahanProvider).value ?? const [];
-    final adaIsi = _sisa(riwayat.value ?? const []).isNotEmpty;
+    final tersimpan = riwayat.value ?? const <Pemeriksaan>[];
+    final tampil = tersimpan.where(_penyaring(lahan)).toList();
     return PopScope(
       canPop: _cari == null,
       onPopInvokedWithResult: (didPop, _) {
@@ -90,7 +92,9 @@ class _LayarRiwayatState extends ConsumerState<LayarRiwayat> {
       },
       child: Scaffold(
         key: const Key('layar-riwayat'),
-        appBar: _cari == null ? _bilahJudul(adaIsi) : _bilahCari(),
+        appBar: _cari == null
+            ? _bilahJudul(_sisa(tersimpan).isNotEmpty, tampil, lahan)
+            : _bilahCari(),
         body: switch (riwayat) {
           AsyncValue(:final value?) => _isi(value, lahan),
           AsyncValue(isLoading: true) => _denganSaringan(const _Kerangka(), lahan),
@@ -107,7 +111,15 @@ class _LayarRiwayatState extends ConsumerState<LayarRiwayat> {
     );
   }
 
-  AppBar _bilahJudul(bool adaIsi) => AppBar(
+  Future<void> _ekspor(List<Pemeriksaan> hasil, List<Lahan> lahan) => eksporPdf(
+        context,
+        ref,
+        hasil: hasil,
+        namaLahan: {for (final l in lahan) l.id: l.nama},
+        saringan: [?_rentang?.label, ?_kondisi?.nama, ?_namaSaringanLahan(lahan)],
+      );
+
+  AppBar _bilahJudul(bool adaIsi, List<Pemeriksaan> tampil, List<Lahan> lahan) => AppBar(
         title: const Text('Riwayat'),
         actions: [
           if (adaIsi)
@@ -115,6 +127,13 @@ class _LayarRiwayatState extends ConsumerState<LayarRiwayat> {
               onPressed: () => setState(() => _cari = ''),
               tooltip: 'Cari',
               icon: const Icon(Ikon.search),
+            ),
+          // Yang diekspor sama dengan yang terlihat.
+          if (tampil.isNotEmpty)
+            IconButton(
+              onPressed: () => _ekspor(tampil, lahan),
+              tooltip: 'Ekspor PDF',
+              icon: const Icon(Ikon.pictureAsPdf),
             ),
           const SizedBox(width: 4),
         ],
@@ -150,6 +169,25 @@ class _LayarRiwayatState extends ConsumerState<LayarRiwayat> {
   Iterable<Pemeriksaan> _sisa(List<Pemeriksaan> semua) =>
       semua.where((p) => !_dihapus.containsKey(p.id));
 
+  /// True untuk hasil yang cocok dengan pencarian dan semua saringan.
+  bool Function(Pemeriksaan) _penyaring(List<Lahan> lahan) {
+    final kini = ref.watch(jamProvider)();
+    final namaLahan = {for (final l in lahan) l.id: l.nama};
+    final kata = (_cari ?? '').toLowerCase().split(' ').where((k) => k.isNotEmpty);
+    return (p) {
+      if (_dihapus.containsKey(p.id)) return false;
+      if (_kondisi != null && p.kelas != _kondisi) return false;
+      if (_rentang != null && hariKe(p.waktu, kini) > _rentang!.hari) return false;
+      final nama = namaLahan[p.lahanId];
+      if (_lahanAktif(lahan) case final id?) {
+        if (id == tanpaLahan ? nama != null : p.lahanId != id) return false;
+      }
+      final isi = '${nama ?? 'Tanpa lahan'} ${p.kelas.nama} ${formatTanggal(p.waktu)}'
+          .toLowerCase();
+      return kata.every(isi.contains);
+    };
+  }
+
   Widget _isi(List<Pemeriksaan> tersimpan, List<Lahan> lahan) {
     if (_sisa(tersimpan).isEmpty) {
       return PesanKosong(
@@ -164,19 +202,7 @@ class _LayarRiwayatState extends ConsumerState<LayarRiwayat> {
     }
     final kini = ref.watch(jamProvider)();
     final namaLahan = {for (final l in lahan) l.id: l.nama};
-    final kata = (_cari ?? '').toLowerCase().split(' ').where((k) => k.isNotEmpty);
-    bool tampil(Pemeriksaan p) {
-      if (_dihapus.containsKey(p.id)) return false;
-      if (_kondisi != null && p.kelas != _kondisi) return false;
-      if (_rentang != null && hariKe(p.waktu, kini) > _rentang!.hari) return false;
-      final nama = namaLahan[p.lahanId];
-      if (_lahanAktif(lahan) case final id?) {
-        if (id == tanpaLahan ? nama != null : p.lahanId != id) return false;
-      }
-      final isi = '${nama ?? 'Tanpa lahan'} ${p.kelas.nama} ${formatTanggal(p.waktu)}'
-          .toLowerCase();
-      return kata.every(isi.contains);
-    }
+    final tampil = _penyaring(lahan);
 
     // Baris yang baru dihapus ikut digambar supaya menutupnya terlihat.
     final semua = [
@@ -185,7 +211,7 @@ class _LayarRiwayatState extends ConsumerState<LayarRiwayat> {
     ]..sort((a, b) => b.waktu.compareTo(a.waktu));
     if (!semua.any(tampil)) {
       return _denganSaringan(
-        kata.isEmpty
+        (_cari ?? '').trim().isEmpty
             ? PesanKosong(
                 judul: 'Tidak ada hasil untuk saringan ini',
                 tombol:
@@ -233,8 +259,12 @@ class _LayarRiwayatState extends ConsumerState<LayarRiwayat> {
   String? _lahanAktif(List<Lahan> lahan) =>
       _lahan == tanpaLahan || lahan.any((l) => l.id == _lahan) ? _lahan : null;
 
+  String? _namaSaringanLahan(List<Lahan> lahan) => switch (_lahanAktif(lahan)) {
+        null => null,
+        final id => lahan.where((l) => l.id == id).firstOrNull?.nama ?? 'Tanpa lahan',
+      };
+
   Widget _denganSaringan(Widget isi, List<Lahan> lahan) {
-    final idLahan = _lahanAktif(lahan);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -258,9 +288,7 @@ class _LayarRiwayatState extends ConsumerState<LayarRiwayat> {
               if (lahan.isNotEmpty)
                 _Saringan(
                   label: 'Lahan',
-                  terpilih: idLahan == null
-                      ? null
-                      : lahan.where((l) => l.id == idLahan).firstOrNull?.nama ?? 'Tanpa lahan',
+                  terpilih: _namaSaringanLahan(lahan),
                   pilih: () => _pilihLahan(lahan),
                   hapus: () => setState(() => _lahan = null),
                 ),

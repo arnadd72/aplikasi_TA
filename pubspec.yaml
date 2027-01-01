@@ -43,6 +43,8 @@ dependencies:
   flutter_tts: ^4.2.5
   geolocator: ^14.0.1
   go_router: ^17.5.0
+  # Hanya dipakai pdf. 4.11.0 memerlukan archive yang belum didukung pdf 3.12.
+  image: '>=4.0.0 <4.11.0'
   image_picker: ^1.2.4
   path: ^1.9.1
   pdf: ^3.12.0
