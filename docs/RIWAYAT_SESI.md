@@ -167,7 +167,17 @@ Keempat cabang di atas sudah digabung ke `main` dan di-push (`2e3786f`) atas per
 - **Figma:** kuota MCP paket gratis masih habis per 1 Januari 2027. Seluruh layar sudah disiapkan dalam empat berkas di `D:\TUGAS AKHIR\desain_figma`, tinggal dikirim.
 - **Belum dicek:** masuk admin, aturan Firestore, unggah Drive dan pembaruan panduan dengan server sungguhan, cuaca sungguhan, GPS, daun asli lewat kamera pada build rilis, dan HP dengan RAM 2 GB.
 
+## Sesi 2 Januari 2027: server hidup, desain di Figma, pengujian menyeluruh
+
+- **Server sungguhan hidup:** Firestore di Jakarta dengan aturan akses, perantara Cloudflare untuk cuaca dan gambar panduan, serta kunci Drive di sisi perantara. Nilainya ada di `konfigurasi.json` yang diabaikan git.
+- **Pengujian menyeluruh** sebelum rilis tercatat di `docs/PENGUJIAN.md`: 431 tes otomatis lulus, 44 dari 47 langkah di HP berhasil. Versi Word dengan tangkapan layar ada di `D:\TUGAS AKHIR\dokumentasi_uji`.
+- **Diperbaiki selama pengujian:** papan ketik yang muncul lagi, nama varietas yang terpotong, dan nama cuaca berbahasa Inggris. Varietas dan umur tanaman kini tampil di hasil pemeriksaan. Admin diperingatkan saat meninggalkan dasbor tanpa keluar.
+- **Figma:** ke-37 layar sudah masuk sebagai satu papan "SIPADI - Desain Lengkap (37 layar)" (node `31:2`) di bawah wireframe, pada berkas yang ditunjuk pengguna. Tebal huruf masih perlu dikembalikan dengan `desain_figma/perbaiki_tebal_huruf.js` saat kuota MCP tersedia.
+- **Belum diuji:** masuk admin dan penerbitan dengan akun sungguhan, aturan Firestore untuk akun yang masuk, pemasangan pertama di HP, dan APK dengan kunci rilis.
+
 ## Langkah berikutnya
+
+**Per 2 Januari 2027, menunggu pengguna:** mengganti sandi admin, mencoba masuk admin dan menerbitkan satu foto, membuat kunci rilis menurut `docs/RILIS.md` bagian 1 beserta OAuth client untuk SHA-1-nya, mengisi kontak di `docs/KEBIJAKAN_PRIVASI.md`, dan meminta penyuluh membaca keempat panduan. Daftar di bawah ini berasal dari sesi sebelumnya; Firebase, cuaca dan kunci Drive sudah selesai.
 
 **Menunggu pengguna:**
 - `firebase login --reauth`, untuk mode admin dan pembaruan panduan;
