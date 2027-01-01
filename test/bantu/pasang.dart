@@ -8,12 +8,17 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:padi_scan/app/app.dart';
 import 'package:padi_scan/app/rute.dart';
 import 'package:padi_scan/core/jaringan/jaringan.dart';
+import 'package:padi_scan/core/pengaturan/pengaturan.dart';
+import 'package:padi_scan/features/cuaca/layanan_cuaca.dart';
+import 'package:padi_scan/features/cuaca/status_cuaca.dart';
 import 'package:padi_scan/features/deteksi/kamera.dart';
 import 'package:padi_scan/features/deteksi/kelas_daun.dart';
 import 'package:padi_scan/features/deteksi/pemeriksaan.dart';
 import 'package:padi_scan/features/lahan/lahan.dart';
 import 'package:padi_scan/features/panduan/panduan.dart';
 import 'package:padi_scan/features/profil/profil.dart';
+
+import 'cuaca.dart';
 
 /// Repositori profil di memori untuk tes widget.
 class ProfilMemori implements ProfilRepository {
@@ -207,6 +212,8 @@ Future<void> pasangAplikasi(
   LahanRepository? lahan,
   KameraPalsu? kamera,
   SumberFotoPalsu? sumberFoto,
+  PengaturanMemori? pengaturan,
+  LayananCuacaPalsu? cuaca,
   List<Override> overrides = const [],
   String lokasiAwal = Rute.beranda,
   double atasStatus = 24,
@@ -229,6 +236,9 @@ Future<void> pasangAplikasi(
       lahanRepositoryProvider.overrideWithValue(lahan ?? LahanMemori()),
       bukaKameraProvider.overrideWithValue((kamera ?? KameraPalsu()).buka),
       sumberFotoProvider.overrideWithValue(sumberFoto ?? SumberFotoPalsu()),
+      pengaturanRepositoryProvider.overrideWithValue(pengaturan ?? PengaturanMemori()),
+      simpananCuacaProvider.overrideWithValue(SimpananCuacaMemori()),
+      layananCuacaProvider.overrideWithValue(cuaca ?? LayananCuacaPalsu()),
       offlineProvider.overrideWith((_) => Stream.value(offline)),
       ...overrides,
     ],

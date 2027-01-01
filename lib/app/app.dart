@@ -3,7 +3,9 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../core/jaringan/jaringan.dart';
 import '../core/tema/tema.dart';
+import '../features/cuaca/status_cuaca.dart';
 import '../features/deteksi/kamera.dart';
 import '../features/profil/profil.dart';
 import 'rute.dart';
@@ -19,13 +21,18 @@ class SipadiApp extends ConsumerStatefulWidget {
 
 class _SipadiAppState extends ConsumerState<SipadiApp> {
   // Router dibuat sekali agar status tab tidak hilang saat app dibangun ulang.
+  late final AppLifecycleListener _siklus;
   late final GoRouter _router = buatRouter(lokasiAwal: widget.lokasiAwal);
 
   @override
   void initState() {
     super.initState();
     _bukaFotoTertinggal();
+    _siklus = AppLifecycleListener(onResume: _segarkan);
   }
+
+  /// Saat aplikasi aktif lagi atau internet pulih (PRD bagian 5).
+  void _segarkan() => ref.read(cuacaProvider.notifier).segarkan();
 
   Future<void> _bukaFotoTertinggal() async {
     final foto = await ref.read(sumberFotoProvider).fotoTertinggal();
@@ -34,12 +41,16 @@ class _SipadiAppState extends ConsumerState<SipadiApp> {
 
   @override
   void dispose() {
+    _siklus.dispose();
     _router.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    ref.listen(offlineProvider, (lama, baru) {
+      if (lama?.value == true && baru.value == false) _segarkan();
+    });
     final ukuran = ref.watch(profilProvider).value?.ukuranTeks ?? UkuranTeks.normal;
     return MaterialApp.router(
       title: 'SIPADI',

@@ -1,0 +1,9 @@
+name = "sipadi-cuaca"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# 30 permintaan per menit untuk tiap alamat IP.
+[[ratelimits]]
+name = "PEMBATAS"
+namespace_id = "1001"
+simple = { limit = 30, period = 60 }

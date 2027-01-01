@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -10,6 +9,7 @@ import '../../core/format/format.dart';
 import '../../core/jaringan/jaringan.dart';
 import '../../core/tema/ikon.dart';
 import '../../core/tema/tema.dart';
+import '../../core/widget/kilau.dart';
 import '../lahan/kartu_lahan.dart';
 import '../lahan/lahan.dart';
 import '../profil/profil.dart';
@@ -30,7 +30,7 @@ class LayarBeranda extends ConsumerWidget {
     final mq = MediaQuery.of(context);
     final geser = math.max(0.0, mq.padding.top - 24);
     final cuaca = ref.watch(cuacaBerandaProvider);
-    final adaTile = cuaca is CuacaTersedia;
+    final adaTile = cuaca is CuacaTersedia || cuaca is CuacaMemuat;
     final tileBertumpuk = mq.textScaler.scale(1) > 1.3;
     final sekarang = ref.watch(jamProvider)();
     final profil = ref.watch(profilProvider).value ?? const Profil();
@@ -92,7 +92,8 @@ class LayarBeranda extends ConsumerWidget {
                   _Tile(c: c, bertumpuk: tileBertumpuk),
                   const SizedBox(height: 6),
                 ] else
-                  const SizedBox(height: 14),
+                  // Selama memuat, tempat dua tile tetap disediakan.
+                  SizedBox(height: cuaca is CuacaMemuat ? 102 : 14),
               ],
             ),
           ),
@@ -279,7 +280,15 @@ class _DaftarLahan extends ConsumerWidget {
                     ],
                   ],
                 ),
-          loading: () => const _SkeletonTertunda(),
+          loading: () => Tertunda(
+            tinggi: 212,
+            anak: Semantics(
+              label: 'Memuat lahan',
+              child: const Column(
+                children: [SkeletonLahan(), SizedBox(height: 12), SkeletonLahan()],
+              ),
+            ),
+          ),
           error: (_, _) => Container(
             padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
             decoration: BoxDecoration(
@@ -302,43 +311,6 @@ class _DaftarLahan extends ConsumerWidget {
       layoutBuilder: (kini, lama) =>
           Stack(alignment: Alignment.topCenter, children: [...lama, ?kini]),
       child: isi,
-    );
-  }
-}
-
-/// Skeleton kartu lahan, hanya bila pemuatan lebih dari 300 ms (desain bagian 4).
-class _SkeletonTertunda extends StatefulWidget {
-  const _SkeletonTertunda();
-
-  @override
-  State<_SkeletonTertunda> createState() => _SkeletonTertundaState();
-}
-
-class _SkeletonTertundaState extends State<_SkeletonTertunda> {
-  bool _tampil = false;
-  late final Timer _timer =
-      Timer(const Duration(milliseconds: 300), () => setState(() => _tampil = true));
-
-  @override
-  void initState() {
-    super.initState();
-    _timer;
-  }
-
-  @override
-  void dispose() {
-    _timer.cancel();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    if (!_tampil) return const SizedBox(height: 212);
-    return Semantics(
-      label: 'Memuat lahan',
-      child: const Column(
-        children: [SkeletonLahan(), SizedBox(height: 12), SkeletonLahan()],
-      ),
     );
   }
 }

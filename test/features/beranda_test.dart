@@ -170,7 +170,7 @@ void main() {
     await pasangAplikasi(t, overrides: isi());
     await t.tap(find.byKey(const Key('menu-cuaca')));
     await t.pumpAndSettle();
-    expect(find.text('Cuaca'), findsOneWidget);
+    expect(find.byKey(const Key('layar-cuaca')), findsOneWidget);
     expect(find.byKey(const Key('layar-beranda')), findsNothing);
   });
 
@@ -185,7 +185,7 @@ void main() {
     await pasangAplikasi(t, overrides: isi());
     await t.tap(find.text('27°C'));
     await t.pumpAndSettle();
-    expect(find.text('Cuaca'), findsOneWidget);
+    expect(find.byKey(const Key('layar-cuaca')), findsOneWidget);
   });
 
   testWidgets('status bar 40: semua bergeser 16', (t) async {

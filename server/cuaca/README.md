@@ -1,0 +1,37 @@
+# Perantara cuaca
+
+Aplikasi SIPADI tidak memuat kunci WeatherAPI. Aplikasi bertanya ke perantara ini, lalu perantara bertanya ke WeatherAPI. Semuanya bisa memakai paket gratis.
+
+## Memasang
+
+1. Buat akun di https://www.weatherapi.com lalu salin kuncinya (API Key).
+2. Buat akun di https://dash.cloudflare.com.
+3. Jalankan dari folder ini:
+
+   ```
+   npx wrangler login
+   npx wrangler secret put WEATHERAPI_KEY
+   npx wrangler deploy
+   ```
+
+   Tempel kunci WeatherAPI saat perintah kedua memintanya. Jangan menulisnya di berkas.
+4. Perintah terakhir menampilkan alamat seperti `https://sipadi-cuaca.NAMA.workers.dev`. Pakai alamat itu saat membangun aplikasi:
+
+   ```
+   flutter build apk --release --dart-define=SIPADI_CUACA=https://sipadi-cuaca.NAMA.workers.dev
+   ```
+
+Tanpa alamat itu aplikasi tetap berjalan, tetapi cuaca selalu tampil "belum tersedia".
+
+## Alamat yang dilayani
+
+| Alamat | Isi |
+|---|---|
+| `/cuaca?lat=-7.46&lon=109.29` | Kondisi kini dan prakiraan tiga hari. Disimpan 10 menit di Cloudflare. |
+| `/wilayah?cari=sokaraja` | Nama tempat di Indonesia yang cocok. |
+
+## Menguji
+
+```
+node --test server/cuaca/worker.test.mjs
+```

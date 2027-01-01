@@ -5,6 +5,7 @@ import '../../app/rute.dart';
 import '../../core/format/format.dart';
 import '../../core/tema/ikon.dart';
 import '../../core/tema/tema.dart';
+import '../../core/widget/kilau.dart';
 import 'data_beranda.dart';
 
 const _radiusCuaca = BorderRadius.all(Radius.circular(14));
@@ -160,6 +161,26 @@ class KartuCuaca extends StatelessWidget {
                 ),
               ),
             ],
+          ),
+        ),
+      CuacaMemuat() => Tertunda(
+          tinggi: tinggiKartuCuaca(cuaca),
+          anak: Semantics(
+            label: 'Memuat cuaca',
+            child: Kilau(
+              radius: 14,
+              child: _Wadah(
+                tinggi: tinggiKartuCuaca(cuaca),
+                anak: const Padding(
+                  padding: EdgeInsets.fromLTRB(14, 12, 14, 6),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: 12,
+                    children: [Balok(120, 26), Balok(150, 24), Balok(180, 22)],
+                  ),
+                ),
+              ),
+            ),
           ),
         ),
       CuacaTanpaLokasi() => _Wadah(

@@ -8,7 +8,11 @@ import 'package:path/path.dart' show dirname, join;
 import 'app/app.dart';
 import 'app/layar_gagal_mulai.dart';
 import 'app/rute.dart';
+import 'core/berkas/sisa_cache.dart';
 import 'core/db/basis_data.dart';
+import 'core/pengaturan/pengaturan.dart';
+import 'features/cuaca/cuaca.dart';
+import 'features/cuaca/status_cuaca.dart';
 import 'features/deteksi/pemeriksaan.dart';
 import 'features/lahan/lahan.dart';
 import 'features/panduan/panduan.dart';
@@ -35,6 +39,8 @@ typedef DataLokal = ({
   PanduanRepository panduan,
   PemeriksaanRepository pemeriksaan,
   LahanRepository lahan,
+  PengaturanRepository pengaturan,
+  SimpananCuaca cuaca,
 });
 
 /// Membuka data lokal selagi [LayarPembuka] tampil.
@@ -52,6 +58,8 @@ Future<Widget> siapkanAplikasi({
         panduanRepositoryProvider.overrideWithValue(data.panduan),
         pemeriksaanRepositoryProvider.overrideWithValue(data.pemeriksaan),
         lahanRepositoryProvider.overrideWithValue(data.lahan),
+        pengaturanRepositoryProvider.overrideWithValue(data.pengaturan),
+        simpananCuacaProvider.overrideWithValue(data.cuaca),
       ],
       child: SipadiApp(
         lokasiAwal: profil.sudahSambutan ? Rute.beranda : Rute.sambutan,
@@ -66,10 +74,14 @@ Future<Widget> siapkanAplikasi({
 Future<DataLokal> _bukaDataSqlite() async {
   final db = await bukaBasisData(panduanAwal: await rootBundle.loadString(asetPanduan));
   final foto = Directory(join(dirname(db.path), 'foto'));
+  // Di Android letaknya selalu di samping folder basis data.
+  bersihkanCache(Directory(join(dirname(dirname(db.path)), 'cache'))).ignore();
   return (
     profil: ProfilSqlite(db),
     panduan: PanduanSqlite(db),
     pemeriksaan: PemeriksaanSqlite(db, foto),
     lahan: LahanSqlite(db, foto),
+    pengaturan: PengaturanSqlite(db),
+    cuaca: CacheCuaca(db),
   );
 }

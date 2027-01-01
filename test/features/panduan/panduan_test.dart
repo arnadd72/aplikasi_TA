@@ -10,6 +10,12 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 final panduanAwal = File(asetPanduan).readAsStringSync();
 
+/// Mengembalikan basis data ke bentuk sebelum skema 6.
+Future<void> buangSkema6(Database db) async {
+  await db.execute('DROP TABLE cache_cuaca');
+  await db.execute('DROP TABLE pengaturan');
+}
+
 void main() {
   setUpAll(sqfliteFfiInit);
   late Directory folder;
@@ -53,6 +59,7 @@ void main() {
     await lama.execute('ALTER TABLE profil DROP COLUMN ukuran_teks');
     await lama.execute('ALTER TABLE profil DROP COLUMN avatar');
     await lama.execute('DROP TABLE lahan');
+    await buangSkema6(lama);
     await lama.setVersion(2);
     await lama.close();
     final db = await buka(panduanAwal);
@@ -68,6 +75,7 @@ void main() {
     await lama.update('profil', {'nama': 'Sari', 'ukuran_teks': 'besar'});
     await lama.execute('ALTER TABLE profil DROP COLUMN avatar');
     await lama.execute('DROP TABLE lahan');
+    await buangSkema6(lama);
     await lama.setVersion(3);
     await lama.close();
     final db = await buka(panduanAwal);
@@ -93,12 +101,26 @@ void main() {
       'skor': .9, 'model_id': 'm', 'waktu_ms': 1,
     });
     await lama.execute('DROP TABLE lahan');
+    await buangSkema6(lama);
     await lama.setVersion(4);
     await lama.close();
     final db = await buka(panduanAwal);
     addTearDown(db.close);
     expect(await db.query('lahan'), isEmpty);
     expect((await db.query('pemeriksaan')).single['lahan_id'], isNull);
+  });
+
+  test('pembaruan dari skema 5 menambah cuaca dan pengaturan tanpa menyentuh lahan', () async {
+    final lama = await buka(panduanAwal);
+    await lama.insert('lahan', {'id': 'a', 'nama': 'Sawah Lor'});
+    await buangSkema6(lama);
+    await lama.setVersion(5);
+    await lama.close();
+    final db = await buka(panduanAwal);
+    addTearDown(db.close);
+    expect((await db.query('lahan')).single['nama'], 'Sawah Lor');
+    expect(await db.query('cache_cuaca'), isEmpty);
+    expect(await db.query('pengaturan'), isEmpty);
   });
 
   test('hanya satu versi aktif per kelas', () async {

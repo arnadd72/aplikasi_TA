@@ -19,6 +19,12 @@ String formatHari(DateTime d, DateTime kini) => switch (hariKe(d, kini)) {
       _ => formatTanggal(d),
     };
 
+const _namaHari = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
+
+/// "Hari ini", lalu "Selasa" dan seterusnya.
+String formatNamaHari(DateTime d, DateTime kini) =>
+    hariKe(d, kini) == 1 ? 'Hari ini' : _namaHari[d.weekday - 1];
+
 /// "08.00" (24 jam, titik)
 String formatJam(DateTime d) => '${_dua(d.hour)}.${_dua(d.minute)}';
 

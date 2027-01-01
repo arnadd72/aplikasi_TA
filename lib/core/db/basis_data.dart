@@ -6,7 +6,7 @@ import '../../features/profil/profil.dart' show Avatar, UkuranTeks;
 
 /// Versi skema. Rencana berikutnya menaikkan angka ini dan menambah tabel
 /// lewat `onUpgrade` (PRD bagian 7).
-const int versiSkema = 5;
+const int versiSkema = 6;
 
 /// [panduanAwal] adalah isi aset [asetPanduan], dipakai saat tabelnya dibuat.
 Future<Database> bukaBasisData({
@@ -33,12 +33,14 @@ Future<Database> bukaBasisData({
         await _skema3(db);
         await _skema4(db);
         await _skema5(db);
+        await _skema6(db);
       },
       onUpgrade: (db, lama, _) async {
         if (lama < 2) await _skema2(db, panduanAwal);
         if (lama < 3) await _skema3(db);
         if (lama < 4) await _skema4(db);
         if (lama < 5) await _skema5(db);
+        if (lama < 6) await _skema6(db);
       },
     ),
   );
@@ -65,6 +67,20 @@ Future<void> _skema5(Database db) => db.execute('''
       catatan TEXT,
       foto TEXT
     )''');
+
+/// Cuaca tersimpan dan pengaturan kecil. Kondisi kini dan prakiraan dipisah
+/// karena batas simpannya berbeda (PRD bagian 7).
+Future<void> _skema6(Database db) async {
+  await db.execute('''
+    CREATE TABLE cache_cuaca (
+      lokasi_id TEXT NOT NULL,
+      jenis TEXT NOT NULL CHECK (jenis IN ('kini', 'prakiraan')),
+      isi_json TEXT NOT NULL,
+      diambil_ms INTEGER NOT NULL,
+      PRIMARY KEY (lokasi_id, jenis)
+    )''');
+  await db.execute('CREATE TABLE pengaturan (kunci TEXT PRIMARY KEY, nilai TEXT NOT NULL)');
+}
 
 /// Panduan dan hasil pemeriksaan. `onCreate` dan `onUpgrade` berjalan dalam
 /// transaksi, jadi isi yang gagal dibaca membatalkan semuanya.

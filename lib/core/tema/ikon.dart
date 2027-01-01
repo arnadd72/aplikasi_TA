@@ -40,4 +40,25 @@ abstract final class Ikon {
   static const search = IconData(0xef7a, fontFamily: 'IkonSipadi');
   static const calendarMonth = IconData(0xebcc, fontFamily: 'IkonSipadi');
   static const addAPhoto = IconData(0xe439, fontFamily: 'IkonSipadi');
+  static const myLocation = IconData(0xe55c, fontFamily: 'IkonSipadi');
+  static const volumeUp = IconData(0xe050, fontFamily: 'IkonSipadi');
+  static const stopCircle = IconData(0xef71, fontFamily: 'IkonSipadi');
+  static const pictureAsPdf = IconData(0xe415, fontFamily: 'IkonSipadi');
+  static const refresh = IconData(0xe5d5, fontFamily: 'IkonSipadi');
+  static const lockOpen = IconData(0xe898, fontFamily: 'IkonSipadi');
+  static const visibility = IconData(0xe8f4, fontFamily: 'IkonSipadi');
+  static const visibilityOff = IconData(0xe8f5, fontFamily: 'IkonSipadi');
+  static const logout = IconData(0xe9ba, fontFamily: 'IkonSipadi');
+  static const publish = IconData(0xe255, fontFamily: 'IkonSipadi');
+  static const description = IconData(0xe873, fontFamily: 'IkonSipadi');
+  static const download = IconData(0xf090, fontFamily: 'IkonSipadi');
+  static const warning = IconData(0xf083, fontFamily: 'IkonSipadi');
+  static const lock = IconData(0xe899, fontFamily: 'IkonSipadi');
+  static const mail = IconData(0xe159, fontFamily: 'IkonSipadi');
+  static const sell = IconData(0xf05b, fontFamily: 'IkonSipadi');
+  static const link = IconData(0xe250, fontFamily: 'IkonSipadi');
+  static const verifiedUser = IconData(0xf013, fontFamily: 'IkonSipadi');
+  static const image = IconData(0xe3f4, fontFamily: 'IkonSipadi');
+  static const arrowUpward = IconData(0xe5d8, fontFamily: 'IkonSipadi');
+  static const arrowDownward = IconData(0xe5db, fontFamily: 'IkonSipadi');
 }

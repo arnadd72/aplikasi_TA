@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../tema/tema.dart';
@@ -17,6 +19,39 @@ class Balok extends StatelessWidget {
         decoration: BoxDecoration(
             color: Warna.skeleton, borderRadius: BorderRadius.circular(radius)),
       );
+}
+
+/// Menampilkan [anak] hanya bila pemuatan lebih dari 300 ms (desain bagian 4).
+/// Sebelum itu tempatnya kosong setinggi [tinggi].
+class Tertunda extends StatefulWidget {
+  const Tertunda({super.key, required this.tinggi, required this.anak});
+
+  final double tinggi;
+  final Widget anak;
+
+  @override
+  State<Tertunda> createState() => _TertundaState();
+}
+
+class _TertundaState extends State<Tertunda> {
+  bool _tampil = false;
+  late final Timer _jeda;
+
+  @override
+  void initState() {
+    super.initState();
+    _jeda = Timer(const Duration(milliseconds: 300), () => setState(() => _tampil = true));
+  }
+
+  @override
+  void dispose() {
+    _jeda.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      _tampil ? widget.anak : SizedBox(height: widget.tinggi);
 }
 
 /// Kilau tipis yang menyapu [child] tiap 1,4 detik. Diam bila "Hapus animasi" aktif.

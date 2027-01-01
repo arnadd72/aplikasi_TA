@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/beranda/layar_beranda.dart';
+import '../features/cuaca/layar_cuaca.dart';
 import '../features/deteksi/kelas_daun.dart';
 import '../features/deteksi/layar_hasil.dart';
 import '../features/deteksi/layar_kamera.dart';
@@ -69,7 +70,7 @@ GoRouter buatRouter({required String lokasiAwal}) {
           GoRoute(path: 'hasil', builder: (_, _) => const LayarHasil()),
         ],
       ),
-      _segera(Rute.cuaca, 'Cuaca'),
+      GoRoute(path: Rute.cuaca, builder: (_, _) => const LayarCuaca()),
       GoRoute(
         path: Rute.penyakit,
         builder: (_, _) => const LayarInfoPenyakit(),

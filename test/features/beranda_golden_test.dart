@@ -16,6 +16,7 @@ import 'package:padi_scan/features/lahan/kartu_lahan.dart';
 import 'package:padi_scan/features/lahan/lahan.dart';
 import 'package:padi_scan/features/profil/profil.dart';
 
+import '../bantu/gambar.dart';
 import '../bantu/pasang.dart';
 import 'beranda_test.dart' show isi;
 import 'deteksi/layar_periksa_test.dart' show AlurTetap, dikenali;
@@ -25,16 +26,6 @@ import 'riwayat_test.dart' show contohRiwayat, jamRiwayat;
 /// Pembanding visual dengan bagian "Beranda dan mulai" di mockup. Gambar ditinjau manusia;
 /// perbarui dengan `flutter test --update-goldens` setelah perubahan tampilan.
 void main() {
-  Future<void> muatGambar(WidgetTester t) async {
-    await t.runAsync(() async {
-      for (final e in find.byType(Image).evaluate()) {
-        final w = e.widget as Image;
-        await precacheImage(w.image, e);
-      }
-    });
-    await t.pumpAndSettle();
-  }
-
   // Dimuat sebelum layar dipasang: berkas yang mulai dibaca di waktu tiruan tidak pernah selesai.
   Future<void> muatFoto(WidgetTester t, File foto, {int? lebar}) => t.runAsync(() {
         final selesai = Completer<void>();
