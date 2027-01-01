@@ -346,7 +346,7 @@ Empat ID kelas tetap adalah `blas_daun`, `hawar_daun_bakteri`, `bercak_cokelat` 
 | Jalur dokumen | Isi minimum | Hak akses yang diusulkan |
 |---|---|---|
 | admins/{uid} | active | Pemeriksaan hak melalui aturan Firestore. Pengelola proyek menetapkan admin. Aplikasi tidak bisa memberikan peran kepada dirinya sendiri. |
-| drafts/{kelas} | baseVersion, payload, gambar privat, updatedBy, updatedAt | Hanya admin aktif. Satu draf per kelas untuk lingkup TA. |
+| drafts/{kelas} | versiDasar, payload, updatedBy, updatedAt | Hanya admin aktif. Satu draf per kelas untuk lingkup TA. |
 | published/{kelas} | kelas, versi, publicationId, publishedAt, payload | Petani hanya membaca empat dokumen aktif. Hanya admin dapat menerbitkan. Jangan sertakan email, ID admin atau token. |
 | versions/{publicationId} | salinan konten terbit, kelas, versi, waktu, restoredFrom jika ada | Arsip admin untuk pratinjau dan pemulihan. Buat versi baru setiap kali terbit. |
 | activity/{eventId} | uid, tindakan, kelas, waktu, publicationId bila ada | Admin membaca dan menambah log. Jangan izinkan ubah atau hapus log dari aplikasi. |
@@ -355,15 +355,20 @@ Aturan akses menolak operasi yang tidak dinyatakan. Periksa akun Firebase dan st
 
 ### Format konten
 
+Format ini sama dengan panduan bawaan di `assets/panduan/panduan.json`. HP petani menolak terbitan yang tidak lengkap dan tetap memakai versi sebelumnya.
+
 | Bagian payload | Ketentuan |
 |---|---|
-| nama, deskripsi | Nama mengikuti pemetaan tetap. Admin menyunting uraian singkat dalam bahasa Indonesia. |
-| gejala, penyebab, ciriSehat | Untuk daun sehat gunakan ciri sehat. Untuk penyakit gunakan gejala dan informasi penyebab dengan batasan pada bagian 3.2. |
-| langkah | Daftar berurutan berisi id, judul, instruksi dan referensi. ID tidak berubah ketika admin menggeser urutan. |
-| pencegahan, pengendalianLanjutan | Saran dan kondisi yang memerlukan konsultasi, dengan rujukan terkait. |
-| pengendalianKimia | Opsional untuk kelas penyakit. Tiap anjuran merujuk ke sumber resmi dalam versi yang sama. |
-| referensi | Setiap sumber memiliki ID, judul, penulis atau lembaga, tahun bila tersedia, tautan dan jenis sumber. |
-| gambar | Maksimal tiga item berurutan. Tiap item berisi fileId, resourceKey bila diperlukan, tipe berkas, keterangan dan checksum. Simpan data gambar di Drive. |
+| ciri | Uraian singkat untuk kartu di Info penyakit. Nama kondisi mengikuti pemetaan tetap dan tidak disimpan di sini. |
+| gejala, penyebab, catatan | Untuk daun sehat, `gejala` berisi ciri sehat dan `penyebab` kosong. Batasannya ada pada bagian 3.2. |
+| penanganan | Daftar berurutan. Tiap langkah berisi judul, isi (opsional) dan nomor urut sumbernya. |
+| pengantar_pencegahan, pencegahan, minta_bantuan | Saran pencegahan beserta sumbernya, dan kapan perlu meminta bantuan penyuluh. |
+| kimia | Opsional untuk kelas penyakit. Tiap anjuran merujuk ke sumber bertanda `resmi` dalam versi yang sama. |
+| sumber | Judul, lembaga atau penulis, tahun bila tersedia, tautan, dan tanda `resmi`. Anjuran merujuknya lewat nomor urut mulai dari 0. |
+| gambar | Maksimal tiga item berurutan. Tiap item berisi `berkas` (sidik SHA-256 isinya), `jenis` (gejala atau penanganan), `fileId` di Drive, dan `kunci` bila Drive memerlukannya. Gambar bawaan cukup ditulis jalurnya. |
+| kredit_gambar | Asal dan izin foto. Wajib diisi. |
+
+Gambar draf disimpan di HP admin yang memilihnya dan baru diunggah saat menerbitkan. HP petani mengunduh gambar lewat perantara di `server/cuaca/`, bukan langsung dari Drive.
 
 ### Urutan sinkronisasi
 

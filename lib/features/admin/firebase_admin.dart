@@ -1,6 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:google_sign_in/google_sign_in.dart';
 
 import '../../core/firebase/firebase_sipadi.dart';
 import '../deteksi/kelas_daun.dart';
@@ -75,16 +74,10 @@ class FirebaseAdmin implements LayananAdmin {
   Future<void> ubahNama(String nama) =>
       _jalankan((_, akun) => _pengguna(akun).updateDisplayName(nama));
 
+  // Izin Drive tetap tercatat di akun Google HP ini. Izin itu hanya berlaku untuk
+  // berkas buatan SIPADI dan hanya dipakai dari layar yang memerlukan hak admin.
   @override
-  Future<void> keluar() async {
-    await FirebaseAuth.instance.signOut();
-    try {
-      // Izin Drive ikut dilepas supaya peminjam HP tidak memakai akun Google yang sama.
-      await GoogleSignIn.instance.signOut();
-    } catch (_) {
-      // Drive belum pernah dipakai di sesi ini.
-    }
-  }
+  Future<void> keluar() => FirebaseAuth.instance.signOut();
 
   @override
   Future<Map<KelasDaun, DrafTersimpan>> draf() => _jalankan((db, _) async => {

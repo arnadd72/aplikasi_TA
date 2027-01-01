@@ -1,6 +1,6 @@
 # Kebijakan Privasi SIPADI
 
-> Draf untuk aplikasi petani versi 1.0.0. Isi bagian Kontak sebelum diterbitkan. Perbarui naskah ini bila pembaruan panduan dan mode admin sudah aktif.
+> Draf untuk aplikasi petani versi 1.0.0. Isi bagian Kontak sebelum diterbitkan.
 
 SIPADI membantu petani mengenali penyakit daun padi dari foto. Aplikasi ini tidak meminta akun dan tidak memuat iklan.
 
@@ -15,9 +15,11 @@ Foto daun diperiksa di dalam HP. Foto, hasil pemeriksaan dan data lahan tidak di
 
 ## Data yang dikirim lewat internet
 
-Cuaca memerlukan internet. Setelah Anda memakai lokasi HP atau memilih wilayah, aplikasi mengirim koordinatnya ke perantara SIPADI di Cloudflare setiap kali cuaca diperbarui, termasuk untuk kartu cuaca di Beranda. Bila Anda mencari nama wilayah, teks itu juga dikirim. Perantara membulatkan koordinat ke sekitar satu kilometer, lalu meneruskannya ke WeatherAPI.com. Nama, foto dan hasil pemeriksaan tidak ikut dikirim.
+**Pembaruan panduan.** Saat ada internet, aplikasi memeriksa panduan penyakit terbaru di Cloud Firestore milik Google dan mengunduh gambarnya lewat perantara SIPADI di Cloudflare. Aplikasi hanya mengambil panduan. Petani tidak perlu akun, dan data petani tidak dikirim.
 
-Seperti layanan internet lainnya, Cloudflare menerima alamat IP HP Anda. Perantara memakainya untuk membatasi jumlah permintaan.
+**Cuaca.** Cuaca memerlukan internet. Setelah Anda memakai lokasi HP atau memilih wilayah, aplikasi mengirim koordinatnya ke perantara SIPADI di Cloudflare setiap kali cuaca diperbarui, termasuk untuk kartu cuaca di Beranda. Bila Anda mencari nama wilayah, teks itu juga dikirim. Perantara membulatkan koordinat ke sekitar satu kilometer, lalu meneruskannya ke WeatherAPI.com. Nama, foto dan hasil pemeriksaan tidak ikut dikirim.
+
+Seperti layanan internet lainnya, Google dan Cloudflare menerima alamat IP HP Anda. Perantara memakainya untuk membatasi jumlah permintaan.
 
 ## Izin yang diminta
 
@@ -25,11 +27,19 @@ Seperti layanan internet lainnya, Cloudflare menerima alamat IP HP Anda. Peranta
 |---|---|
 | Kamera | Memotret daun atau lahan. Anda juga bisa memakai foto dari galeri. |
 | Lokasi perkiraan | Menampilkan cuaca di sekitar Anda. Anda bisa menolaknya dan memilih wilayah sendiri. |
-| Internet | Mengambil data cuaca. |
+| Internet | Mengambil data cuaca dan panduan terbaru. |
 
 ## Membacakan panduan
 
 Tombol "Dengarkan" memakai layanan suara yang terpasang di HP Anda. Pengolahan teks oleh layanan itu mengikuti kebijakan penyedianya.
+
+## Khusus admin
+
+Bagian ini hanya berlaku untuk pengelola panduan. Petani tidak memerlukannya.
+
+- Email, nama dan kata sandi admin dikelola Firebase Authentication. Email dan nama tersimpan bersama catatan aktivitas dan hanya terlihat oleh admin lain.
+- Foto panduan yang diterbitkan diunggah ke Google Drive milik pengelola dan dapat dibuka siapa pun yang memiliki tautannya. Data lokasi dan kamera di dalam foto dibuang sebelum diunggah.
+- Aplikasi hanya dapat membuka berkas Drive yang dibuatnya sendiri.
 
 ## Cadangan
 

@@ -144,30 +144,36 @@ Cabang lokal `layar-lahan`, bertumpu di atas `layar-riwayat`. Belum digabung ke 
 
 ## Sesi 1 Januari 2027: menuju rilis
 
-Keempat cabang di atas sudah digabung ke `main` dan di-push (`2e3786f`) atas permintaan pengguna. Pekerjaan berikutnya ada di cabang lokal `menuju-rilis`, belum di-push.
+Keempat cabang di atas sudah digabung ke `main` dan di-push (`2e3786f`) atas permintaan pengguna. Pekerjaan berikutnya ada di cabang `menuju-rilis`. Cabang itu di-push sampai `1212a39` atas permintaan pengguna; commit sesudahnya masih lokal.
 
 - **Permintaan pengguna:** aplikasi dibuat sampai siap dipasang petani. Firebase memakai proyek baru, cuaca diatur sampai benar-benar jalan, lalu seluruh desain dikirim ke Figma paling akhir.
 - **Mockup:** gambar daun buatan AI di halaman admin diganti foto daun asli.
 - **Cuaca (S14):** layar, kartu Beranda, pilih wilayah, dan simpanan offline. Perantara Cloudflare ada di `server/cuaca/`, tetapi belum dipasang. Selama itu cuaca tampil "belum tersedia". Basis data naik ke skema 6 (`cache_cuaca` dan `pengaturan`).
 - **Suara:** tombol "Dengarkan" di hasil dan info penyakit, serta kecepatan bicara di Profil.
 - **Cadangkan dan pulihkan (S21, S22):** ZIP berisi data, foto dan panduan. Isi berkas diperiksa dulu, dan data lama tetap utuh bila pemulihan gagal.
-- **Tentang (S23):** versi, sumber, dan lisensi. Lima ketukan pada versi membuka Mode admin, yang isinya belum ada.
+- **Tentang (S23):** versi, sumber, dan lisensi. Lima ketukan pada versi membuka Mode admin.
 - **Riwayat:** ekspor PDF mengikuti saringan yang sedang aktif.
 - **Diperbaiki setelah uji di HP:** hasil yang pernah dihapus lalu dipulihkan dari cadangan kini tampil lagi di Riwayat.
 - **Salinan foto di cache** yang dulu tertinggal sekarang dibersihkan.
 - **Persiapan rilis:** kunci rilis dibaca dari `android/key.properties`, yang tidak ikut git. Tanpa berkas itu APK tidak bertanda tangan; kunci debug tidak lagi dipakai untuk rilis. Cadangan otomatis Google dimatikan. Langkahnya ada di `docs/RILIS.md`, dan draf privasi di `docs/KEBIJAKAN_PRIVASI.md`.
-- **Tes:** 347 tes lulus, satu dilewati.
+- **Foto panduan:** paling banyak tiga per penyakit, sesuai permintaan pengguna. Tiap foto bertanda Gejala atau Penanganan.
+- **Pembaruan panduan:** aplikasi memeriksa versi baru saat dibuka dan saat internet kembali, serta lewat "Perbarui konten" di Profil. Panduan lama tetap dipakai sampai teks dan semua gambarnya lengkap.
+- **Mode admin (A01 sampai A05):** masuk, dasbor, editor, pratinjau dan publikasi, riwayat dan pemulihan. Kodenya selesai dan diuji dengan server tiruan. Server sungguhan belum ada.
+- **Perantara** kini juga meneruskan gambar panduan dari Google Drive, supaya kunci Drive tidak ada di aplikasi.
+- **Firebase** dipasang tanpa `google-services.json`. Nilainya dibaca dari `konfigurasi.json` saat membangun. Kotlin naik ke 2.3.0 karena pustaka Firebase memerlukannya.
+- **Tes:** 423 tes lulus, satu dilewati. Tes perantara: 10 lulus.
 - **Dicek di HP dengan build rilis:** Beranda, Riwayat, kamera, model (foto bukan daun ditolak), suara, dan halaman Cuaca sebelum wilayah dipilih. Cadangan, pemulihan, PDF, Tentang dan Lisensi dicek dengan build profile.
-- **Belum dicek:** cuaca sungguhan, GPS, daun asli lewat kamera pada build rilis, dan HP dengan RAM 2 GB.
+- **Belum dicek:** masuk admin, aturan Firestore, unggah Drive dan pembaruan panduan dengan server sungguhan, cuaca sungguhan, GPS, daun asli lewat kamera pada build rilis, dan HP dengan RAM 2 GB.
 
 ## Langkah berikutnya
 
 **Menunggu pengguna:**
 - `firebase login --reauth`, untuk mode admin dan pembaruan panduan;
-- kunci WeatherAPI dan login Cloudflare, untuk cuaca;
+- kunci WeatherAPI dan login Cloudflare, untuk cuaca dan gambar panduan;
+- pengaturan OAuth dan kunci Google Drive, untuk unggah foto admin;
 - pembuatan kunci rilis menurut `docs/RILIS.md`.
 
-**Sesudah itu:** admin A01 sampai A05, sinkronisasi panduan dan "Perbarui konten", uji cuaca sungguhan, lalu desain lengkap ke Figma.
+**Sesudah itu:** pasang server menurut `docs/RILIS.md` bagian 2, isi `konfigurasi.json`, uji dengan dua HP, lalu kirim desain lengkap ke Figma.
 
 **Urutan lama, untuk arsip:**
 

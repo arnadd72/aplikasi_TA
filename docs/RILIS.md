@@ -25,14 +25,45 @@ keyPassword=SANDI
 
 Simpan salinan `kunci-sipadi.jks` dan sandinya di dua tempat lain, misalnya flashdisk dan pengelola sandi.
 
-## 2. Membangun
+## 2. Menyiapkan server (sekali saja)
+
+Tanpa bagian ini aplikasi tetap berjalan, tetapi cuaca tampil "belum tersedia", panduan tidak bisa diperbarui dari jauh, dan mode admin tidak bisa dibuka.
+
+**Cuaca dan gambar panduan.** Ikuti `server/cuaca/README.md`. Hasilnya satu alamat `https://….workers.dev`.
+
+**Firebase.**
+
+1. Buat proyek di Firebase Console dengan paket gratis (Spark). Tambahkan aplikasi Android dengan nama paket `id.ac.telkomuniversity.padi_scan`.
+2. Di Authentication, aktifkan hanya Email/Password. Matikan pendaftaran mandiri bila pilihannya tersedia, karena akun admin dibuat oleh pengelola.
+3. Buat Firestore di lokasi `asia-southeast2` (Jakarta). Lokasi tidak bisa diubah sesudahnya.
+4. Pasang aturan akses: `firebase deploy --only firestore:rules --project ID-PROYEK`.
+5. Buat akun admin di Authentication. Salin UID-nya, lalu di Firestore buat dokumen `admins/UID` dengan isian `active` bertipe boolean bernilai `true`. Mencabut hak cukup dengan mengubahnya menjadi `false`.
+
+**Google Drive untuk gambar.** Di proyek Google Cloud yang sama:
+
+1. Aktifkan Google Drive API.
+2. Atur layar izin OAuth dengan cakupan `drive.file`.
+3. Buat OAuth client jenis Android dengan nama paket di atas dan SHA-1 kunci rilis. SHA-1 terlihat dengan `keytool -list -v -keystore C:\Users\hp_5c\kunci-sipadi.jks -alias sipadi`. Selama pengujian dengan kunci lain, SHA-1 kunci itu juga perlu didaftarkan. Bila terbit lewat Play Store, tambahkan satu client lagi dengan SHA-1 dari Play Console.
+4. Buat kunci API yang dibatasi hanya untuk Google Drive API, lalu simpan di perantara sebagai `DRIVE_KEY`.
+
+**Berkas konfigurasi.** Salin `konfigurasi.contoh.json` menjadi `konfigurasi.json`, lalu isi dari Firebase Console (Project settings). Berkas ini diabaikan git.
+
+| Isian | Asalnya |
+|---|---|
+| `SIPADI_CUACA` | Alamat perantara |
+| `SIPADI_FIREBASE_KUNCI` | API key |
+| `SIPADI_FIREBASE_APLIKASI` | App ID |
+| `SIPADI_FIREBASE_PENGIRIM` | Sender ID |
+| `SIPADI_FIREBASE_PROYEK` | Project ID |
+
+## 3. Membangun
 
 Naikkan `version` di `pubspec.yaml` setiap kali merilis, misalnya `1.0.1+2`. Angka sesudah `+` harus selalu naik. Samakan juga `versiAplikasi` di `lib/features/tentang/layar_tentang.dart`; ada tes yang menjaganya.
 
 APK untuk dibagikan langsung:
 
 ```
-flutter build apk --release --split-per-abi --target-platform android-arm,android-arm64 --dart-define=SIPADI_CUACA=https://ALAMAT-PERANTARA.workers.dev
+flutter build apk --release --split-per-abi --target-platform android-arm,android-arm64 --dart-define-from-file=konfigurasi.json
 ```
 
 Bagikan `app-arm64-v8a-release.apk` (sekitar 36 MB). HP lama 32-bit memakai `app-armeabi-v7a-release.apk` (sekitar 28 MB).
@@ -42,21 +73,23 @@ Selalu pakai `--split-per-abi` untuk APK yang dibagikan. Opsi itu menaikkan nomo
 Paket untuk Play Store:
 
 ```
-flutter build appbundle --release --dart-define=SIPADI_CUACA=https://ALAMAT-PERANTARA.workers.dev
+flutter build appbundle --release --dart-define-from-file=konfigurasi.json
 ```
 
 - **Jangan memakai `--no-pub`** pada build rilis. Daftar plugin lama ikut terpakai dan build gagal karena plugin `integration_test`.
-- **Tanpa `SIPADI_CUACA`**, cuaca selalu tampil "belum tersedia". Alamatnya dibuat dengan langkah di `server/cuaca/README.md`.
+- **Tanpa `konfigurasi.json`**, cuaca, pembaruan panduan dan mode admin tidak aktif.
+- **Jangan menurunkan versi Kotlin** di `android/settings.gradle.kts` di bawah 2.3.0. Pustaka Firebase memerlukannya.
 - **Tanpa `key.properties`**, hasilnya tidak bertanda tangan dan tidak bisa dipasang.
 
-## 3. Memeriksa sebelum dibagikan
+## 4. Memeriksa sebelum dibagikan
 
 - `flutter analyze` bersih dan semua tes lulus.
 - Pasang APK rilis di HP, lalu coba: periksa daun dari kamera dan galeri, simpan hasil, buka Riwayat, buat cadangan, pulihkan, dengarkan panduan, buka Cuaca.
 - Pasang versi baru di atas versi lama dan pastikan data tetap ada.
+- Dari HP admin, terbitkan satu perubahan teks dan satu foto. Di HP lain tanpa akun, pilih "Perbarui konten" dan pastikan keduanya tampil.
 - Keempat panduan sudah dibaca penyuluh.
 
-## 4. Play Store
+## 5. Play Store
 
 Perlu akun Google Play Console milik pengembang, yang berbayar dan perlu verifikasi identitas. Syarat akun dan pengujian dapat berubah, jadi baca yang tampil di Play Console saat mendaftar.
 

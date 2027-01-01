@@ -421,36 +421,40 @@ Jika berhasil, tampil ringkasan. Jika gagal: "Data lama tetap aman."
 ### A01 Masuk admin
 - Latar `latar`, kartu putih.
 - Bilah atas: chip "Mode admin" berwarna `tintaPekat` dengan teks putih. Chip ini menjadi penanda tetap di semua layar admin.
-- Bidang: Email, Kata sandi (dengan tombol tampil/sembunyi), tautan "Lupa kata sandi", tombol utama "Masuk".
+- Bidang: Email, Kata sandi (dengan tombol tampil/sembunyi), tautan "Lupa kata sandi?", tombol utama "Masuk".
 - **Keadaan:**
   - Sedang masuk: tombol nonaktif bertuliskan "Masuk…".
   - Email atau sandi salah: galat di bawah bidang sandi.
-  - Akun tanpa hak admin: kartu galat "Akun ini tidak memiliki akses admin."
-  - Server tidak terjangkau: "Belum bisa memeriksa akses. Coba lagi." dengan tombol "Coba lagi".
+  - Lupa kata sandi: jawabannya selalu sama, supaya orang lain tidak tahu email mana yang terdaftar.
+  - Akun tanpa hak admin: kartu galat "Akun ini tidak memiliki akses admin." dengan tombol "Masuk dengan akun lain".
+  - Server tidak terjangkau: "Belum bisa memeriksa akses" dengan tombol "Coba lagi".
+  - Aplikasi dipasang tanpa alamat server: "Mode admin belum tersedia".
+- **Hak diperiksa ke server** saat layar dibuka dan setiap kali aplikasi dibuka lagi dari latar belakang. Bila hak dicabut, semua layar admin langsung ditutup. Bila server tidak terjangkau, suntingan disembunyikan dulu dan muncul lagi setelah hak berhasil diperiksa.
 
 ### A02 Dasbor admin
-- Empat baris kondisi. Isi tiap baris: thumbnail gambar pertama, nama, status ("Terbit v3 · 10 Des" atau chip "Draf belum terbit"), lalu panah.
-- **Kartu aktivitas terakhir:** 3 entri dan tautan "Lihat semua".
-- **Menu akun:** email admin, "Ubah profil", "Keluar". Diikuti pengingat "Pilih Keluar sebelum meminjamkan HP".
+- Empat baris kondisi. Isi tiap baris: thumbnail gambar pertama, nama, status ("Terbit v3 · 10 Des 2026", "Panduan bawaan", atau chip "Draf belum terbit"), lalu panah.
+- **Kartu aktivitas terakhir:** 3 entri dan tautan "Riwayat versi" ke A05.
+- **Menu akun:** email admin, isian Nama yang tertulis di riwayat, dan "Keluar". Pengingat "Pilih Keluar di menu akun sebelum meminjamkan HP" tampil di bawah dasbor.
 
 ### A03 Editor panduan
-- Nama kondisi tetap, tidak bisa diubah.
-- Bagian yang bisa dibuka-tutup: Deskripsi, Gejala atau Ciri sehat, Kemungkinan penyebab, Langkah penanganan, Pencegahan, Pengendalian lanjutan, Pengendalian kimia (opsional), Gambar (3 slot) dan Sumber.
-- **Langkah penanganan:** daftar yang bisa diurutkan dengan pegangan geser. Setiap langkah memuat judul, isi dan pilihan sumber. Ada tombol "Tambah langkah". Urutan juga bisa diubah dengan tombol naik/turun agar ramah TalkBack.
-- **Gambar:** tiga slot. Slot kosong bertanda "+ Tambah gambar". Jika tiga slot sudah penuh, mengetuk tambah membuka pilihan "Ganti gambar yang mana?".
-- **Validasi:** bagian yang kurang ditandai merah di judulnya, disertai ringkasan "2 bagian perlu dilengkapi" di atas.
-- **Bilah bawah:** "Simpan draf" (tombol kedua) dan "Pratinjau" (tombol utama).
+- Nama kondisi tetap, tidak bisa diubah. Petani tetap melihat versi terbit sampai draf diterbitkan.
+- Bagian yang bisa dibuka-tutup: Gambar, Deskripsi, Gejala atau Ciri sehat, Langkah penanganan, Pencegahan, Pengendalian kimia (opsional), Kemungkinan penyebab, Kapan minta bantuan penyuluh, dan Sumber. Daun sehat tidak punya bagian kimia dan penyebab.
+- **Langkah penanganan:** daftar yang bisa diurutkan dengan pegangan geser. Ketukan membuka lembar berisi anjuran, penjelasan, pilihan sumber, serta tombol "Naikkan" dan "Turunkan" agar ramah TalkBack.
+- **Gambar:** paling banyak tiga, masing-masing bertanda Gejala atau Penanganan. Slot kosong bertanda "Tambah". Ketukan pada foto membuka pilihan: ganti gambar, ganti jenis, pindah kiri atau kanan, hapus. Foto dikecilkan dan data kameranya dibuang sebelum disimpan. Foto draf hanya ada di HP yang memilihnya dan baru diunggah saat menerbitkan.
+- **Validasi:** bagian yang kurang ditandai merah di judulnya beserta sebabnya, misalnya "Langkah penanganan · sumber kurang". Ringkasan di atas menyebut jumlah dan nama bagiannya.
+- **Draf tertinggal:** bila versi baru terbit setelah draf dibuat, pita peringatan muncul di atas.
+- **Bilah bawah:** "Simpan draf" (tombol kedua) dan "Pratinjau" (tombol utama). Menutup editor dengan perubahan yang belum disimpan memunculkan dialog "Buang perubahan?".
 
 ### A04 Pratinjau dan publikasi
-- Tampilan persis seperti S16 yang dilihat petani, di dalam bingkai berlabel "Pratinjau untuk petani".
-- Ringkasan perubahan: "Diubah: Deskripsi, 1 gambar, Langkah 2."
+- Tampilan sama dengan S16 yang dilihat petani, di dalam bingkai berlabel "Pratinjau untuk petani". Kalimat untuk kartu di S15 tampil di atasnya.
+- Ringkasan perubahan: "Diubah: Deskripsi, 1 gambar baru, Langkah 2." Bila tidak ada yang berubah, "Publikasikan" nonaktif.
 - **Tombol:** "Kembali mengedit" dan "Publikasikan".
-- **Proses publikasi:** langkah tertulis "Mengunggah gambar 1/2 → Memeriksa akses → Menerbitkan".
-- **Gagal:** pesan sesuai penyebab dengan tombol "Coba lagi". Draf tetap tersimpan.
-- **Berhasil:** "Versi 4 terbit · 15 Des 08.40".
+- **Proses publikasi:** langkah tertulis "Mengunggah gambar 1/2", "Memeriksa akses gambar", "Menerbitkan versi 4".
+- **Gagal:** pesan sesuai penyebab dengan tombol "Coba lagi". Gambar yang sudah terunggah tidak diunggah ulang. Bila admin lain lebih dulu menerbitkan, draf tetap tersimpan dan harus dibuka ulang dari dasbor.
+- **Berhasil:** "Versi 4 terbit · 15 Des 2026, 08.40".
 
 ### A05 Riwayat versi dan aktivitas
-- **Tab "Versi":** daftar versi per kondisi. Tiap butir punya aksi "Pratinjau" dan "Pulihkan". Pulihkan selalu membuat versi baru dan disertai dialog penjelasannya.
+- **Tab "Versi":** daftar versi per kondisi. Versi yang dilihat petani bertanda "Aktif" dan hanya bisa dibuka pratinjaunya. Versi lain punya aksi "Pulihkan", yang membuka A04 berjudul "Pulihkan versi 1" dengan tombol "Terbitkan versi 5". Pulihkan selalu membuat versi baru dan keterangannya tertulis di bawah daftar.
 - **Tab "Aktivitas":** log hanya-baca berisi waktu, admin, tindakan, kondisi dan versi.
 
 ---

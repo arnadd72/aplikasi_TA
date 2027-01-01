@@ -17,10 +17,10 @@ Aplikasi SIPADI tidak memuat kunci WeatherAPI maupun kunci Google Drive. Aplikas
    Tempel kunci WeatherAPI saat perintah kedua memintanya. Jangan menulisnya di berkas.
 
    Untuk gambar panduan dari admin, tambahkan `npx wrangler secret put DRIVE_KEY`. Isinya kunci API Google Cloud yang dibatasi hanya untuk Google Drive API. Cuaca tetap berjalan tanpa kunci ini.
-4. Perintah terakhir menampilkan alamat seperti `https://sipadi-cuaca.NAMA.workers.dev`. Pakai alamat itu saat membangun aplikasi:
+4. Perintah terakhir menampilkan alamat seperti `https://sipadi-cuaca.NAMA.workers.dev`. Tulis alamat itu sebagai `SIPADI_CUACA` di `konfigurasi.json`, lalu bangun aplikasinya:
 
    ```
-   flutter build apk --release --dart-define=SIPADI_CUACA=https://sipadi-cuaca.NAMA.workers.dev
+   flutter build apk --release --dart-define-from-file=konfigurasi.json
    ```
 
 Tanpa alamat itu aplikasi tetap berjalan, tetapi cuaca selalu tampil "belum tersedia".
