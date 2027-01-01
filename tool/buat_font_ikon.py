@@ -78,6 +78,9 @@ IKON = {
     'image': 0xE3F4,
     'arrow_upward': 0xE5D8,
     'arrow_downward': 0xE5DB,
+    'admin_panel_settings': 0xEF3D,
+    'account_circle': 0xF20B,
+    'drag_indicator': 0xE945,
 }
 
 akar = Path(__file__).resolve().parent.parent

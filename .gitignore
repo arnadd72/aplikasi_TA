@@ -46,3 +46,10 @@ app.*.map.json
 
 .superpowers/
 .impeccable/review/
+
+# Alamat layanan milik proyek; contohnya konfigurasi.contoh.json
+/konfigurasi.json
+.firebaserc
+.firebase/
+firebase-debug.log
+firestore-debug.log

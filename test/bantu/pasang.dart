@@ -226,6 +226,7 @@ Future<void> pasangAplikasi(
   MesinSuaraPalsu? suara,
   CadanganPalsu? cadangan,
   BerkasHpPalsu? berkasHp,
+  Directory? folderPanduan,
   List<Override> overrides = const [],
   String lokasiAwal = Rute.beranda,
   double atasStatus = 24,
@@ -244,7 +245,8 @@ Future<void> pasangAplikasi(
     overrides: [
       profilRepositoryProvider.overrideWithValue(repo ?? ProfilMemori()),
       panduanRepositoryProvider.overrideWithValue(panduan ?? PanduanMemori()),
-      folderPanduanProvider.overrideWithValue(Directory('folder-panduan-tidak-ada')),
+      folderPanduanProvider
+          .overrideWithValue(folderPanduan ?? Directory('folder-panduan-tidak-ada')),
       pemeriksaanRepositoryProvider.overrideWithValue(pemeriksaan ?? PemeriksaanMemori()),
       lahanRepositoryProvider.overrideWithValue(lahan ?? LahanMemori()),
       bukaKameraProvider.overrideWithValue((kamera ?? KameraPalsu()).buka),

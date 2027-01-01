@@ -61,4 +61,7 @@ abstract final class Ikon {
   static const image = IconData(0xe3f4, fontFamily: 'IkonSipadi');
   static const arrowUpward = IconData(0xe5d8, fontFamily: 'IkonSipadi');
   static const arrowDownward = IconData(0xe5db, fontFamily: 'IkonSipadi');
+  static const adminPanelSettings = IconData(0xef3d, fontFamily: 'IkonSipadi');
+  static const accountCircle = IconData(0xf20b, fontFamily: 'IkonSipadi');
+  static const dragIndicator = IconData(0xe945, fontFamily: 'IkonSipadi');
 }

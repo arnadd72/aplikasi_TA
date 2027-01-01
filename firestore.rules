@@ -1,0 +1,90 @@
+rules_version = '2';
+
+// Aturan akses SIPADI (PRD bagian 8). Yang tidak disebut di sini ditolak.
+// Admin ditetapkan di Firebase Console: dokumen admins/{uid} berisi active = true.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function admin() {
+      return request.auth != null
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.active == true;
+    }
+    function kelasDikenal(kelas) {
+      return kelas in ['blas_daun', 'hawar_daun_bakteri', 'bercak_cokelat', 'daun_sehat'];
+    }
+    function arsip(id) {
+      return /databases/$(database)/documents/versions/$(id);
+    }
+    function aktif(kelas) {
+      return /databases/$(database)/documents/published/$(kelas);
+    }
+    function jejakSah(d) {
+      return d.uid == request.auth.uid
+        && d.oleh is string && d.oleh.size() > 0 && d.oleh.size() <= 320;
+    }
+
+    match /admins/{uid} {
+      // Akun boleh tahu haknya sendiri, tetapi tidak bisa mengubahnya dari aplikasi.
+      allow get: if request.auth != null && request.auth.uid == uid;
+    }
+
+    match /drafts/{kelas} {
+      allow read, delete: if admin();
+      allow create, update: if admin()
+        && kelasDikenal(kelas)
+        && request.resource.data.keys().hasOnly(
+             ['kelas', 'payload', 'versiDasar', 'updatedBy', 'updatedAt'])
+        && request.resource.data.kelas == kelas
+        && request.resource.data.payload is map
+        && request.resource.data.versiDasar is int
+        && request.resource.data.updatedBy == request.auth.uid
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    match /published/{kelas} {
+      // Petani membaca tanpa akun, satu per satu.
+      allow get: if kelasDikenal(kelas);
+      allow create, update: if admin()
+        && kelasDikenal(kelas)
+        && request.resource.data.keys().hasOnly(
+             ['kelas', 'versi', 'publicationId', 'publishedAt', 'payload'])
+        && request.resource.data.kelas == kelas
+        && request.resource.data.versi is int
+        && request.resource.data.versi == (resource == null ? 1 : resource.data.versi + 1)
+        && request.resource.data.publishedAt == request.time
+        && request.resource.data.payload is map
+        && !exists(arsip(request.resource.data.publicationId))
+        && getAfter(arsip(request.resource.data.publicationId)).data.kelas == kelas
+        && getAfter(arsip(request.resource.data.publicationId)).data.versi
+             == request.resource.data.versi;
+    }
+
+    match /versions/{id} {
+      allow read: if admin();
+      // Arsip hanya bisa ditambah bersama konten aktif yang sama persis.
+      allow create: if admin()
+        && jejakSah(request.resource.data)
+        && request.resource.data.keys().hasOnly(
+             ['kelas', 'versi', 'publicationId', 'publishedAt', 'payload', 'uid', 'oleh',
+              'restoredFrom'])
+        && request.resource.data.publicationId == id
+        && request.resource.data.publishedAt == request.time
+        && getAfter(aktif(request.resource.data.kelas)).data.publicationId == id
+        && getAfter(aktif(request.resource.data.kelas)).data.versi == request.resource.data.versi
+        && getAfter(aktif(request.resource.data.kelas)).data.payload
+             == request.resource.data.payload;
+    }
+
+    match /activity/{id} {
+      allow read: if admin();
+      allow create: if admin()
+        && jejakSah(request.resource.data)
+        && request.resource.data.keys().hasOnly(
+             ['uid', 'oleh', 'kelas', 'versi', 'publicationId', 'waktu', 'restoredFrom'])
+        && request.resource.data.publicationId == id
+        && request.resource.data.waktu == request.time
+        && getAfter(arsip(id)).data.uid == request.auth.uid
+        && getAfter(arsip(id)).data.kelas == request.resource.data.kelas
+        && getAfter(arsip(id)).data.versi == request.resource.data.versi;
+    }
+  }
+}

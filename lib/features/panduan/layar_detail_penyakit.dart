@@ -28,25 +28,31 @@ class LayarDetailPenyakit extends ConsumerWidget {
   }
 
   Widget _isi(TextTheme teks, Panduan p, ImageProvider Function(GambarPanduan) gambar) {
-    final kecil = teks.labelSmall!.copyWith(color: Warna.tintaLembut);
     return KerangkaFoto(
       foto: gambar(p.sampul),
       labelFoto: 'Contoh foto ${kelas.nama}',
       tagHero: tagGambar(kelas),
       judul: kelas.nama,
-      anak: [
-        Semantics(
-            header: true, child: Text(kelas.nama, style: teks.headlineSmall!.copyWith(fontSize: 26))),
-        const SizedBox(height: 4),
-        Text('Panduan diperbarui ${formatTanggal(p.terbit)}', style: kecil),
-        if (p.catatan case final s?) ...[
-          const SizedBox(height: 12),
-          Pita(ikon: Ikon.info, teks: s, warna: WarnaKondisi.info),
-        ],
-        IsiPanduan(p, gejalaDulu: true),
-        const SizedBox(height: 16),
-        Text('Foto: ${p.kreditGambar}', style: kecil),
-      ],
+      anak: isiDetailPenyakit(teks, p),
     );
   }
+}
+
+/// Isi di bawah foto sampul. Dipakai juga oleh pratinjau admin.
+List<Widget> isiDetailPenyakit(TextTheme teks, Panduan p) {
+  final kecil = teks.labelSmall!.copyWith(color: Warna.tintaLembut);
+  return [
+    Semantics(
+        header: true,
+        child: Text(p.kelas.nama, style: teks.headlineSmall!.copyWith(fontSize: 26))),
+    const SizedBox(height: 4),
+    Text('Panduan diperbarui ${formatTanggal(p.terbit)}', style: kecil),
+    if (p.catatan case final s?) ...[
+      const SizedBox(height: 12),
+      Pita(ikon: Ikon.info, teks: s, warna: WarnaKondisi.info),
+    ],
+    IsiPanduan(p, gejalaDulu: true),
+    const SizedBox(height: 16),
+    Text('Foto: ${p.kreditGambar}', style: kecil),
+  ];
 }

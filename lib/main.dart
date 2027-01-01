@@ -10,13 +10,19 @@ import 'app/layar_gagal_mulai.dart';
 import 'app/rute.dart';
 import 'core/berkas/sisa_cache.dart';
 import 'core/db/basis_data.dart';
+import 'core/firebase/firebase_sipadi.dart';
 import 'core/pengaturan/pengaturan.dart';
+import 'features/admin/firebase_admin.dart';
+import 'features/admin/layanan_admin.dart';
 import 'features/cadangan/cadangan.dart';
 import 'features/cuaca/cuaca.dart';
+import 'features/cuaca/layanan_cuaca.dart' show alamatCuaca;
 import 'features/cuaca/status_cuaca.dart';
 import 'features/deteksi/pemeriksaan.dart';
 import 'features/lahan/lahan.dart';
 import 'features/panduan/panduan.dart';
+import 'features/panduan/sinkron.dart';
+import 'features/panduan/sumber_firestore.dart';
 import 'features/pembuka/layar_pembuka.dart';
 import 'features/profil/profil.dart';
 import 'features/tentang/layar_tentang.dart' show daftarkanLisensi;
@@ -67,6 +73,10 @@ Future<Widget> siapkanAplikasi({
         simpananCuacaProvider.overrideWithValue(data.cuaca),
         cadanganProvider.overrideWithValue(data.cadangan),
         folderPanduanProvider.overrideWithValue(data.folderPanduan),
+        if (firebaseTerpasang) ...[
+          sumberKontenProvider.overrideWithValue(const SumberFirestore(alamatCuaca)),
+          layananAdminProvider.overrideWithValue(const FirebaseAdmin()),
+        ],
       ],
       child: SipadiApp(
         lokasiAwal: profil.sudahSambutan ? Rute.beranda : Rute.sambutan,

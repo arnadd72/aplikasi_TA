@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/admin/layar_admin.dart';
 import '../features/beranda/layar_beranda.dart';
 import '../features/cadangan/layar_pulihkan.dart';
 import '../features/cuaca/layar_cuaca.dart';
@@ -18,7 +19,6 @@ import '../features/riwayat/layar_riwayat.dart';
 import '../features/sambutan/layar_sambutan.dart';
 import '../features/tentang/layar_tentang.dart';
 import 'kerangka_navigasi.dart';
-import 'layar_segera.dart';
 
 abstract final class Rute {
   static const sambutan = '/sambutan';
@@ -35,9 +35,6 @@ abstract final class Rute {
   static const tentang = '/tentang';
   static const admin = '/admin';
 }
-
-GoRoute _segera(String jalur, String judul) =>
-    GoRoute(path: jalur, builder: (_, _) => LayarSegera(judul: judul));
 
 StatefulShellBranch _cabang(String jalur, Widget layar) => StatefulShellBranch(
       routes: [GoRoute(path: jalur, builder: (_, _) => layar)],
@@ -84,7 +81,7 @@ GoRouter buatRouter({required String lokasiAwal}) {
       ),
       GoRoute(path: Rute.pulihkan, builder: (_, _) => const LayarPulihkan()),
       GoRoute(path: Rute.tentang, builder: (_, _) => const LayarTentang()),
-      _segera(Rute.admin, 'Mode admin'),
+      GoRoute(path: Rute.admin, builder: (_, _) => const LayarAdmin()),
     ],
   );
 }
