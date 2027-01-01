@@ -211,3 +211,11 @@ Keempat cabang di atas sudah digabung ke `main` dan di-push (`2e3786f`) atas per
   - Push, force push dan penghapusan folder selalu dikonfirmasi dulu.
 - **Kredensial:** tidak ada kredensial yang ditulis langsung di kode.
 - **Gaya chat:** singkat, berbahasa Indonesia. Dokumen dan kode ditulis dengan kalimat lengkap.
+
+**2 Januari 2027. Proyek Firebase jadi.**
+
+- **Proyek:** `aplikasi-ta-74a54`, dibuat pengguna di akun Gmail pribadi karena jatah proyek di akun sebelumnya habis. Aplikasi Android `id.ac.telkomuniversity.padi_scan` sudah terdaftar.
+- **Database:** Firestore di Jakarta (`asia-southeast2`), perlindungan hapus aktif, aturan akses terpasang. Lokasi dikunci di `firebase.json` karena bawaan Firebase CLI adalah Amerika.
+- **Uji tanpa akun:** keempat panduan boleh dibaca satu per satu. Daftar panduan, draf, arsip, aktivitas, data admin, penulisan dan penghapusan ditolak. Aturan untuk admin yang sudah masuk belum diuji.
+- **`konfigurasi.json`:** terisi di laptop, kecuali alamat cuaca.
+- **Berikutnya:** aktifkan Email/Password, buat akun admin dan dokumen `admins/UID`, pasang perantara cuaca, atur Google Drive, buat kunci rilis, lalu uji dengan HP.

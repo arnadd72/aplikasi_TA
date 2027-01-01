@@ -35,8 +35,8 @@ Tanpa bagian ini aplikasi tetap berjalan, tetapi cuaca tampil "belum tersedia", 
 
 1. Buat proyek di Firebase Console dengan paket gratis (Spark). Tambahkan aplikasi Android dengan nama paket `id.ac.telkomuniversity.padi_scan`.
 2. Di Authentication, aktifkan hanya Email/Password. Matikan pendaftaran mandiri bila pilihannya tersedia, karena akun admin dibuat oleh pengelola.
-3. Buat Firestore di lokasi `asia-southeast2` (Jakarta). Lokasi tidak bisa diubah sesudahnya.
-4. Pasang aturan akses: `firebase deploy --only firestore:rules --project ID-PROYEK`.
+3. Periksa `firebase.json` berisi `"location": "asia-southeast2"` (Jakarta). Tanpa isian itu, Firebase CLI membuat database di Amerika, dan lokasi tidak bisa diubah sesudahnya.
+4. Buat database sekaligus pasang aturan akses: `firebase deploy --only firestore:rules --project ID-PROYEK`. Aturan baru berlaku setelah beberapa menit, paling lama sekitar 10 menit. Selama itu semua permintaan ditolak (403). Lalu cegah penghapusan tidak sengaja: `firebase firestore:databases:update "(default)" --delete-protection ENABLED --project ID-PROYEK`.
 5. Buat akun admin di Authentication. Salin UID-nya, lalu di Firestore buat dokumen `admins/UID` dengan isian `active` bertipe boolean bernilai `true`. Mencabut hak cukup dengan mengubahnya menjadi `false`.
 
 **Google Drive untuk gambar.** Di proyek Google Cloud yang sama:
