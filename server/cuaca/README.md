@@ -1,6 +1,6 @@
-# Perantara cuaca
+# Perantara cuaca dan gambar panduan
 
-Aplikasi SIPADI tidak memuat kunci WeatherAPI. Aplikasi bertanya ke perantara ini, lalu perantara bertanya ke WeatherAPI. Semuanya bisa memakai paket gratis.
+Aplikasi SIPADI tidak memuat kunci WeatherAPI maupun kunci Google Drive. Aplikasi bertanya ke perantara ini, lalu perantara bertanya ke WeatherAPI atau Google Drive. Semuanya bisa memakai paket gratis.
 
 ## Memasang
 
@@ -15,6 +15,8 @@ Aplikasi SIPADI tidak memuat kunci WeatherAPI. Aplikasi bertanya ke perantara in
    ```
 
    Tempel kunci WeatherAPI saat perintah kedua memintanya. Jangan menulisnya di berkas.
+
+   Untuk gambar panduan dari admin, tambahkan `npx wrangler secret put DRIVE_KEY`. Isinya kunci API Google Cloud yang dibatasi hanya untuk Google Drive API. Cuaca tetap berjalan tanpa kunci ini.
 4. Perintah terakhir menampilkan alamat seperti `https://sipadi-cuaca.NAMA.workers.dev`. Pakai alamat itu saat membangun aplikasi:
 
    ```
@@ -29,6 +31,7 @@ Tanpa alamat itu aplikasi tetap berjalan, tetapi cuaca selalu tampil "belum ters
 |---|---|
 | `/cuaca?lat=-7.46&lon=109.29` | Kondisi kini dan prakiraan tiga hari. Disimpan 10 menit di Cloudflare. |
 | `/wilayah?cari=sokaraja` | Nama tempat di Indonesia yang cocok. |
+| `/gambar/ID_BERKAS?kunci=KUNCI` | Gambar panduan terbit dari Google Drive, paling besar 5 MB. Disimpan satu hari di Cloudflare. `kunci` hanya perlu bila berkasnya punya resource key. |
 
 ## Menguji
 

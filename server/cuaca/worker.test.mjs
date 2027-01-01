@@ -18,16 +18,17 @@ const asli = {
   },
 };
 
-let diminta, balasan, isiCache;
+let diminta, kepala, balasan, isiCache;
 const env = { WEATHERAPI_KEY: 'rahasia' };
 const ctx = { waitUntil: () => {} };
 const buka = (jalur, e = env, opsi) => worker.fetch(new Request(`https://x.dev${jalur}`, opsi), e, ctx);
 
 beforeEach(() => {
   diminta = [];
+  kepala = [];
   isiCache = new Map();
   balasan = () => Response.json(asli);
-  globalThis.fetch = async (u) => (diminta.push(new URL(u)), balasan());
+  globalThis.fetch = async (u, o) => (diminta.push(new URL(u)), kepala.push(o?.headers), balasan());
   globalThis.caches = {
     default: {
       match: async (k) => isiCache.get(k)?.clone(),
@@ -95,4 +96,46 @@ test('pembatas, metode, dan jalur lain', async () => {
   assert.equal((await buka('/cuaca?lat=-7&lon=109', e)).status, 429);
   assert.equal((await buka('/cuaca?lat=-7&lon=109', env, { method: 'POST' })).status, 405);
   assert.equal((await buka('/')).status, 404);
+});
+
+const gambar = (isi = 'jpg', jenis = 'image/jpeg') => () =>
+  new Response(isi, { headers: { 'content-type': jenis, 'content-length': String(isi.length) } });
+const ID = 'berkas_Drive-123';
+const envGambar = { DRIVE_KEY: 'rahasia-drive' };
+
+test('gambar panduan diteruskan utuh, kunci hanya ke Google, lalu memakai cache', async () => {
+  balasan = gambar('isi-foto');
+  for (let i = 0; i < 2; i++) {
+    const r = await buka(`/gambar/${ID}?kunci=0-AbC_1`, envGambar);
+    assert.deepEqual([r.status, r.headers.get('content-type'), await r.text()], [200, 'image/jpeg', 'isi-foto']);
+    assert.equal(r.headers.get('x-content-type-options'), 'nosniff');
+  }
+  assert.equal(diminta.length, 1);
+  assert.equal(diminta[0].href, `https://www.googleapis.com/drive/v3/files/${ID}?alt=media&key=rahasia-drive`);
+  assert.equal(kepala[0]['x-goog-drive-resource-keys'], `${ID}/0-AbC_1`);
+});
+
+test('alamat gambar yang aneh ditolak tanpa memakai kuota', async () => {
+  for (const j of ['/gambar/', '/gambar/pendek', '/gambar/../../x', `/gambar/${ID}/lain`, `/gambar/${ID}?kunci=a,b/c`]) {
+    assert.ok([400, 404].includes((await buka(j, envGambar)).status), j);
+  }
+  assert.equal(diminta.length, 0);
+});
+
+test('bukan gambar, terlalu besar, atau tidak ada: ditolak dan tidak disimpan', async () => {
+  const catat = console.error;
+  console.error = () => {};
+  const besar = () => new Response('x', { headers: { 'content-type': 'image/jpeg', 'content-length': '9000000' } });
+  for (const [b, status] of [
+    [gambar('<html>', 'text/html'), 503],
+    [gambar('<svg>', 'image/svg+xml'), 503],
+    [besar, 503],
+    [() => new Response('{}', { status: 404 }), 404],
+    [() => new Response('{}', { status: 403 }), 503],
+  ]) {
+    balasan = b;
+    assert.equal((await buka(`/gambar/${ID}`, envGambar)).status, status);
+  }
+  console.error = catat;
+  assert.equal(isiCache.size, 0);
 });

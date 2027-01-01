@@ -1,5 +1,6 @@
-// Perantara cuaca SIPADI di Cloudflare Workers. Menyimpan kunci WeatherAPI di
-// sisi server, membatasi permintaan, dan hanya meneruskan koordinat kasar.
+// Perantara SIPADI di Cloudflare Workers untuk cuaca dan gambar panduan.
+// Menyimpan kunci WeatherAPI dan Google Drive di sisi server, membatasi
+// permintaan, dan hanya meneruskan koordinat kasar.
 // Cara memasang: server/cuaca/README.md
 
 const ASAL = 'https://api.weatherapi.com/v1';
@@ -74,13 +75,48 @@ async function ambil(jalur, isi, env) {
   return r.json();
 }
 
+const GAMBAR_MAKS = 5_000_000;
+const JENIS_GAMBAR = /^image\/(jpeg|png|webp)$/;
+
+/** Gambar panduan yang sudah dibuka lewat tautan oleh admin. */
+async function gambar(id, kunci, env, ctx) {
+  const alamat = `https://sipadi.internal/gambar/${id}?kunci=${kunci}`;
+  const ada = await caches.default.match(alamat);
+  if (ada) return ada;
+  const r = await fetch(`https://www.googleapis.com/drive/v3/files/${id}?alt=media&key=${env.DRIVE_KEY}`, {
+    headers: kunci ? { 'x-goog-drive-resource-keys': `${id}/${kunci}` } : {},
+  });
+  if (r.status === 404) return jawab({ galat: 'gambar' }, 404);
+  const jenis = r.headers.get('content-type') ?? '';
+  const besar = Number(r.headers.get('content-length') ?? 0);
+  if (!r.ok || !JENIS_GAMBAR.test(jenis) || besar > GAMBAR_MAKS) {
+    console.error(`Drive ${r.status} ${jenis} ${besar}`);
+    return jawab({ galat: 'layanan' }, 503);
+  }
+  const isi = await r.arrayBuffer();
+  if (isi.byteLength > GAMBAR_MAKS) return jawab({ galat: 'layanan' }, 503);
+  const hasil = new Response(isi, {
+    headers: {
+      'content-type': jenis,
+      'cache-control': 'public, max-age=86400',
+      'x-content-type-options': 'nosniff',
+    },
+  });
+  ctx.waitUntil(caches.default.put(alamat, hasil.clone()));
+  return hasil;
+}
+
 export default {
   async fetch(minta, env, ctx) {
     const url = new URL(minta.url);
     if (minta.method !== 'GET') return jawab({ galat: 'metode' }, 405);
 
     let kunci, kerja;
-    if (url.pathname === '/cuaca') {
+    const [, id] = /^\/gambar\/([\w-]{10,100})$/.exec(url.pathname) ?? [];
+    const kunciGambar = url.searchParams.get('kunci') ?? '';
+    if (id) {
+      if (!/^[\w-]{0,100}$/.test(kunciGambar)) return jawab({ galat: 'gambar' }, 400);
+    } else if (url.pathname === '/cuaca') {
       const q = titik(url);
       if (!q) return jawab({ galat: 'lokasi' }, 400);
       kunci = `cuaca?q=${q}`;
@@ -98,6 +134,8 @@ export default {
       const ip = minta.headers.get('cf-connecting-ip') ?? 'tanpa-ip';
       if (!(await env.PEMBATAS.limit({ key: ip })).success) return jawab({ galat: 'batas' }, 429);
     }
+
+    if (id) return gambar(id, kunciGambar, env, ctx);
 
     const cache = caches.default;
     const alamat = `https://sipadi.internal/${kunci}`;
