@@ -83,6 +83,20 @@ void main() {
     expect(Kondisi.dariKode(1213, teksAsli: 'Light snow').nama, 'Light snow');
   });
 
+  test('kabut asap dan debu dari WeatherAPI tampil dalam bahasa Indonesia', () {
+    String nama(int kode) => Kondisi.dariKode(kode, teksAsli: 'ASLI').nama;
+    expect(nama(1012), 'Udara kabur');
+    for (final kode in [1033, 1036, 1039, 1042]) {
+      expect(nama(kode), 'Kabut asap', reason: '$kode');
+    }
+    for (final kode in [1015, 1018, 1045, 1048]) {
+      expect(nama(kode), 'Berdebu', reason: '$kode');
+    }
+    for (final kode in [1021, 1024, 1027]) {
+      expect(nama(kode), 'Badai debu', reason: '$kode');
+    }
+  });
+
   test('pengaturan ditulis, diganti, lalu dihapus', () async {
     final p = PengaturanSqlite(await db());
     expect(await p.baca(Kunci.wilayahCuaca), isNull);

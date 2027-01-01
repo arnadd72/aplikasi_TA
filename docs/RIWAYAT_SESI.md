@@ -219,3 +219,11 @@ Keempat cabang di atas sudah digabung ke `main` dan di-push (`2e3786f`) atas per
 - **Uji tanpa akun:** keempat panduan boleh dibaca satu per satu. Daftar panduan, draf, arsip, aktivitas, data admin, penulisan dan penghapusan ditolak. Aturan untuk admin yang sudah masuk belum diuji.
 - **`konfigurasi.json`:** terisi di laptop, kecuali alamat cuaca.
 - **Berikutnya:** aktifkan Email/Password, buat akun admin dan dokumen `admins/UID`, pasang perantara cuaca, atur Google Drive, buat kunci rilis, lalu uji dengan HP.
+
+**2 Januari 2027. Server cuaca jalan.**
+
+- **Perantara:** terpasang di Cloudflare pada `https://sipadi-cuaca.sipadi-padi.workers.dev`. Data cuaca dan pencarian wilayah diuji dengan jawaban asli WeatherAPI. Alamat ini ikut terpasang di aplikasi, jadi nama `sipadi-padi` jangan diganti setelah aplikasi dibagikan.
+- **Perbaikan:** WeatherAPI memakai 12 kode baru untuk kabut asap dan debu yang tampil dalam bahasa Inggris. Sekarang tampil sebagai Udara kabur, Kabut asap, Berdebu atau Badai debu.
+- **Uji:** 424 tes lulus, 1 dilewati, analisis bersih.
+- **Catatan:** menjalankan empat `flutter test` tepat bersamaan bisa membuat satu macet karena berebut cache. Beri jeda beberapa detik antarproses.
+- **Sandi dan kunci:** dicatat pengguna di `rahasia.txt`, yang diabaikan git.
