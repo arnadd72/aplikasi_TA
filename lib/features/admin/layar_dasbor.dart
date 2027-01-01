@@ -23,70 +23,94 @@ class LayarDasbor extends ConsumerWidget {
     final teks = Theme.of(context).textTheme;
     void buka(Widget layar) =>
         Navigator.push<void>(context, MaterialPageRoute(builder: (_) => layar));
-    return KerangkaAdmin(
-      key: const Key('layar-dasbor'),
-      judul: 'Panduan',
-      awalan: IconButton(
-        onPressed: () => Navigator.of(context, rootNavigator: true).maybePop(),
-        tooltip: 'Kembali ke mode petani',
-        icon: const Icon(Ikon.arrowBack),
-      ),
-      aksi: IconButton(
-        onPressed: () => _akun(context),
-        tooltip: 'Akun admin',
-        icon: const Icon(Ikon.accountCircle),
-      ),
-      isi: MuatAdmin(
-        dasborProvider,
-        (d) => RefreshIndicator(
-          onRefresh: () => ref.refresh(dasborProvider.future),
-          child: ListView(
-            padding: EdgeInsets.fromLTRB(
-                Bentuk.margin, 8, Bentuk.margin, MediaQuery.paddingOf(context).bottom + 24),
-            children: [
-              KartuAdmin(
-                sisipan: EdgeInsets.zero,
-                anak: Column(
-                  children: [
-                    for (final (i, k) in d.kondisi.indexed) ...[
-                      if (i > 0) garisAdmin,
-                      _BarisKondisi(k, () => buka(LayarEditor(k))),
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _tinggalkan(context);
+      },
+      child: KerangkaAdmin(
+        key: const Key('layar-dasbor'),
+        judul: 'Panduan',
+        awalan: IconButton(
+          onPressed: () => Navigator.of(context, rootNavigator: true).maybePop(),
+          tooltip: 'Kembali ke mode petani',
+          icon: const Icon(Ikon.arrowBack),
+        ),
+        aksi: IconButton(
+          onPressed: () => _akun(context),
+          tooltip: 'Akun admin',
+          icon: const Icon(Ikon.accountCircle),
+        ),
+        isi: MuatAdmin(
+          dasborProvider,
+          (d) => RefreshIndicator(
+            onRefresh: () => ref.refresh(dasborProvider.future),
+            child: ListView(
+              padding: EdgeInsets.fromLTRB(
+                  Bentuk.margin, 8, Bentuk.margin, MediaQuery.paddingOf(context).bottom + 24),
+              children: [
+                KartuAdmin(
+                  sisipan: EdgeInsets.zero,
+                  anak: Column(
+                    children: [
+                      for (final (i, k) in d.kondisi.indexed) ...[
+                        if (i > 0) garisAdmin,
+                        _BarisKondisi(k, () => buka(LayarEditor(k))),
+                      ],
                     ],
-                  ],
+                  ),
                 ),
-              ),
-              const SizedBox(height: 16),
-              Wrap(
-                alignment: WrapAlignment.spaceBetween,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  Semantics(
-                      header: true, child: Text('Aktivitas terakhir', style: teks.titleMedium)),
-                  TextButton(
-                      onPressed: () => buka(const LayarArsip()),
-                      child: const Text('Riwayat versi')),
-                ],
-              ),
-              KartuAdmin(
-                anak: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: 8,
+                const SizedBox(height: 16),
+                Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
-                    if (d.aktivitas.isEmpty) const Text('Belum ada panduan yang diterbitkan.'),
-                    for (final a in d.aktivitas) TeksAktivitas(a),
+                    Semantics(
+                        header: true, child: Text('Aktivitas terakhir', style: teks.titleMedium)),
+                    TextButton(
+                        onPressed: () => buka(const LayarArsip()),
+                        child: const Text('Riwayat versi')),
                   ],
                 ),
-              ),
-              const SizedBox(height: 12),
-              const Pita(
-                  ikon: Ikon.info,
-                  teks: 'Pilih Keluar di menu akun sebelum meminjamkan HP.',
-                  warna: WarnaKondisi.info),
-            ],
+                KartuAdmin(
+                  anak: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: 8,
+                    children: [
+                      if (d.aktivitas.isEmpty) const Text('Belum ada panduan yang diterbitkan.'),
+                      for (final a in d.aktivitas) TeksAktivitas(a),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 12),
+                const Pita(
+                    ikon: Ikon.info,
+                    teks: 'Pilih Keluar di menu akun sebelum meminjamkan HP.',
+                    warna: WarnaKondisi.info),
+              ],
+            ),
           ),
         ),
       ),
     );
+  }
+
+  /// Sesi admin bertahan setelah kembali ke mode petani, jadi admin diingatkan dulu.
+  Future<void> _tinggalkan(BuildContext context) async {
+    final pilihKeluar = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: const Text('Anda masih masuk sebagai admin'),
+        content: const Text('Agar aman, pilih Keluar. Jika tetap masuk, siapa pun yang memegang '
+            'HP ini bisa membuka mode admin tanpa kata sandi.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Tetap masuk')),
+          TextButton(onPressed: () => Navigator.pop(c, true), child: const Text('Keluar')),
+        ],
+      ),
+    );
+    if (pilihKeluar == null || !context.mounted) return;
+    pilihKeluar ? keluar() : Navigator.of(context, rootNavigator: true).pop();
   }
 
   Future<void> _akun(BuildContext context) => showModalBottomSheet<void>(

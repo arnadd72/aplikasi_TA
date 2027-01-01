@@ -225,5 +225,6 @@ Keempat cabang di atas sudah digabung ke `main` dan di-push (`2e3786f`) atas per
 - **Perantara:** terpasang di Cloudflare pada `https://sipadi-cuaca.sipadi-padi.workers.dev`. Data cuaca dan pencarian wilayah diuji dengan jawaban asli WeatherAPI. Alamat ini ikut terpasang di aplikasi, jadi nama `sipadi-padi` jangan diganti setelah aplikasi dibagikan.
 - **Perbaikan:** WeatherAPI memakai 12 kode baru untuk kabut asap dan debu yang tampil dalam bahasa Inggris. Sekarang tampil sebagai Udara kabur, Kabut asap, Berdebu atau Badai debu.
 - **Uji:** 424 tes lulus, 1 dilewati, analisis bersih.
-- **Catatan:** menjalankan empat `flutter test` tepat bersamaan bisa membuat satu macet karena berebut cache. Beri jeda beberapa detik antarproses.
+- **Catatan:** jangan menjalankan beberapa `flutter test` sekaligus di Windows, karena prosesnya berebut berkas cache dan `sqlite3.dll` lalu macet atau crash. Pakai satu proses: `flutter test -j 6`.
 - **Sandi dan kunci:** dicatat pengguna di `rahasia.txt`, yang diabaikan git.
+- **Peringatan admin:** kembali dari dasbor tanpa keluar memunculkan dialog "Anda masih masuk sebagai admin" dengan pilihan Tetap masuk dan Keluar, atas permintaan pengguna.

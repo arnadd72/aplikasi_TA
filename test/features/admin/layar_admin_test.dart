@@ -193,6 +193,43 @@ void main() {
       await t.pumpAndSettle();
       expect(dasbor, findsNothing);
     });
+
+    testWidgets('meninggalkan dasbor mengingatkan bahwa akun admin masih masuk', (t) async {
+      final u = Uji();
+      await u.pasang(t, dari: Rute.tentang);
+      Future<void> bukaAdmin() async {
+        for (var i = 0; i < 5; i++) {
+          await t.tap(find.text('Versi'));
+          await t.pump(const Duration(milliseconds: 50));
+        }
+        await t.pumpAndSettle();
+        expect(dasbor, findsOneWidget);
+      }
+
+      final peringatan = find.text('Anda masih masuk sebagai admin');
+      await bukaAdmin();
+      await t.binding.handlePopRoute();
+      await t.pumpAndSettle();
+      expect(peringatan, findsOneWidget);
+
+      // Menutup peringatan saja tidak meninggalkan dasbor.
+      await t.binding.handlePopRoute();
+      await t.pumpAndSettle();
+      expect(peringatan, findsNothing);
+      expect(dasbor, findsOneWidget);
+
+      await ketuk(t, find.byTooltip('Kembali ke mode petani'));
+      await ketuk(t, find.text('Tetap masuk'));
+      expect(dasbor, findsNothing);
+      expect(find.text('Versi'), findsOneWidget);
+      expect(u.layanan.akun, isNotNull);
+
+      await bukaAdmin();
+      await ketuk(t, find.byTooltip('Kembali ke mode petani'));
+      await ketuk(t, find.text('Keluar'));
+      expect(u.layanan.akun, isNull);
+      expect(find.text('Menu utama'), findsOneWidget);
+    });
   });
 
   group('dasbor', () {
@@ -521,6 +558,10 @@ void main() {
       await t.enterText(isian('sandi-admin'), 'benar');
       await ketuk(t, find.widgetWithText(FilledButton, 'Masuk'));
       await cek();
+      await ketuk(t, find.byTooltip('Kembali ke mode petani'));
+      await cek();
+      await t.binding.handlePopRoute();
+      await t.pumpAndSettle();
       await ketuk(t, find.byTooltip('Akun admin'));
       await cek();
       await t.binding.handlePopRoute();

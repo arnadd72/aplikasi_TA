@@ -67,7 +67,7 @@ Saya ingin mengganti gambar dan memperbarui langkah penanganan dalam satu proses
 - Menutup aplikasi atau membiarkan HP tidak aktif tidak memicu logout. Saat dibuka kembali, SIPADI tetap menampilkan mode petani. Admin dapat kembali melalui lima ketukan tanpa mengetik ulang kata sandi selama sesi valid dan hak aktif.
 - Periksa status admin di server sebelum membuka dasbor dan saat kembali ke halaman admin dari latar belakang. Jika hak dicabut, tutup akses pengelolaan. Jika server belum terjangkau, tunda akses admin dan tawarkan coba lagi. Fitur offline petani tetap berjalan.
 - Firestore memeriksa hak setiap kali akun mengakses data khusus admin. Lima ketukan hanya membuka jalur masuk. Jangan simpan kata sandi atau salinan token di SQLite, log aplikasi atau ZIP.
-- Ingatkan admin untuk memilih **Keluar** sebelum meminjamkan HP karena orang yang memegang HP terbuka dapat menggunakan sesi yang masih aktif.
+- Ingatkan admin untuk memilih **Keluar** sebelum meminjamkan HP karena orang yang memegang HP terbuka dapat menggunakan sesi yang masih aktif. Saat admin kembali ke mode petani tanpa keluar, tampilkan dialog dengan pilihan **Tetap masuk** dan **Keluar**.
 
 ### Penyuntingan dan publikasi
 

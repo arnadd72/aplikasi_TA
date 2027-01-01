@@ -435,6 +435,7 @@ Jika berhasil, tampil ringkasan. Jika gagal: "Data lama tetap aman."
 - Empat baris kondisi. Isi tiap baris: thumbnail gambar pertama, nama, status ("Terbit v3 · 10 Des 2026", "Panduan bawaan", atau chip "Draf belum terbit"), lalu panah.
 - **Kartu aktivitas terakhir:** 3 entri dan tautan "Riwayat versi" ke A05.
 - **Menu akun:** email admin, isian Nama yang tertulis di riwayat, dan "Keluar". Pengingat "Pilih Keluar di menu akun sebelum meminjamkan HP" tampil di bawah dasbor.
+- **Meninggalkan dasbor:** panah kembali dan tombol Kembali memunculkan dialog "Anda masih masuk sebagai admin" dengan pilihan "Tetap masuk" dan "Keluar". Menutup dialog saja tidak meninggalkan dasbor. Aplikasi yang langsung ditutup tidak memunculkan dialog ini, dan sesinya tetap bertahan.
 
 ### A03 Editor panduan
 - Nama kondisi tetap, tidak bisa diubah. Petani tetap melihat versi terbit sampai draf diterbitkan.
