@@ -54,3 +54,5 @@ app.*.map.json
 firebase-debug.log
 firestore-debug.log
 .wrangler/
+# Catatan sandi dan kunci milik pengelola; jangan pernah masuk git
+/rahasia.txt
