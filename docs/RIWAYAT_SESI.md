@@ -163,6 +163,8 @@ Keempat cabang di atas sudah digabung ke `main` dan di-push (`2e3786f`) atas per
 - **Firebase** dipasang tanpa `google-services.json`. Nilainya dibaca dari `konfigurasi.json` saat membangun. Kotlin naik ke 2.3.0 karena pustaka Firebase memerlukannya.
 - **Tes:** 423 tes lulus, satu dilewati. Tes perantara: 10 lulus.
 - **Dicek di HP dengan build rilis:** Beranda, Riwayat, kamera, model (foto bukan daun ditolak), suara, dan halaman Cuaca sebelum wilayah dipilih. Cadangan, pemulihan, PDF, Tentang dan Lisensi dicek dengan build profile.
+- **Build rilis dengan Firebase** dipasang di HP dan berjalan: Beranda, Profil, Tentang, dan info penyakit. Mode admin menampilkan "belum tersedia" karena alamat server belum ada.
+- **Figma:** kuota MCP paket gratis masih habis per 1 Januari 2027. Seluruh layar sudah disiapkan dalam empat berkas di `D:\TUGAS AKHIR\desain_figma`, tinggal dikirim.
 - **Belum dicek:** masuk admin, aturan Firestore, unggah Drive dan pembaruan panduan dengan server sungguhan, cuaca sungguhan, GPS, daun asli lewat kamera pada build rilis, dan HP dengan RAM 2 GB.
 
 ## Langkah berikutnya
