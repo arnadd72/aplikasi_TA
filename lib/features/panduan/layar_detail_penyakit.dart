@@ -20,17 +20,17 @@ class LayarDetailPenyakit extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final teks = Theme.of(context).textTheme;
     return switch (ref.watch(semuaPanduanProvider)) {
-      AsyncData(value: final semua) => _isi(teks, semua.firstWhere((p) => p.kelas == kelas)),
+      AsyncData(value: final semua) => _isi(
+          teks, semua.firstWhere((p) => p.kelas == kelas), ref.watch(gambarPanduanProvider)),
       AsyncError() => Scaffold(appBar: AppBar(), body: const PanduanGagal()),
       _ => const Scaffold(),
     };
   }
 
-  Widget _isi(TextTheme teks, Panduan p) {
+  Widget _isi(TextTheme teks, Panduan p, ImageProvider Function(GambarPanduan) gambar) {
     final kecil = teks.labelSmall!.copyWith(color: Warna.tintaLembut);
     return KerangkaFoto(
-      // shortcut: satu gambar per kondisi, jadikan PageView saat admin bisa menambah gambar.
-      foto: AssetImage(p.gambar.first),
+      foto: gambar(p.sampul),
       labelFoto: 'Contoh foto ${kelas.nama}',
       tagHero: tagGambar(kelas),
       judul: kelas.nama,

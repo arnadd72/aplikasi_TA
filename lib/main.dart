@@ -45,6 +45,7 @@ typedef DataLokal = ({
   PengaturanRepository pengaturan,
   SimpananCuaca cuaca,
   Cadangan cadangan,
+  Directory folderPanduan,
 });
 
 /// Membuka data lokal selagi [LayarPembuka] tampil.
@@ -65,6 +66,7 @@ Future<Widget> siapkanAplikasi({
         pengaturanRepositoryProvider.overrideWithValue(data.pengaturan),
         simpananCuacaProvider.overrideWithValue(data.cuaca),
         cadanganProvider.overrideWithValue(data.cadangan),
+        folderPanduanProvider.overrideWithValue(data.folderPanduan),
       ],
       child: SipadiApp(
         lokasiAwal: profil.sudahSambutan ? Rute.beranda : Rute.sambutan,
@@ -94,5 +96,6 @@ Future<DataLokal> _bukaDataSqlite() async {
     pengaturan: PengaturanSqlite(db),
     cuaca: CacheCuaca(db),
     cadangan: cadangan,
+    folderPanduan: cadangan.panduan,
   );
 }

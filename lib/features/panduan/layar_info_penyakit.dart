@@ -81,13 +81,13 @@ class PanduanGagal extends StatelessWidget {
       );
 }
 
-class _Kartu extends StatelessWidget {
+class _Kartu extends ConsumerWidget {
   const _Kartu(this.panduan);
 
   final Panduan panduan;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final teks = Theme.of(context).textTheme;
     final k = panduan.kelas;
     return Material(
@@ -105,8 +105,12 @@ class _Kartu extends StatelessWidget {
                 enabled: !MediaQuery.disableAnimationsOf(context),
                 child: Hero(
                   tag: tagGambar(k),
-                  child: Image.asset(panduan.gambar.first,
-                      fit: BoxFit.cover, excludeFromSemantics: true),
+                  child: Image(
+                    image: ref.watch(gambarPanduanProvider)(panduan.sampul),
+                    fit: BoxFit.cover,
+                    excludeFromSemantics: true,
+                    errorBuilder: (_, _, _) => const ColoredBox(color: Warna.kartuTegas),
+                  ),
                 ),
               ),
             ),

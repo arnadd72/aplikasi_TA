@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:padi_scan/main.dart' show siapkanAplikasi;
 
@@ -14,7 +16,7 @@ void main() {
 
   testWidgets('basis data terbuka: pemasangan pertama mulai di Sambutan', (t) async {
     final app = await siapkanAplikasi(
-        bukaData: () async => (profil: ProfilMemori(), panduan: PanduanMemori(), pemeriksaan: PemeriksaanMemori(), lahan: LahanMemori(), pengaturan: PengaturanMemori(), cuaca: SimpananCuacaMemori(), cadangan: CadanganPalsu()));
+        bukaData: () async => (profil: ProfilMemori(), panduan: PanduanMemori(), pemeriksaan: PemeriksaanMemori(), lahan: LahanMemori(), pengaturan: PengaturanMemori(), cuaca: SimpananCuacaMemori(), cadangan: CadanganPalsu(), folderPanduan: Directory.systemTemp));
     await t.pumpWidget(app);
     await t.pumpAndSettle();
     expect(find.text('Daun sehat, panen selamat.'), findsOneWidget);

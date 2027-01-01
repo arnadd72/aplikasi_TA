@@ -104,7 +104,7 @@ class KerangkaFoto extends StatelessWidget {
                             TombolBulat(
                               ikon: Ikon.zoomOutMap,
                               label: 'Perbesar foto',
-                              ketuk: () => _perbesar(context),
+                              ketuk: () => perbesarFoto(context, foto, labelFoto),
                             ),
                           if (aksi case final a?) ...[const SizedBox(width: 8), a],
                         ],
@@ -161,30 +161,31 @@ class KerangkaFoto extends StatelessWidget {
       ],
     );
   }
+}
 
-  void _perbesar(BuildContext context) {
-    Navigator.of(context, rootNavigator: true).push(MaterialPageRoute<void>(
-      fullscreenDialog: true,
-      builder: (c) => Scaffold(
-        backgroundColor: Warna.tintaPekat,
-        body: Stack(
-          fit: StackFit.expand,
-          children: [
-            InteractiveViewer(
-              maxScale: 5,
-              child: Image(image: foto, fit: BoxFit.contain, semanticLabel: labelFoto),
-            ),
-            Positioned(
-              top: MediaQuery.paddingOf(c).top + 4,
-              left: 14,
-              child: TombolBulat(
-                  ikon: Ikon.close, label: 'Tutup', ketuk: () => Navigator.pop(c)),
-            ),
-          ],
-        ),
+/// Foto satu layar penuh yang bisa dicubit untuk memperbesar.
+void perbesarFoto(BuildContext context, ImageProvider foto, String? label) {
+  Navigator.of(context, rootNavigator: true).push(MaterialPageRoute<void>(
+    fullscreenDialog: true,
+    builder: (c) => Scaffold(
+      backgroundColor: Warna.tintaPekat,
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          InteractiveViewer(
+            maxScale: 5,
+            child: Image(image: foto, fit: BoxFit.contain, semanticLabel: label),
+          ),
+          Positioned(
+            top: MediaQuery.paddingOf(c).top + 4,
+            left: 14,
+            child:
+                TombolBulat(ikon: Ikon.close, label: 'Tutup', ketuk: () => Navigator.pop(c)),
+          ),
+        ],
       ),
-    ));
-  }
+    ),
+  ));
 }
 
 /// Tombol ikon putih 48 dp di atas foto.

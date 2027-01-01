@@ -31,7 +31,6 @@ abstract final class Rute {
   static const hasil = '/periksa/hasil';
   static const cuaca = '/cuaca';
   static const penyakit = '/penyakit';
-  static const konten = '/perbarui-konten';
   static const pulihkan = '/pulihkan';
   static const tentang = '/tentang';
   static const admin = '/admin';
@@ -83,7 +82,6 @@ GoRouter buatRouter({required String lokasiAwal}) {
           ),
         ],
       ),
-      _segera(Rute.konten, 'Perbarui konten'),
       GoRoute(path: Rute.pulihkan, builder: (_, _) => const LayarPulihkan()),
       GoRoute(path: Rute.tentang, builder: (_, _) => const LayarTentang()),
       _segera(Rute.admin, 'Mode admin'),

@@ -11,6 +11,7 @@ import '../../core/tema/tema.dart';
 import '../../core/widget/segmen.dart';
 import '../beranda/header_beranda.dart';
 import '../cadangan/cadangkan.dart';
+import '../panduan/sinkron.dart';
 import '../suara/suara.dart';
 import '../suara/tombol_dengarkan.dart';
 import 'lembar_avatar.dart';
@@ -196,8 +197,15 @@ class _LayarProfilState extends ConsumerState<LayarProfil> {
                             wadah: Warna.wadahLangit,
                             warna: Warna.diAtasWadahLangit,
                             judul: 'Perbarui konten',
-                            isi: 'Panduan bawaan aplikasi',
-                            tekan: () => context.push(Rute.konten),
+                            isi: switch (ref.watch(kontenProvider).value) {
+                              StatusKonten(berjalan: true) => 'Memeriksa panduan baru…',
+                              StatusKonten(tertunda: > 0 && final n) =>
+                                '$n panduan menunggu unduhan',
+                              StatusKonten(terakhir: final t?) =>
+                                'Terakhir diperiksa ${formatTanggal(t)}, ${formatJam(t)}',
+                              _ => 'Panduan bawaan aplikasi',
+                            },
+                            tekan: () => perbaruiKonten(context, ref),
                           ),
                         ],
                       ),

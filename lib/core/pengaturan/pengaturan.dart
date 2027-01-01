@@ -3,7 +3,7 @@ import 'package:sqflite/sqflite.dart';
 
 /// Nilai kecil yang harus diingat antarpembukaan, selain isi profil.
 /// Nama kunci tersimpan di basis data; jangan diubah.
-enum Kunci { wilayahCuaca, kecepatanSuara, cadanganTerakhir, kontenTerakhir }
+enum Kunci { wilayahCuaca, kecepatanSuara, cadanganTerakhir, kontenTerakhir, kontenTertunda }
 
 abstract interface class PengaturanRepository {
   Future<String?> baca(Kunci k);

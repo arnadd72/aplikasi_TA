@@ -47,12 +47,26 @@ class IsiPanduan extends StatelessWidget {
         );
     Widget isi(String s) => Align(
         alignment: AlignmentDirectional.centerStart, child: Text(s, style: teks.bodyMedium));
+    // Di Info penyakit, sampulnya sudah tampil di kepala layar.
+    List<Widget> foto(JenisGambar j) {
+      final g = [
+        for (final g in p.gambar)
+          if (g.jenis == j && !(gejalaDulu && identical(g, p.sampul))) g,
+      ];
+      return [if (g.isNotEmpty) _BarisFoto(g, p.kelas, key: Key('foto-${j.name}'))];
+    }
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (gejalaDulu) ...[judulUtama('Gejala'), isi(p.gejala)],
+        if (gejalaDulu) ...[
+          judulUtama('Gejala'),
+          isi(p.gejala),
+          ...foto(JenisGambar.gejala),
+        ],
         (gejalaDulu ? judul : judulUtama)(
             p.kelas == KelasDaun.daunSehat ? 'Pemeliharaan' : 'Penanganan'),
+        ...foto(JenisGambar.penanganan),
         for (final (i, l) in p.penanganan.indexed) _LangkahBernomor(i + 1, l, p.sumber),
         if (p.pencegahan.isNotEmpty)
           _BukaTutup('Pencegahan', [
@@ -71,11 +85,61 @@ class IsiPanduan extends StatelessWidget {
               ),
             for (final i in {for (final l in p.pencegahan) ?l.sumber}) _TombolSumber(p.sumber[i]),
           ]),
-        if (!gejalaDulu) _BukaTutup('Gejala', [isi(p.gejala)]),
+        if (p.kimia.isNotEmpty)
+          _BukaTutup('Pengendalian kimia', [
+            for (final (i, l) in p.kimia.indexed) _LangkahBernomor(i + 1, l, p.sumber),
+          ]),
+        if (!gejalaDulu)
+          _BukaTutup('Gejala', [isi(p.gejala), ...foto(JenisGambar.gejala)]),
         if (p.penyebab case final s?) _BukaTutup('Kemungkinan penyebab', [isi(s)]),
         if (p.kapanMintaBantuan case final s?)
           _BukaTutup('Kapan minta bantuan penyuluh', [isi(s)]),
       ],
+    );
+  }
+}
+
+/// Foto referensi berjajar; ketukan memperbesarnya.
+class _BarisFoto extends ConsumerWidget {
+  const _BarisFoto(this.gambar, this.kelas, {super.key});
+
+  final List<GambarPanduan> gambar;
+  final KelasDaun kelas;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final jenis = gambar.first.jenis.label(kelas).toLowerCase();
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: Row(
+        spacing: 8,
+        children: [
+          for (final (i, g) in gambar.indexed)
+            Expanded(
+              child: AspectRatio(
+                aspectRatio: gambar.length == 1 ? 16 / 9 : 1,
+                child: Material(
+                  color: Warna.kartuTegas,
+                  borderRadius: BorderRadius.circular(Bentuk.sedang),
+                  clipBehavior: Clip.antiAlias,
+                  child: Ink.image(
+                    image: ref.watch(gambarPanduanProvider)(g),
+                    fit: BoxFit.cover,
+                    onImageError: (_, _) {},
+                    child: Semantics(
+                      button: true,
+                      label: 'Perbesar foto $jenis ${i + 1} dari ${gambar.length}',
+                      child: InkWell(
+                        onTap: () => perbesarFoto(context, ref.read(gambarPanduanProvider)(g),
+                            'Foto $jenis ${kelas.nama}'),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

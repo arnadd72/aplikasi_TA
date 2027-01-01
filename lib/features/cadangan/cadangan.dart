@@ -247,7 +247,7 @@ Set<String> _namaFoto(Map<String, dynamic> data) => {
 Set<String> _gambarUnduhan(Map<String, dynamic> data) => {
       for (final p in data['panduan'] as List)
         for (final g in (jsonDecode((p as Map)['isi_json'] as String) as Map)['gambar'] as List)
-          if (!(g as String).startsWith('assets/')) g,
+          if (GambarPanduan.dariJson(g) case final g when !g.bawaan) g.berkas,
     };
 
 Future<String> _sidik(File f) async => '${await sha256.bind(f.openRead()).first}';
@@ -380,7 +380,7 @@ void _periksaData(Map<String, dynamic> data, Map<String, dynamic> berkas) {
         terbit: DateTime.fromMillisecondsSinceEpoch(p['terbit_ms'] as int));
     wajib(isi.kelas.id == p['kelas'] && panduan.add((isi.kelas.id, isi.versi)));
     for (final g in isi.gambar) {
-      if (!g.startsWith('assets/')) wajib(berkas['panduan/${id(g)}'] != null);
+      if (!g.bawaan) wajib(berkas['panduan/${id(g.berkas)}'] != null);
     }
   }
 

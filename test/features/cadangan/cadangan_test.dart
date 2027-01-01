@@ -157,7 +157,7 @@ void main() {
     await tujuan.cadangan.pulihkan(await tujuan.cadangan.periksa(c.zip));
     final repo = PanduanSqlite(tujuan.db);
     expect((await repo.aktif(KelasDaun.blasDaun)).versi, 0);
-    expect((await repo.versi(KelasDaun.blasDaun, 3)).gambar, ['abc.jpg']);
+    expect((await repo.versi(KelasDaun.blasDaun, 3)).gambar.single.berkas, 'abc.jpg');
     expect(File(join(tujuan.folder.path, 'panduan', 'abc.jpg')).readAsStringSync(), 'gambar');
   });
 

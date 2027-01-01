@@ -7,6 +7,7 @@ import '../core/jaringan/jaringan.dart';
 import '../core/tema/tema.dart';
 import '../features/cuaca/status_cuaca.dart';
 import '../features/deteksi/kamera.dart';
+import '../features/panduan/sinkron.dart';
 import '../features/profil/profil.dart';
 import 'rute.dart';
 
@@ -28,11 +29,19 @@ class _SipadiAppState extends ConsumerState<SipadiApp> {
   void initState() {
     super.initState();
     _bukaFotoTertinggal();
-    _siklus = AppLifecycleListener(onResume: _segarkan);
+    _siklus = AppLifecycleListener(onResume: _segarkan, onPause: _jeda);
+    Future(() {
+      if (mounted) ref.read(kontenProvider.notifier).segarkan();
+    });
   }
 
   /// Saat aplikasi aktif lagi atau internet pulih (PRD bagian 5).
-  void _segarkan() => ref.read(cuacaProvider.notifier).segarkan();
+  void _segarkan() {
+    ref.read(cuacaProvider.notifier).segarkan();
+    ref.read(kontenProvider.notifier).segarkan();
+  }
+
+  void _jeda() => ref.read(kontenProvider.notifier).jeda();
 
   Future<void> _bukaFotoTertinggal() async {
     final foto = await ref.read(sumberFotoProvider).fotoTertinggal();

@@ -60,6 +60,10 @@ class PanduanMemori implements PanduanRepository {
     diminta = (k, versi);
     return semua[k.index];
   }
+
+  @override
+  Future<void> pasang(PanduanTerbit p) async =>
+      semua[p.kelas.index] = Panduan.dariJson(p.isi, versi: p.versi, terbit: p.terbit);
 }
 
 /// Hasil tersimpan di memori. [gagal] meniru penyimpanan penuh.
@@ -240,6 +244,7 @@ Future<void> pasangAplikasi(
     overrides: [
       profilRepositoryProvider.overrideWithValue(repo ?? ProfilMemori()),
       panduanRepositoryProvider.overrideWithValue(panduan ?? PanduanMemori()),
+      folderPanduanProvider.overrideWithValue(Directory('folder-panduan-tidak-ada')),
       pemeriksaanRepositoryProvider.overrideWithValue(pemeriksaan ?? PemeriksaanMemori()),
       lahanRepositoryProvider.overrideWithValue(lahan ?? LahanMemori()),
       bukaKameraProvider.overrideWithValue((kamera ?? KameraPalsu()).buka),

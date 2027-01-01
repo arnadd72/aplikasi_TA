@@ -1,6 +1,9 @@
 import 'dart:convert';
+import 'dart:io';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:path/path.dart' show join;
 import 'package:sqflite/sqflite.dart';
 
 import '../deteksi/kelas_daun.dart';
@@ -12,12 +15,63 @@ class Sumber {
       : judul = j['judul'] as String,
         lembaga = j['lembaga'] as String,
         tahun = j['tahun'] as int?,
-        tautan = j['tautan'] as String;
+        tautan = j['tautan'] as String,
+        resmi = j['resmi'] as bool? ?? false;
 
   final String judul;
   final String lembaga;
   final int? tahun;
   final String tautan;
+
+  /// Terbitan lembaga resmi, misalnya Dinas Pertanian. Wajib untuk pengendalian kimia.
+  final bool resmi;
+}
+
+/// Yang ditunjukkan gambar referensi.
+enum JenisGambar {
+  gejala,
+  penanganan;
+
+  String label(KelasDaun k) => switch ((this, k)) {
+        (gejala, KelasDaun.daunSehat) => 'Ciri sehat',
+        (gejala, _) => 'Gejala',
+        (penanganan, KelasDaun.daunSehat) => 'Pemeliharaan',
+        (penanganan, _) => 'Penanganan',
+      };
+}
+
+class GambarPanduan {
+  const GambarPanduan(
+      {required this.berkas, this.jenis = JenisGambar.gejala, this.fileId, this.kunci});
+
+  /// Panduan bawaan hanya menulis alamat asetnya.
+  factory GambarPanduan.dariJson(Object? j) => j is String
+      ? GambarPanduan(berkas: j)
+      : GambarPanduan(
+          berkas: (j! as Map<String, dynamic>)['berkas'] as String,
+          jenis: JenisGambar.values.byName((j as Map<String, dynamic>)['jenis'] as String),
+          fileId: j['fileId'] as String?,
+          kunci: j['kunci'] as String?,
+        );
+
+  /// Aset aplikasi, atau nama berkas unduhan: sidik SHA-256 isinya.
+  final String berkas;
+  final JenisGambar jenis;
+
+  /// Berkas di Google Drive dan kunci sumber dayanya. Kosong bila belum diunggah.
+  final String? fileId;
+  final String? kunci;
+
+  bool get bawaan => berkas.startsWith('assets/');
+
+  Map<String, dynamic> keJson() =>
+      {'berkas': berkas, 'jenis': jenis.name, 'fileId': ?fileId, 'kunci': ?kunci};
+
+  GambarPanduan salin({JenisGambar? jenis, String? fileId, String? kunci}) => GambarPanduan(
+      berkas: berkas,
+      jenis: jenis ?? this.jenis,
+      fileId: fileId ?? this.fileId,
+      kunci: kunci ?? this.kunci);
 }
 
 class Langkah {
@@ -45,10 +99,11 @@ class Panduan {
         pengantarPencegahan = j['pengantar_pencegahan'] as String?,
         pencegahan = _langkah(j['pencegahan']),
         kapanMintaBantuan = j['minta_bantuan'] as String?,
+        kimia = _langkah(j['kimia'] ?? const []),
         sumber = [
           for (final s in j['sumber'] as List) Sumber.dariJson(s as Map<String, dynamic>)
         ],
-        gambar = (j['gambar'] as List).cast<String>(),
+        gambar = (j['gambar'] as List).map(GambarPanduan.dariJson).toList(),
         kreditGambar = j['kredit_gambar'] as String;
 
   final KelasDaun kelas;
@@ -62,8 +117,17 @@ class Panduan {
   final String? pengantarPencegahan;
   final List<Langkah> pencegahan;
   final String? kapanMintaBantuan;
+
+  /// Hanya ada bila admin mengisinya, selalu dengan sumber resmi.
+  final List<Langkah> kimia;
   final List<Sumber> sumber;
-  final List<String> gambar;
+
+  /// Satu sampai tiga, urut tampil.
+  final List<GambarPanduan> gambar;
+
+  /// Foto kepala layar dan kartu.
+  GambarPanduan get sampul =>
+      gambar.firstWhere((g) => g.jenis == JenisGambar.gejala, orElse: () => gambar.first);
 
   /// Wajib tampil: sebagian foto berlisensi CC BY dan CC BY-SA.
   final String kreditGambar;
@@ -80,6 +144,7 @@ class Panduan {
       kelas == KelasDaun.daunSehat ? 'Pemeliharaan.' : 'Penanganan.',
       ...langkah(penanganan),
       if (pencegahan.isNotEmpty) ...['Pencegahan.', ?pengantarPencegahan, ...langkah(pencegahan)],
+      if (kimia.isNotEmpty) ...['Pengendalian kimia.', ...langkah(kimia)],
       if (!gejalaDulu) ...g,
       if (penyebab case final s?) ...['Kemungkinan penyebab.', s],
       if (kapanMintaBantuan case final s?) ...['Kapan minta bantuan penyuluh.', s],
@@ -128,6 +193,20 @@ abstract interface class PanduanRepository {
 
   /// Versi tertentu, walau sudah tidak aktif.
   Future<Panduan> versi(KelasDaun k, int versi);
+
+  /// Mengaktifkan versi terbit. Versi lama tetap tersimpan untuk riwayat.
+  Future<void> pasang(PanduanTerbit p);
+}
+
+/// Panduan dari server yang belum diperiksa.
+class PanduanTerbit {
+  const PanduanTerbit(
+      {required this.kelas, required this.versi, required this.terbit, required this.isi});
+
+  final KelasDaun kelas;
+  final int versi;
+  final DateTime terbit;
+  final Map<String, dynamic> isi;
 }
 
 class PanduanSqlite implements PanduanRepository {
@@ -152,6 +231,23 @@ class PanduanSqlite implements PanduanRepository {
           where: 'kelas = ? AND versi = ?', whereArgs: [k.id, versi]))
       .single);
 
+  // shortcut: versi lama yang tidak dirujuk riwayat ikut tersimpan. Pangkas bila
+  // penerbitan menjadi sering; satu versi paling besar sekitar 1 MB.
+  @override
+  Future<void> pasang(PanduanTerbit p) => _db.transaction((t) async {
+        await t.update('panduan', {'aktif': 0}, where: 'kelas = ?', whereArgs: [p.kelas.id]);
+        await t.insert(
+            'panduan',
+            {
+              'kelas': p.kelas.id,
+              'versi': p.versi,
+              'aktif': 1,
+              'terbit_ms': p.terbit.millisecondsSinceEpoch,
+              'isi_json': jsonEncode({...p.isi, 'kelas': p.kelas.id}),
+            },
+            conflictAlgorithm: ConflictAlgorithm.replace);
+      });
+
   Panduan _baca(Map<String, Object?> b) => Panduan.dariJson(
         jsonDecode(b['isi_json']! as String) as Map<String, dynamic>,
         versi: b['versi']! as int,
@@ -165,3 +261,13 @@ final panduanRepositoryProvider =
 
 final semuaPanduanProvider =
     FutureProvider<List<Panduan>>((ref) => ref.watch(panduanRepositoryProvider).semuaAktif());
+
+/// Folder gambar panduan yang diunduh. Di-override di `main`.
+final folderPanduanProvider =
+    Provider<Directory>((_) => throw UnimplementedError('folderPanduanProvider'));
+
+/// Gambar dari aset, atau dari [folderPanduanProvider].
+final gambarPanduanProvider = Provider<ImageProvider Function(GambarPanduan)>((ref) => (g) =>
+    g.bawaan
+        ? AssetImage(g.berkas)
+        : FileImage(File(join(ref.read(folderPanduanProvider).path, g.berkas))));

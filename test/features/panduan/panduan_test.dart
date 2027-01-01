@@ -148,7 +148,7 @@ void main() {
     test('setiap anjuran penyakit punya sumber lengkap dan gambar ada', () {
       for (final p in semua) {
         for (final g in p.gambar) {
-          expect(File(g).existsSync(), isTrue, reason: g);
+          expect(File(g.berkas).existsSync(), isTrue, reason: g.berkas);
         }
         expect(p.gambar.length, inInclusiveRange(1, 3));
         if (p.kelas == KelasDaun.daunSehat) continue;
