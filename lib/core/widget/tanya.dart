@@ -7,10 +7,12 @@ Future<bool> tanya(BuildContext context,
         {required String judul,
         required String isi,
         required String aksi,
+        IconData? ikon,
         bool bahaya = false}) async =>
     await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
+        icon: ikon == null ? null : Icon(ikon, color: Warna.diAtasWadahPeringatan),
         title: Text(judul),
         content: Text(isi),
         actions: [

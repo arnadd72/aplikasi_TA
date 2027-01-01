@@ -5,10 +5,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/rute.dart';
+import '../../core/format/format.dart';
 import '../../core/tema/ikon.dart';
 import '../../core/tema/tema.dart';
 import '../../core/widget/segmen.dart';
 import '../beranda/header_beranda.dart';
+import '../cadangan/cadangkan.dart';
 import '../suara/suara.dart';
 import '../suara/tombol_dengarkan.dart';
 import 'lembar_avatar.dart';
@@ -187,7 +189,7 @@ class _LayarProfilState extends ConsumerState<LayarProfil> {
                         ],
                       ),
                       const _LabelGrup('Panduan penyakit'),
-                      const _Grup(
+                      _Grup(
                         anak: [
                           _Baris(
                             ikon: Ikon.sync,
@@ -195,34 +197,37 @@ class _LayarProfilState extends ConsumerState<LayarProfil> {
                             warna: Warna.diAtasWadahLangit,
                             judul: 'Perbarui konten',
                             isi: 'Panduan bawaan aplikasi',
-                            rute: Rute.konten,
+                            tekan: () => context.push(Rute.konten),
                           ),
                         ],
                       ),
                       const _LabelGrup('Data Anda'),
-                      const _Grup(
+                      _Grup(
                         anak: [
                           _Baris(
                             ikon: Ikon.backup,
                             wadah: Warna.wadahPrimer,
                             warna: Warna.diAtasWadahPrimer,
                             judul: 'Cadangkan data',
-                            isi: 'Belum pernah dicadangkan',
-                            rute: Rute.cadangkan,
+                            isi: switch (ref.watch(cadanganTerakhirProvider).value) {
+                              final t? => 'Terakhir ${formatTanggal(t)}, ${formatJam(t)}',
+                              null => 'Belum pernah dicadangkan',
+                            },
+                            tekan: () => cadangkanData(context, ref),
                           ),
-                          Divider(height: 1, indent: 14, endIndent: 14, color: Warna.garis),
+                          const Divider(height: 1, indent: 14, endIndent: 14, color: Warna.garis),
                           _Baris(
                             ikon: Ikon.settingsBackupRestore,
                             wadah: Warna.wadahPeringatan,
                             warna: Warna.diAtasWadahPeringatan,
                             judul: 'Pulihkan data',
                             isi: 'Dari berkas ZIP SIPADI',
-                            rute: Rute.pulihkan,
+                            tekan: () => context.push(Rute.pulihkan),
                           ),
                         ],
                       ),
                       const SizedBox(height: 12),
-                      const _Grup(
+                      _Grup(
                         anak: [
                           _Baris(
                             ikon: Ikon.info,
@@ -230,7 +235,7 @@ class _LayarProfilState extends ConsumerState<LayarProfil> {
                             warna: Warna.tintaLembut,
                             judul: 'Tentang aplikasi',
                             isi: 'Versi, sumber data dan lisensi',
-                            rute: Rute.tentang,
+                            tekan: () => context.push(Rute.tentang),
                           ),
                         ],
                       ),
@@ -344,7 +349,7 @@ class _Baris extends StatelessWidget {
     required this.warna,
     required this.judul,
     required this.isi,
-    required this.rute,
+    required this.tekan,
   });
 
   final IconData ikon;
@@ -352,7 +357,7 @@ class _Baris extends StatelessWidget {
   final Color warna;
   final String judul;
   final String isi;
-  final String rute;
+  final VoidCallback tekan;
 
   @override
   Widget build(BuildContext context) {
@@ -361,7 +366,7 @@ class _Baris extends StatelessWidget {
       child: Semantics(
         button: true,
         child: InkWell(
-          onTap: () => context.push(rute),
+          onTap: tekan,
           child: Container(
             constraints: const BoxConstraints(minHeight: 64),
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),

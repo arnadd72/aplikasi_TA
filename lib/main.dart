@@ -11,6 +11,7 @@ import 'app/rute.dart';
 import 'core/berkas/sisa_cache.dart';
 import 'core/db/basis_data.dart';
 import 'core/pengaturan/pengaturan.dart';
+import 'features/cadangan/cadangan.dart';
 import 'features/cuaca/cuaca.dart';
 import 'features/cuaca/status_cuaca.dart';
 import 'features/deteksi/pemeriksaan.dart';
@@ -18,6 +19,7 @@ import 'features/lahan/lahan.dart';
 import 'features/panduan/panduan.dart';
 import 'features/pembuka/layar_pembuka.dart';
 import 'features/profil/profil.dart';
+import 'features/tentang/layar_tentang.dart' show daftarkanLisensi;
 
 void main() {
   final ikatan = WidgetsFlutterBinding.ensureInitialized();
@@ -28,6 +30,7 @@ void main() {
     systemNavigationBarIconBrightness: Brightness.dark,
     systemNavigationBarContrastEnforced: false,
   ));
+  daftarkanLisensi();
   runApp(LayarPembuka(
     aplikasi: siapkanAplikasi(),
     mulai: ikatan.waitUntilFirstFrameRasterized,
@@ -41,6 +44,7 @@ typedef DataLokal = ({
   LahanRepository lahan,
   PengaturanRepository pengaturan,
   SimpananCuaca cuaca,
+  Cadangan cadangan,
 });
 
 /// Membuka data lokal selagi [LayarPembuka] tampil.
@@ -60,6 +64,7 @@ Future<Widget> siapkanAplikasi({
         lahanRepositoryProvider.overrideWithValue(data.lahan),
         pengaturanRepositoryProvider.overrideWithValue(data.pengaturan),
         simpananCuacaProvider.overrideWithValue(data.cuaca),
+        cadanganProvider.overrideWithValue(data.cadangan),
       ],
       child: SipadiApp(
         lokasiAwal: profil.sudahSambutan ? Rute.beranda : Rute.sambutan,
@@ -73,9 +78,14 @@ Future<Widget> siapkanAplikasi({
 
 Future<DataLokal> _bukaDataSqlite() async {
   final db = await bukaBasisData(panduanAwal: await rootBundle.loadString(asetPanduan));
-  final foto = Directory(join(dirname(db.path), 'foto'));
+  final data = Directory(dirname(db.path));
   // Di Android letaknya selalu di samping folder basis data.
-  bersihkanCache(Directory(join(dirname(dirname(db.path)), 'cache'))).ignore();
+  final cache = Directory(join(data.parent.path, 'cache'));
+  bersihkanCache(cache).ignore();
+  final cadangan = CadanganSqlite(db, data: data, cache: cache);
+  // Ditunggu, supaya tidak bersamaan dengan foto baru yang sedang disimpan.
+  await cadangan.rapikanBilaTerputus();
+  final foto = cadangan.foto;
   return (
     profil: ProfilSqlite(db),
     panduan: PanduanSqlite(db),
@@ -83,5 +93,6 @@ Future<DataLokal> _bukaDataSqlite() async {
     lahan: LahanSqlite(db, foto),
     pengaturan: PengaturanSqlite(db),
     cuaca: CacheCuaca(db),
+    cadangan: cadangan,
   );
 }

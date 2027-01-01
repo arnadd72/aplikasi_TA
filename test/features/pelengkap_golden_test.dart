@@ -56,4 +56,34 @@ void main() {
     await muatGambar(t);
     await cocok(t, 'cuaca_kosong');
   });
+
+  testWidgets('cadangkan: peringatan, lalu ringkasan', (t) async {
+    await pasangAplikasi(t, lokasiAwal: Rute.profil);
+    await muatGambar(t);
+    await t.ensureVisible(find.text('Cadangkan data'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Cadangkan data'));
+    await t.pumpAndSettle();
+    await cocok(t, 'cadangkan');
+    await t.tap(find.text('Lanjutkan'));
+    await t.pumpAndSettle();
+    await cocok(t, 'cadangkan_selesai');
+  });
+
+  testWidgets('pulihkan: pilih berkas, ringkasan, persetujuan', (t) async {
+    await pasangAplikasi(t, lokasiAwal: Rute.pulihkan);
+    await cocok(t, 'pulihkan_pilih');
+    await t.tap(find.text('Pilih berkas cadangan'));
+    await t.pumpAndSettle();
+    await cocok(t, 'pulihkan');
+    await t.tap(find.text('Pulihkan data ini'));
+    await t.pumpAndSettle();
+    await cocok(t, 'pulihkan_setuju');
+  });
+
+  testWidgets('tentang', (t) async {
+    await pasangAplikasi(t, lokasiAwal: Rute.tentang);
+    await muatGambar(t);
+    await cocok(t, 'tentang');
+  });
 }

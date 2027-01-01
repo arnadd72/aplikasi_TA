@@ -212,7 +212,7 @@ void main() {
         findsOneWidget);
   });
 
-  for (final judul in ['Perbarui konten', 'Cadangkan data', 'Pulihkan data', 'Tentang aplikasi']) {
+  for (final judul in ['Perbarui konten', 'Pulihkan data', 'Tentang aplikasi']) {
     testWidgets('$judul membuka layarnya, Kembali ke Profil', (t) async {
       await pasang(t, ukuran: const Size(360, 1400));
       await t.tap(find.text(judul));

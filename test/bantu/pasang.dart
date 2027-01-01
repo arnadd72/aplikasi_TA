@@ -9,6 +9,8 @@ import 'package:padi_scan/app/app.dart';
 import 'package:padi_scan/app/rute.dart';
 import 'package:padi_scan/core/jaringan/jaringan.dart';
 import 'package:padi_scan/core/pengaturan/pengaturan.dart';
+import 'package:padi_scan/features/cadangan/berkas_hp.dart';
+import 'package:padi_scan/features/cadangan/cadangan.dart';
 import 'package:padi_scan/features/cuaca/layanan_cuaca.dart';
 import 'package:padi_scan/features/cuaca/status_cuaca.dart';
 import 'package:padi_scan/features/deteksi/kamera.dart';
@@ -19,6 +21,7 @@ import 'package:padi_scan/features/panduan/panduan.dart';
 import 'package:padi_scan/features/profil/profil.dart';
 import 'package:padi_scan/features/suara/suara.dart';
 
+import 'cadangan.dart';
 import 'cuaca.dart';
 import 'suara.dart';
 
@@ -217,6 +220,8 @@ Future<void> pasangAplikasi(
   PengaturanMemori? pengaturan,
   LayananCuacaPalsu? cuaca,
   MesinSuaraPalsu? suara,
+  CadanganPalsu? cadangan,
+  BerkasHpPalsu? berkasHp,
   List<Override> overrides = const [],
   String lokasiAwal = Rute.beranda,
   double atasStatus = 24,
@@ -243,6 +248,8 @@ Future<void> pasangAplikasi(
       simpananCuacaProvider.overrideWithValue(SimpananCuacaMemori()),
       layananCuacaProvider.overrideWithValue(cuaca ?? LayananCuacaPalsu()),
       mesinSuaraProvider.overrideWithValue(suara ?? MesinSuaraPalsu()),
+      cadanganProvider.overrideWithValue(cadangan ?? CadanganPalsu()),
+      berkasHpProvider.overrideWithValue(berkasHp ?? BerkasHpPalsu()),
       offlineProvider.overrideWith((_) => Stream.value(offline)),
       ...overrides,
     ],

@@ -79,6 +79,8 @@ flutter:
     - assets/gambar/avatar/
     - assets/gambar/splash/
     - assets/logo/
+    - assets/fonts/OFL.txt
+    - assets/fonts/IkonSipadi-LICENSE.txt
     - assets/model/
     - assets/panduan/
     - assets/panduan/gambar/

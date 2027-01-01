@@ -66,6 +66,11 @@ double? uraiLuas(String isi, {required bool ha}) {
   return m2.isFinite && m2 > 0 ? m2 : null;
 }
 
+/// "3,2 MB", atau "840 KB" di bawah 1 MB.
+String formatUkuran(int bita) => bita < 1000000
+    ? '${(bita / 1000).ceil()} KB'
+    : '${_desimal(bita / 1000000, 1)} MB';
+
 /// "27°C"
 String formatSuhu(double c) => '${_desimal(c, 0)}°C';
 

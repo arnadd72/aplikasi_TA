@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/beranda/layar_beranda.dart';
+import '../features/cadangan/layar_pulihkan.dart';
 import '../features/cuaca/layar_cuaca.dart';
 import '../features/deteksi/kelas_daun.dart';
 import '../features/deteksi/layar_hasil.dart';
@@ -15,6 +16,7 @@ import '../features/panduan/layar_info_penyakit.dart';
 import '../features/profil/layar_profil.dart';
 import '../features/riwayat/layar_riwayat.dart';
 import '../features/sambutan/layar_sambutan.dart';
+import '../features/tentang/layar_tentang.dart';
 import 'kerangka_navigasi.dart';
 import 'layar_segera.dart';
 
@@ -30,9 +32,9 @@ abstract final class Rute {
   static const cuaca = '/cuaca';
   static const penyakit = '/penyakit';
   static const konten = '/perbarui-konten';
-  static const cadangkan = '/cadangkan';
   static const pulihkan = '/pulihkan';
   static const tentang = '/tentang';
+  static const admin = '/admin';
 }
 
 GoRoute _segera(String jalur, String judul) =>
@@ -82,9 +84,9 @@ GoRouter buatRouter({required String lokasiAwal}) {
         ],
       ),
       _segera(Rute.konten, 'Perbarui konten'),
-      _segera(Rute.cadangkan, 'Cadangkan data'),
-      _segera(Rute.pulihkan, 'Pulihkan data'),
-      _segera(Rute.tentang, 'Tentang aplikasi'),
+      GoRoute(path: Rute.pulihkan, builder: (_, _) => const LayarPulihkan()),
+      GoRoute(path: Rute.tentang, builder: (_, _) => const LayarTentang()),
+      _segera(Rute.admin, 'Mode admin'),
     ],
   );
 }
