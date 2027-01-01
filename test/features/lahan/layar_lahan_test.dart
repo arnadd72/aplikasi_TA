@@ -154,6 +154,22 @@ void main() {
           ('Ciherang', 12000.0, DateTime(2026, 12, 1), 'Dekat jalan', fotoUji.path));
     });
 
+    testWidgets('memilih tanggal atau foto tidak memunculkan papan ketik lagi', (t) async {
+      await pasang(t, isi: []);
+      await ketuk(t, find.text('Tambah lahan'));
+      await ketuk(t, bidang('luas'));
+      expect(t.testTextInput.isVisible, isTrue);
+      await ketuk(t, find.byKey(const Key('isian-tanggal')));
+      await ketuk(t, find.text('Pilih'));
+      expect(t.testTextInput.isVisible, isFalse);
+
+      await ketuk(t, bidang('luas'));
+      await ketuk(t, find.text('Tambah foto'));
+      await t.tapAt(const Offset(10, 10));
+      await t.pumpAndSettle();
+      expect(t.testTextInput.isVisible, isFalse);
+    });
+
     testWidgets('luas bukan angka ditolak di bidangnya', (t) async {
       await pasang(t, isi: []);
       await ketuk(t, find.text('Tambah lahan'));
@@ -305,6 +321,28 @@ void main() {
       await ketuk(t, pilihan('Tanpa lahan'));
       expect(find.text('IR64 · Hari ke-45'), findsNothing);
     });
+  });
+
+  for (final skala in [1.0, 2.0]) {
+    testWidgets('hasil menampilkan varietas dan umur saat diperiksa pada teks $skala', (t) async {
+      await pasang(t,
+          lokasi: Rute.riwayat, skala: skala, ukuran: const Size(360, 2000));
+      await ketuk(t, find.textContaining('07.30'));
+      Finder kotak(String s) =>
+          find.descendant(of: find.byKey(const Key('kotak-hasil')), matching: find.text(s));
+      expect(kotak('IR64'), findsOneWidget);
+      expect(kotak('Hari 31'), findsOneWidget);
+      await periksa(t, kontras: skala == 2);
+      expect(t.takeException(), isNull);
+    });
+  }
+
+  testWidgets('hasil tanpa lahan hanya menampilkan skor', (t) async {
+    await pasang(t, lokasi: Rute.riwayat);
+    await ketuk(t, find.textContaining('09.00'));
+    expect(find.text('Skor'), findsOneWidget);
+    expect(find.text('Varietas'), findsNothing);
+    expect(find.text('Umur'), findsNothing);
   });
 
   testWidgets('hasil tersimpan membawa lahan yang dipilih', (t) async {

@@ -166,7 +166,7 @@ class _LayarMasukState extends ConsumerState<_LayarMasuk> {
   Future<void> _masuk() async {
     setState(() => _galatSandi = _sandi.text.isEmpty ? 'Kata sandi belum diisi' : null);
     if (!_emailTerisi() || _galatSandi != null || _berjalan) return;
-    FocusScope.of(context).unfocus();
+    FocusManager.instance.primaryFocus?.unfocus();
     setState(() => _berjalan = true);
     try {
       await ref.read(aksesAdminProvider.notifier).masuk(_email.text.trim(), _sandi.text);

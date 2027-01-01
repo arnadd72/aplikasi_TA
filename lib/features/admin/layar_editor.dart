@@ -91,7 +91,7 @@ class _LayarEditorState extends ConsumerState<LayarEditor> {
   }
 
   Future<void> _pratinjau() async {
-    FocusScope.of(context).unfocus();
+    FocusManager.instance.primaryFocus?.unfocus();
     if (_draf.kekurangan().isNotEmpty) {
       ScaffoldMessenger.of(context)
         ..clearSnackBars()

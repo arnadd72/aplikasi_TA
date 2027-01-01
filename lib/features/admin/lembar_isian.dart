@@ -96,7 +96,7 @@ class _LembarLangkahState extends State<_LembarLangkah> {
   }
 
   Future<void> _pilihSumber() async {
-    FocusScope.of(context).unfocus();
+    FocusManager.instance.primaryFocus?.unfocus();
     final s = await tampilkanPilihan(context, 'Sumber anjuran',
         [for (final s in widget.sumber) (s, '${s.judul} (${s.lembaga})', null)],
         terpilih: _sumber);

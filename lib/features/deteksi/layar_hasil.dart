@@ -93,7 +93,7 @@ class _LayarHasilState extends ConsumerState<LayarHasil> {
       Dikenali() => (
           s.kelas.nama,
           IsiHasil(kelas: s.kelas, skor: s.skor, waktu: s.waktu, panduan: s.panduan,
-              lahan: ref.watch(lahanTerpilihProvider)?.nama),
+              lahan: ref.watch(lahanTerpilihProvider)),
           _bilahHasil(s)
         ),
       BelumDikenali() => (
@@ -224,7 +224,7 @@ class IsiHasil extends StatelessWidget {
   final double skor;
   final DateTime waktu;
   final Panduan panduan;
-  final String? lahan;
+  final Lahan? lahan;
 
   /// Tombol untuk mengganti [lahan], di bawah waktunya.
   final Widget? aksiLahan;
@@ -250,28 +250,13 @@ class IsiHasil extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 4),
-        Text([?lahan, '${formatTanggal(waktu)}, ${formatJam(waktu)}'].join(' · '),
+        Text([?lahan?.nama, '${formatTanggal(waktu)}, ${formatJam(waktu)}'].join(' · '),
             style: lembut),
         if (aksiLahan case final a?)
           Align(alignment: AlignmentDirectional.centerStart, child: a)
         else
           const SizedBox(height: 16),
-        MergeSemantics(
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-            decoration: BoxDecoration(
-                color: Warna.kartuTegas, borderRadius: BorderRadius.circular(Bentuk.sedang)),
-            child: Row(
-              spacing: 8,
-              children: [
-                Image.asset('assets/gambar/fluent/kaca_pembesar.png',
-                    width: 24, height: 24, excludeFromSemantics: true),
-                Expanded(child: Text('Skor', style: teks.labelLarge)),
-                Text(formatSkor(skor), style: teks.titleLarge),
-              ],
-            ),
-          ),
-        ),
+        _KotakHasil(skor: skor, varietas: lahan?.varietas, umur: lahan?.umur(waktu)),
         const SizedBox(height: 8),
         Text('Skor menunjukkan keyakinan model terhadap foto ini, bukan tingkat keparahan.',
             style: lembut),
@@ -291,6 +276,75 @@ class IsiHasil extends StatelessWidget {
           'Skor ${formatSkor(skor).replaceFirst('%', ' persen')}.',
         ]),
       ],
+    );
+  }
+}
+
+/// Skor, serta varietas dan umur tanaman saat diperiksa bila lahannya diketahui.
+/// Berjajar; pada teks besar atau bila hanya skor, satu baris per kotak.
+class _KotakHasil extends StatelessWidget {
+  const _KotakHasil({required this.skor, this.varietas, this.umur});
+
+  final double skor;
+  final String? varietas;
+  final String? umur;
+
+  @override
+  Widget build(BuildContext context) {
+    final teks = Theme.of(context).textTheme;
+    final isi = [
+      ('kaca_pembesar', 'Skor', formatSkor(skor)),
+      if (varietas case final v?) ('padi', 'Varietas', v),
+      if (umur case final u?) ('kalender', 'Umur', u.replaceFirst('ke-', '')),
+    ];
+    final berjajar = isi.length > 1 && MediaQuery.textScalerOf(context).scale(10) <= 13;
+    Widget kotak((String, String, String) k) {
+      final (gambar, label, nilai) = k;
+      final ikon = Image.asset('assets/gambar/fluent/$gambar.png',
+          width: berjajar ? 20 : 24, height: berjajar ? 20 : 24, excludeFromSemantics: true);
+      return MergeSemantics(
+        child: Container(
+          padding: EdgeInsets.symmetric(horizontal: berjajar ? 10 : 12, vertical: 10),
+          decoration: BoxDecoration(
+              color: Warna.kartuTegas, borderRadius: BorderRadius.circular(Bentuk.sedang)),
+          child: berjajar
+              ? Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 6,
+                  children: [
+                    Row(spacing: 5, children: [
+                      ikon,
+                      Expanded(
+                          child: Text(label,
+                              style: teks.labelMedium!.copyWith(color: Warna.tintaLembut))),
+                    ]),
+                    Text(nilai, style: teks.titleLarge!.copyWith(fontSize: 19)),
+                  ],
+                )
+              : Row(
+                  spacing: 8,
+                  children: [
+                    ikon,
+                    Expanded(child: Text(label, style: teks.labelLarge)),
+                    Expanded(
+                        child: Text(nilai, textAlign: TextAlign.end, style: teks.titleLarge)),
+                  ],
+                ),
+        ),
+      );
+    }
+
+    return KeyedSubtree(
+      key: const Key('kotak-hasil'),
+      child: berjajar
+          ? IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: 8,
+                children: [for (final k in isi) Expanded(child: kotak(k))],
+              ),
+            )
+          : Column(spacing: 8, children: [for (final k in isi) kotak(k)]),
     );
   }
 }

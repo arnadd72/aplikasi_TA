@@ -111,7 +111,7 @@ class _LayarFormLahanState extends ConsumerState<LayarFormLahan> {
   }
 
   Future<void> _pilihFoto() async {
-    FocusScope.of(context).unfocus();
+    FocusManager.instance.primaryFocus?.unfocus();
     final kamera = await tampilkanPilihan(context, 'Foto lahan',
         const [(true, 'Ambil dengan kamera', null), (false, 'Pilih dari galeri', null)]);
     if (kamera == null || !mounted) return;
@@ -130,7 +130,7 @@ class _LayarFormLahanState extends ConsumerState<LayarFormLahan> {
   }
 
   Future<void> _pilihTanggal() async {
-    FocusScope.of(context).unfocus();
+    FocusManager.instance.primaryFocus?.unfocus();
     final kini = ref.read(jamProvider)();
     final t = await showDatePicker(
       context: context,
@@ -151,7 +151,7 @@ class _LayarFormLahanState extends ConsumerState<LayarFormLahan> {
     });
     if (_namaKosong) return _fokusNama.requestFocus();
     if (_luasSalah) return _fokusLuas.requestFocus();
-    FocusScope.of(context).unfocus();
+    FocusManager.instance.primaryFocus?.unfocus();
     setState(() => _menyimpan = true);
     String? isi(TextEditingController c) => c.text.trim().isEmpty ? null : c.text.trim();
     try {

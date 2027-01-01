@@ -79,7 +79,7 @@ class LayarDetailRiwayat extends ConsumerWidget {
               skor: hasil.skor,
               waktu: hasil.waktu,
               panduan: p,
-              lahan: lahan?.nama,
+              lahan: lahan,
               aksiLahan: semua.isEmpty
                   ? null
                   : TextButton(
