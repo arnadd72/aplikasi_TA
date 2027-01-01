@@ -17,8 +17,10 @@ import 'package:padi_scan/features/deteksi/pemeriksaan.dart';
 import 'package:padi_scan/features/lahan/lahan.dart';
 import 'package:padi_scan/features/panduan/panduan.dart';
 import 'package:padi_scan/features/profil/profil.dart';
+import 'package:padi_scan/features/suara/suara.dart';
 
 import 'cuaca.dart';
+import 'suara.dart';
 
 /// Repositori profil di memori untuk tes widget.
 class ProfilMemori implements ProfilRepository {
@@ -214,6 +216,7 @@ Future<void> pasangAplikasi(
   SumberFotoPalsu? sumberFoto,
   PengaturanMemori? pengaturan,
   LayananCuacaPalsu? cuaca,
+  MesinSuaraPalsu? suara,
   List<Override> overrides = const [],
   String lokasiAwal = Rute.beranda,
   double atasStatus = 24,
@@ -239,6 +242,7 @@ Future<void> pasangAplikasi(
       pengaturanRepositoryProvider.overrideWithValue(pengaturan ?? PengaturanMemori()),
       simpananCuacaProvider.overrideWithValue(SimpananCuacaMemori()),
       layananCuacaProvider.overrideWithValue(cuaca ?? LayananCuacaPalsu()),
+      mesinSuaraProvider.overrideWithValue(suara ?? MesinSuaraPalsu()),
       offlineProvider.overrideWith((_) => Stream.value(offline)),
       ...overrides,
     ],

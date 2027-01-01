@@ -9,11 +9,13 @@ import '../../core/tema/ikon.dart';
 import '../../core/tema/tema.dart';
 import '../../core/widget/segmen.dart';
 import '../beranda/header_beranda.dart';
+import '../suara/suara.dart';
+import '../suara/tombol_dengarkan.dart';
 import 'lembar_avatar.dart';
 import 'lembar_ubah_nama.dart';
 import 'profil.dart';
 
-/// S20 Profil dan pengaturan. Bagian "Suara" menyusul bersama fitur TTS.
+/// S20 Profil dan pengaturan.
 class LayarProfil extends ConsumerStatefulWidget {
   const LayarProfil({super.key});
 
@@ -50,9 +52,15 @@ class _LayarProfilState extends ConsumerState<LayarProfil> {
     super.dispose();
   }
 
-  Future<void> _pilihUkuran(UkuranTeks u) async {
+  Future<void> _pilihUkuran(UkuranTeks u) =>
+      _simpan(() => ref.read(profilProvider.notifier).ubahUkuranTeks(u));
+
+  Future<void> _pilihKecepatan(KecepatanSuara k) =>
+      _simpan(() => ref.read(kecepatanSuaraProvider.notifier).ubah(k));
+
+  Future<void> _simpan(Future<void> Function() kerja) async {
     try {
-      await ref.read(profilProvider.notifier).ubahUkuranTeks(u);
+      await kerja();
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context)
@@ -138,6 +146,41 @@ class _LayarProfilState extends ConsumerState<LayarProfil> {
                                 const SizedBox(height: 12),
                                 Text('Contoh: periksa daun padi pagi ini.',
                                     style: teks.bodyLarge),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                      const _LabelGrup('Suara'),
+                      _Grup(
+                        anak: [
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(14, 8, 14, 14),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                Wrap(
+                                  alignment: WrapAlignment.spaceBetween,
+                                  crossAxisAlignment: WrapCrossAlignment.center,
+                                  children: [
+                                    Text('Kecepatan bicara',
+                                        style: teks.labelLarge!
+                                            .copyWith(fontWeight: FontWeight.w600)),
+                                    const TombolDengarkan(
+                                        ['Periksa daun padi pagi ini.'],
+                                        label: 'Coba suara'),
+                                  ],
+                                ),
+                                const SizedBox(height: 4),
+                                Segmen(
+                                  pilihan: [
+                                    for (final k in KecepatanSuara.values) (k, k.label)
+                                  ],
+                                  terpilih: ref.watch(kecepatanSuaraProvider).value ??
+                                      KecepatanSuara.sedang,
+                                  pilih: _pilihKecepatan,
+                                  bertumpuk: mq.textScaler.scale(1) > 1.45,
+                                ),
                               ],
                             ),
                           ),

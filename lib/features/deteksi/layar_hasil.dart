@@ -286,7 +286,10 @@ class IsiHasil extends StatelessWidget {
           const SizedBox(height: 8),
           Pita(ikon: Ikon.info, teks: s, warna: WarnaKondisi.hawarDaun),
         ],
-        IsiPanduan(panduan),
+        IsiPanduan(panduan, pembuka: [
+          kelas == KelasDaun.daunSehat ? 'Tidak tampak gejala.' : 'Dugaan penyakit dari foto.',
+          'Skor ${formatSkor(skor).replaceFirst('%', ' persen')}.',
+        ]),
       ],
     );
   }

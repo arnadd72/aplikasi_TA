@@ -7,6 +7,7 @@ import '../../core/tema/ikon.dart';
 import '../../core/tema/tema.dart';
 import '../../core/widget/kerangka_foto.dart';
 import '../deteksi/kelas_daun.dart';
+import '../suara/tombol_dengarkan.dart';
 import 'panduan.dart';
 
 String _identitas(Sumber s) => '${s.lembaga}, ${s.tahun ?? 'tanpa tahun'}';
@@ -14,12 +15,15 @@ String _identitas(Sumber s) => '${s.lembaga}, ${s.tahun ?? 'tanpa tahun'}';
 /// Isi satu panduan, dipakai hasil pemeriksaan dan Info penyakit (S05, S06, S16).
 /// Bagian yang kosong tidak ditampilkan.
 class IsiPanduan extends StatelessWidget {
-  const IsiPanduan(this.panduan, {super.key, this.gejalaDulu = false});
+  const IsiPanduan(this.panduan, {super.key, this.gejalaDulu = false, this.pembuka = const []});
 
   final Panduan panduan;
 
   /// Info penyakit membuka gejala lebih dulu; hasil pemeriksaan membuka penanganan.
   final bool gejalaDulu;
+
+  /// Dibacakan sebelum isi panduan, misalnya skor hasil pemeriksaan.
+  final List<String> pembuka;
 
   @override
   Widget build(BuildContext context) {
@@ -29,13 +33,26 @@ class IsiPanduan extends StatelessWidget {
           padding: const EdgeInsets.only(top: 24, bottom: 4),
           child: Semantics(header: true, child: Text(isi, style: teks.titleLarge)),
         );
+    // Judul pertama punya tombol di kanannya; turun sendiri pada teks besar.
+    Widget judulUtama(String s) => Padding(
+          padding: const EdgeInsets.only(top: 12, bottom: 4),
+          child: Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Semantics(header: true, child: Text(s, style: teks.titleLarge)),
+              TombolDengarkan([...pembuka, ...p.bacaan(gejalaDulu: gejalaDulu)]),
+            ],
+          ),
+        );
     Widget isi(String s) => Align(
         alignment: AlignmentDirectional.centerStart, child: Text(s, style: teks.bodyMedium));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (gejalaDulu) ...[judul('Gejala'), const SizedBox(height: 4), isi(p.gejala)],
-        judul(p.kelas == KelasDaun.daunSehat ? 'Pemeliharaan' : 'Penanganan'),
+        if (gejalaDulu) ...[judulUtama('Gejala'), isi(p.gejala)],
+        (gejalaDulu ? judul : judulUtama)(
+            p.kelas == KelasDaun.daunSehat ? 'Pemeliharaan' : 'Penanganan'),
         for (final (i, l) in p.penanganan.indexed) _LangkahBernomor(i + 1, l, p.sumber),
         if (p.pencegahan.isNotEmpty)
           _BukaTutup('Pencegahan', [

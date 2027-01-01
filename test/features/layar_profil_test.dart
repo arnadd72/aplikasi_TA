@@ -24,12 +24,10 @@ void main() {
     for (final s in [
       'Darto', 'Tersimpan di HP ini saja, tanpa akun', 'Ubah nama', 'Ukuran teks',
       'Contoh: periksa daun padi pagi ini.', 'Perbarui konten', 'Cadangkan data',
-      'Pulihkan data', 'Tentang aplikasi',
+      'Pulihkan data', 'Tentang aplikasi', 'Kecepatan bicara', 'Coba suara',
     ]) {
       expect(find.text(s), findsOneWidget, reason: s);
     }
-    // Suara belum dibuat, jadi tidak ditawarkan.
-    expect(find.text('Coba suara'), findsNothing);
   });
 
   testWidgets('ubah nama tersimpan dan tampil di Beranda', (t) async {

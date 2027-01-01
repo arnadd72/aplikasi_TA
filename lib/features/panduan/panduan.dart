@@ -68,6 +68,24 @@ class Panduan {
   /// Wajib tampil: sebagian foto berlisensi CC BY dan CC BY-SA.
   final String kreditGambar;
 
+  /// Kalimat untuk dibacakan, urut seperti di layar. Sumber tidak dibacakan.
+  List<String> bacaan({bool gejalaDulu = false}) {
+    List<String> langkah(List<Langkah> l) =>
+        [for (final (i, s) in l.indexed) '${i + 1}. ${s.judul}. ${s.isi ?? ''}'.trim()];
+    final g = ['Gejala.', gejala];
+    return [
+      '${kelas.nama}.',
+      ?catatan,
+      if (gejalaDulu) ...g,
+      kelas == KelasDaun.daunSehat ? 'Pemeliharaan.' : 'Penanganan.',
+      ...langkah(penanganan),
+      if (pencegahan.isNotEmpty) ...['Pencegahan.', ?pengantarPencegahan, ...langkah(pencegahan)],
+      if (!gejalaDulu) ...g,
+      if (penyebab case final s?) ...['Kemungkinan penyebab.', s],
+      if (kapanMintaBantuan case final s?) ...['Kapan minta bantuan penyuluh.', s],
+    ];
+  }
+
   static List<Langkah> _langkah(Object? j) =>
       [for (final l in j! as List) Langkah.dariJson(l as Map<String, dynamic>)];
 }
