@@ -316,6 +316,7 @@ Satu pemeriksaan tersimpan sebagai satu baris pada tabel pemeriksaan dengan laha
 | panduan | kelas + versi | Salinan teks, referensi, bagian opsional dan daftar gambar lokal sesuai versi. Versi 0 dari APK. Maksimal satu versi aktif per kelas. |
 | pemeriksaan | id, lahan_id opsional, kelas + versi | Satu foto, skor 0–1, identitas model dan versi panduan per baris. Jika lahan dihapus, hubungan lahan menjadi kosong. |
 | cache_cuaca | lokasi_id + jenis | Pisahkan data kondisi kini dan prakiraan agar batas simpannya dapat diterapkan masing-masing. |
+| pengaturan | kunci | Satu nilai teks per kunci, misalnya wilayah cuaca terpilih, kecepatan suara dan waktu cadangan terakhir. |
 
 Gunakan ID teks unik dari aplikasi kecuali ID profil. Kolom berakhiran `_ms` menyimpan milidetik UTC sejak epoch. Tampilkan jam sesuai zona waktu setempat. Semua jalur foto merupakan jalur relatif di ruang penyimpanan aplikasi. Validasi JSON, nilai tanggal, foto dan satuan luas sebelum penyimpanan.
 

@@ -342,7 +342,7 @@ Direvisi 31 Desember 2026 mengikuti contoh layar dari pengguna.
 - Tombol "Ganti foto" dan "Coba lagi". Pesan ini dibedakan dari skor rendah (PRD 5.3).
 
 ### S12 Riwayat
-- **Bilah atas:** judul "Riwayat", ikon cari dan menu "Ekspor PDF".
+- **Bilah atas:** judul "Riwayat", ikon cari dan ikon ekspor PDF. PDF berisi hasil yang sedang tampil, termasuk saringan dan pencariannya.
 - **Baris FilterChip:** Tanggal, Kondisi, Lahan. Masing-masing membuka bottom sheet pilihan.
 - **Daftar** dikelompokkan per tanggal ("Hari ini", "Kemarin", "12 Des 2026"). Isi butir: thumbnail 64 dp, chip kondisi, nama lahan dan jam, skor di kanan.
 - **Keadaan kosong:** "Belum ada pemeriksaan tersimpan" dengan tombol utama "Periksa daun".
@@ -351,7 +351,6 @@ Direvisi 31 Desember 2026 mengikuti contoh layar dari pengguna.
 - **Detail hasil lama:** susunan S05 tanpa tombol simpan, dengan panduan versi saat hasil disimpan. Tombol Hapus di kanan atas meminta konfirmasi.
 - **Pencarian** mencocokkan nama lahan, kondisi dan tanggal. Tombol Kembali menutupnya.
 - **Lahan:** nama lahan di baris dan saringan Lahan hanya tampil bila sudah ada lahan. Di detail, tombol "Kaitkan ke lahan" atau "Ganti lahan" ada di bawah waktu pemeriksaan.
-- **Menyusul:** ekspor PDF. Ikonnya belum ditampilkan.
 
 ### S14 Cuaca
 - **Kondisi kini:** suhu besar, kondisi, kelembapan, curah hujan dan angin.
@@ -385,7 +384,7 @@ Direvisi 31 Desember 2026 mengikuti contoh layar dari pengguna.
 - Opsional: Foto, Lokasi ("Pakai lokasi sekarang"), Luas (angka dengan satuan m² atau ha, disimpan dalam m²), Varietas (saran IR64, Ciherang, Inpari 32 dan isian bebas), Tanggal tanam (date picker) dan Catatan.
 - Tombol utama "Simpan lahan" menempel di bawah dan tetap terjangkau saat keyboard muncul.
 - Menutup form yang sudah diisi meminta konfirmasi: "Buang isian ini?".
-- **Menyusul:** Lokasi, dikerjakan bersama fitur Cuaca.
+- **Menyusul:** Lokasi lahan. Halaman Cuaca sudah ada, tetapi lahan belum bisa menyimpan lokasi.
 
 ### S20 Profil dan pengaturan
 Direvisi 31 Desember 2026.

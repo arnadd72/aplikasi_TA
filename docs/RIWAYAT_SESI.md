@@ -142,7 +142,34 @@ Cabang lokal `layar-lahan`, bertumpu di atas `layar-riwayat`. Belum digabung ke 
 - **Temuan yang belum diperbaiki:** pemilih foto Android meninggalkan salinan foto di folder cache aplikasi. Salinan itu tidak ikut terhapus saat hasil atau lahan dihapus, padahal dialognya menyebut salinan foto dihapus dari aplikasi.
 - Data uji sudah dihapus dari HP. Nama, ukuran teks dan avatar dikembalikan seperti semula.
 
+## Sesi 1 Januari 2027: menuju rilis
+
+Keempat cabang di atas sudah digabung ke `main` dan di-push (`2e3786f`) atas permintaan pengguna. Pekerjaan berikutnya ada di cabang lokal `menuju-rilis`, belum di-push.
+
+- **Permintaan pengguna:** aplikasi dibuat sampai siap dipasang petani. Firebase memakai proyek baru, cuaca diatur sampai benar-benar jalan, lalu seluruh desain dikirim ke Figma paling akhir.
+- **Mockup:** gambar daun buatan AI di halaman admin diganti foto daun asli.
+- **Cuaca (S14):** layar, kartu Beranda, pilih wilayah, dan simpanan offline. Perantara Cloudflare ada di `server/cuaca/`, tetapi belum dipasang. Selama itu cuaca tampil "belum tersedia". Basis data naik ke skema 6 (`cache_cuaca` dan `pengaturan`).
+- **Suara:** tombol "Dengarkan" di hasil dan info penyakit, serta kecepatan bicara di Profil.
+- **Cadangkan dan pulihkan (S21, S22):** ZIP berisi data, foto dan panduan. Isi berkas diperiksa dulu, dan data lama tetap utuh bila pemulihan gagal.
+- **Tentang (S23):** versi, sumber, dan lisensi. Lima ketukan pada versi membuka Mode admin, yang isinya belum ada.
+- **Riwayat:** ekspor PDF mengikuti saringan yang sedang aktif.
+- **Diperbaiki setelah uji di HP:** hasil yang pernah dihapus lalu dipulihkan dari cadangan kini tampil lagi di Riwayat.
+- **Salinan foto di cache** yang dulu tertinggal sekarang dibersihkan.
+- **Persiapan rilis:** kunci rilis dibaca dari `android/key.properties`, yang tidak ikut git. Tanpa berkas itu APK tidak bertanda tangan; kunci debug tidak lagi dipakai untuk rilis. Cadangan otomatis Google dimatikan. Langkahnya ada di `docs/RILIS.md`, dan draf privasi di `docs/KEBIJAKAN_PRIVASI.md`.
+- **Tes:** 347 tes lulus, satu dilewati.
+- **Dicek di HP dengan build rilis:** Beranda, Riwayat, kamera, model (foto bukan daun ditolak), suara, dan halaman Cuaca sebelum wilayah dipilih. Cadangan, pemulihan, PDF, Tentang dan Lisensi dicek dengan build profile.
+- **Belum dicek:** cuaca sungguhan, GPS, daun asli lewat kamera pada build rilis, dan HP dengan RAM 2 GB.
+
 ## Langkah berikutnya
+
+**Menunggu pengguna:**
+- `firebase login --reauth`, untuk mode admin dan pembaruan panduan;
+- kunci WeatherAPI dan login Cloudflare, untuk cuaca;
+- pembuatan kunci rilis menurut `docs/RILIS.md`.
+
+**Sesudah itu:** admin A01 sampai A05, sinkronisasi panduan dan "Perbarui konten", uji cuaca sungguhan, lalu desain lengkap ke Figma.
+
+**Urutan lama, untuk arsip:**
 
 1. **Rencana 2: deteksi penyakit dan info penyakit.** Selesai di cabang `deteksi-penyakit`; gabung ke `main` bila pengguna setuju.
 2. **Rencana 4–7** (lahan sudah selesai), masing-masing perlu rencana tersendiri:
