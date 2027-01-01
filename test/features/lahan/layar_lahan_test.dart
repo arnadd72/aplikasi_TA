@@ -337,6 +337,19 @@ void main() {
     });
   }
 
+  for (final (varietas, skala) in [('Ciherang', 1.15), ('Inpari 32 HDB', 1.0)]) {
+    testWidgets('varietas $varietas tidak terpotong pada teks $skala', (t) async {
+      await pasang(t,
+          isi: [Lahan(id: 'lor', nama: 'Lor', varietas: varietas, tanggalTanam: DateTime(2026, 11))],
+          lokasi: Rute.riwayat,
+          skala: skala,
+          ukuran: const Size(360, 2000));
+      await ketuk(t, find.textContaining('07.30'));
+      // Dua baris tingginya lebih dari 45.
+      expect(t.getSize(find.text(varietas)).height, lessThan(40));
+    });
+  }
+
   testWidgets('hasil tanpa lahan hanya menampilkan skor', (t) async {
     await pasang(t, lokasi: Rute.riwayat);
     await ketuk(t, find.textContaining('09.00'));

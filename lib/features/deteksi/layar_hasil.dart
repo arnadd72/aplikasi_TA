@@ -281,7 +281,7 @@ class IsiHasil extends StatelessWidget {
 }
 
 /// Skor, serta varietas dan umur tanaman saat diperiksa bila lahannya diketahui.
-/// Berjajar; pada teks besar atau bila hanya skor, satu baris per kotak.
+/// Berjajar bila semua isinya muat satu baris, selain itu kotaknya bersusun.
 class _KotakHasil extends StatelessWidget {
   const _KotakHasil({required this.skor, this.varietas, this.umur});
 
@@ -297,8 +297,14 @@ class _KotakHasil extends StatelessWidget {
       if (varietas case final v?) ('padi', 'Varietas', v),
       if (umur case final u?) ('kalender', 'Umur', u.replaceFirst('ke-', '')),
     ];
-    final berjajar = isi.length > 1 && MediaQuery.textScalerOf(context).scale(10) <= 13;
-    Widget kotak((String, String, String) k) {
+    final gayaLabel = teks.labelMedium!.copyWith(color: Warna.tintaLembut);
+    final gayaNilai = teks.titleLarge!.copyWith(fontSize: 19);
+    double lebar(String s, TextStyle gaya) => TextPainter.computeWidth(
+        text: TextSpan(text: s, style: gaya),
+        textDirection: TextDirection.ltr,
+        textScaler: MediaQuery.textScalerOf(context));
+
+    Widget kotak((String, String, String) k, bool berjajar) {
       final (gambar, label, nilai) = k;
       final ikon = Image.asset('assets/gambar/fluent/$gambar.png',
           width: berjajar ? 20 : 24, height: berjajar ? 20 : 24, excludeFromSemantics: true);
@@ -316,9 +322,9 @@ class _KotakHasil extends StatelessWidget {
                       ikon,
                       Expanded(
                           child: Text(label,
-                              style: teks.labelMedium!.copyWith(color: Warna.tintaLembut))),
+                              style: gayaLabel)),
                     ]),
-                    Text(nilai, style: teks.titleLarge!.copyWith(fontSize: 19)),
+                    Text(nilai, style: gayaNilai),
                   ],
                 )
               : Row(
@@ -334,17 +340,22 @@ class _KotakHasil extends StatelessWidget {
       );
     }
 
-    return KeyedSubtree(
+    return LayoutBuilder(
       key: const Key('kotak-hasil'),
-      child: berjajar
-          ? IntrinsicHeight(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: 8,
-                children: [for (final k in isi) Expanded(child: kotak(k))],
-              ),
-            )
-          : Column(spacing: 8, children: [for (final k in isi) kotak(k)]),
+      builder: (context, batas) {
+        final muat = (batas.maxWidth - 8 * (isi.length - 1)) / isi.length - 20;
+        final berjajar = isi.length > 1 &&
+            isi.every((k) => lebar(k.$2, gayaLabel) + 25 <= muat && lebar(k.$3, gayaNilai) <= muat);
+        return berjajar
+            ? IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: 8,
+                  children: [for (final k in isi) Expanded(child: kotak(k, true))],
+                ),
+              )
+            : Column(spacing: 8, children: [for (final k in isi) kotak(k, false)]);
+      },
     );
   }
 }
