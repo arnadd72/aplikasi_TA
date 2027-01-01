@@ -109,7 +109,7 @@ Dokumen ini merangkum percakapan pengembangan SIPADI bersama Claude, supaya peke
 - **Bagian "Suara" belum ditampilkan** karena TTS belum dibuat.
 - **Tes:** 227 tes lulus, satu dilewati. `flutter analyze` bersih.
 - **Dicek di HP:** tampilan Profil sesuai mockup. Nama yang tampil dua kali saat halaman digulir sudah diperbaiki sesudahnya.
-- **Belum diuji di HP:** ganti nama, ukuran teks, pilih avatar dan perbaikan nama dobel. APK barunya sudah dibangun, tetapi HP terlepas dari laptop sebelum dipasang.
+- **Dicek di HP (1 Januari 2027):** ganti nama, ukuran teks Terbesar, pilih avatar, dan nama yang tidak lagi tampil dobel. Setelan tetap ada setelah aplikasi ditutup paksa. Pembaruan basis data dari skema 3 ke 5 juga berjalan di HP.
 - **Figma belum diperbarui:** kuota MCP paket Starter (20 panggilan per bulan) habis. Berkas siap kirim ada di `D:\TUGAS AKHIR\desain_figma`: 19 layar periksa, info penyakit dan Profil, serta 3 layar Beranda yang ikonnya sudah baru.
 
 ## Sesi 1 Januari 2027: halaman Riwayat (S12)
@@ -122,7 +122,7 @@ Cabang lokal `layar-riwayat`, bertumpu di atas `layar-profil`. Belum digabung ke
 - **Setelah "Simpan hasil"**, pesan "Hasil tersimpan" sekarang punya tombol "Lihat" ke Riwayat.
 - **Belum ada saat itu:** pencarian dan saringan Lahan (menyusul di cabang `layar-lahan`) serta ekspor PDF.
 - **Tes:** 251 tes lulus, satu dilewati. `flutter analyze` bersih. Skema basis data tidak berubah.
-- **Belum diuji di HP** karena HP belum bisa dicolok.
+- **Dicek di HP (1 Januari 2027):** daftar, pencarian, saringan lahan, hasil kosong, membuka hasil lama, ganti lahan, dan hapus hasil. Saringan Tanggal dan Kondisi belum dicoba di HP, baru lewat tes otomatis.
 
 ## Sesi 1 Januari 2027: halaman Lahan (S17 sampai S19)
 
@@ -138,9 +138,9 @@ Cabang lokal `layar-lahan`, bertumpu di atas `layar-riwayat`. Belum digabung ke 
 - **Belum ada:** lokasi lahan (menunggu Cuaca) dan ekspor PDF.
 - **Batas yang diketahui:** bila Android mematikan aplikasi saat petani memotret dari form lahan, foto itu dibuka di layar Periksa saat aplikasi dibuka lagi.
 - **Tes:** 293 tes lulus, satu dilewati. `flutter analyze` bersih. Jalankan `beranda_golden_test.dart` utuh dalam satu proses, karena gambar "lahan kosong" bisa bergeser satu piksel bila urutan tesnya berubah.
-- **Dicek di HP (sebagian, 1 Januari 2027):** pembaruan basis data ke skema 5 dengan profil dan empat panduan tetap ada, halaman Lahan kosong, form tambah lahan (nama kosong ditolak, 1,2 ha, saran varietas, kalender Indonesia, foto galeri), daftar lahan, dan detail lahan.
-- **Belum dicek di HP** karena layar HP terkunci lagi: ubah dan hapus lahan, dialog "Buang isian ini?", kartu lahan di Beranda, pemeriksaan daun dengan lahan dipilih, dan halaman Riwayat (saringan, pencarian, ganti lahan, hapus).
-- **Data uji masih ada di HP dan harus dihapus setelah pengecekan:** lahan "Uji SIPADI", serta `sipadi_uji_lahan.jpg` dan `sipadi_uji_daun.jpg` di folder Pictures, dan `/sdcard/ui.xml`.
+- **Dicek di HP (1 Januari 2027):** pembaruan basis data ke skema 5 dengan profil dan empat panduan tetap ada, halaman Lahan kosong, form tambah dan ubah lahan, dialog "Buang isian ini?", daftar, detail, kartu lahan di Beranda, memilih lahan sebelum memeriksa daun, daftar pemeriksaan di detail lahan, dan hapus lahan (riwayatnya tetap ada). Semuanya sesuai.
+- **Temuan yang belum diperbaiki:** pemilih foto Android meninggalkan salinan foto di folder cache aplikasi. Salinan itu tidak ikut terhapus saat hasil atau lahan dihapus, padahal dialognya menyebut salinan foto dihapus dari aplikasi.
+- Data uji sudah dihapus dari HP. Nama, ukuran teks dan avatar dikembalikan seperti semula.
 
 ## Langkah berikutnya
 
