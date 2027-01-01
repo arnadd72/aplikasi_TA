@@ -82,6 +82,12 @@ class _LayarRiwayatState extends ConsumerState<LayarRiwayat> {
   @override
   Widget build(BuildContext context) {
     final riwayat = ref.watch(riwayatProvider);
+    // Hasil yang muncul lagi berarti datanya dipulihkan dari cadangan.
+    ref.listen(riwayatProvider, (_, baru) {
+      if (baru case AsyncData(:final value, isLoading: false)) {
+        _dihapus.removeWhere((id, _) => value.any((p) => p.id == id));
+      }
+    });
     final lahan = ref.watch(lahanProvider).value ?? const [];
     final tersimpan = riwayat.value ?? const <Pemeriksaan>[];
     final tampil = tersimpan.where(_penyaring(lahan)).toList();

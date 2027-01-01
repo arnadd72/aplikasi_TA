@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -180,6 +181,16 @@ void main() {
     expect(find.text('Kemarin'), findsNothing);
     expect(baris('a'), findsOneWidget);
     expect(find.text('Hasil dihapus'), findsOneWidget);
+  });
+
+  testWidgets('hasil yang dihapus tampil lagi setelah data dipulihkan', (t) async {
+    await pasang(t);
+    await hapus(t, 'c');
+    simpanan.isi['c'] = contohRiwayat()[2];
+    ProviderScope.containerOf(t.element(find.byKey(const Key('layar-riwayat'))))
+        .invalidate(riwayatProvider);
+    await t.pumpAndSettle();
+    expect(baris('c'), findsOneWidget);
   });
 
   testWidgets('menghapus hasil terakhir menampilkan keadaan kosong', (t) async {
