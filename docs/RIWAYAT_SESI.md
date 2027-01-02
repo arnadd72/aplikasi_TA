@@ -173,8 +173,8 @@ Keempat cabang di atas sudah digabung ke `main` dan di-push (`2e3786f`) atas per
 - **Pengujian menyeluruh** sebelum rilis tercatat di `docs/PENGUJIAN.md`: 431 tes otomatis lulus, 44 dari 47 langkah di HP berhasil. Versi Word dengan tangkapan layar ada di `D:\TUGAS AKHIR\dokumentasi_uji`.
 - **Diperbaiki selama pengujian:** papan ketik yang muncul lagi, nama varietas yang terpotong, dan nama cuaca berbahasa Inggris. Varietas dan umur tanaman kini tampil di hasil pemeriksaan. Admin diperingatkan saat meninggalkan dasbor tanpa keluar.
 - **Figma:** ke-37 layar sudah masuk sebagai satu papan "SIPADI - Desain Lengkap (37 layar)" (node `31:2`) di bawah wireframe, pada berkas yang ditunjuk pengguna. Tebal huruf masih perlu dikembalikan dengan `desain_figma/perbaiki_tebal_huruf.js` saat kuota MCP tersedia.
-- **Mode admin dengan akun uji:** masuk, simpan draf, terbit teks (Daun sehat versi 1) dan sampainya perubahan ke tampilan petani berhasil. Terbit dengan foto menunggu pengguna memilih akun Google Drive.
-- **Belum diuji:** terbit dengan foto, aturan Firestore untuk akun yang masuk tetapi bukan admin, pemasangan pertama di HP, dan APK dengan kunci rilis.
+- **Mode admin dengan akun uji:** masuk, simpan draf, terbit teks (Daun sehat versi 1) dan sampainya perubahan ke tampilan petani berhasil. Terbit dengan foto (versi 2), pulihkan versi, terbit ulang bersih (versi 4) dan keluar admin juga berhasil. Izin Google masih mode uji: akun pengunggah harus terdaftar sebagai penguji; "Publish app" menunggu alamat beranda dan kebijakan privasi di halaman Branding.
+- **Belum diuji:** aturan Firestore untuk akun yang masuk tetapi bukan admin, pemasangan di HP lain, dan APK dengan kunci rilis.
 
 ## Langkah berikutnya
 

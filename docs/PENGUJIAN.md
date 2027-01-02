@@ -7,17 +7,17 @@ Dokumen ini mencatat pengujian sebelum rilis pada 2 Januari 2027. Versi dengan t
 - Tes otomatis: 431 lulus, 1 dilewati, 0 gagal. Pemeriksaan kode (flutter analyze) bersih.
 - Tes perantara cuaca: 10 lulus dari 10.
 - Uji server: 15 dari 16 berhasil, 1 belum diuji.
-- Uji di HP: 50 dari 53 berhasil, 1 menunjukkan batas model, 2 belum diuji.
+- Uji di HP: 55 dari 56 berhasil, 1 menunjukkan batas model, 0 belum diuji.
 - Enam temuan sudah diperbaiki dan lulus tes otomatis. T-01 sampai T-03 juga dicek ulang di HP.
 
-Fungsi untuk petani siap dipakai: pemeriksaan daun berjalan tanpa internet, data aman saat aplikasi diperbarui, dan kesalahan pemakaian ditangani dengan pesan yang jelas. Aplikasi belum siap disebarkan sampai penerbitan foto dari mode admin dicoba dan APK ditandatangani dengan kunci rilis.
+Fungsi untuk petani siap dipakai: pemeriksaan daun berjalan tanpa internet, data aman saat aplikasi diperbarui, dan kesalahan pemakaian ditangani dengan pesan yang jelas. Aplikasi belum siap disebarkan sampai izin Google dipublikasikan, panduan diperiksa penyuluh, dan APK ditandatangani dengan kunci rilis.
 
 ## Lingkungan
 
 | Bagian | Keterangan |
 |---|---|
 | Perangkat | Xiaomi Redmi Note 10S (M2101K7BNY), Android 13, prosesor 64-bit |
-| Aplikasi | SIPADI 1.0.0, build rilis arm64 dari commit b98afce (cabang menuju-rilis). Sebagian langkah dijalankan pada build 54f8457 dan 68d077f, yang hanya berbeda pada perbaikan T-01 sampai T-03 |
+| Aplikasi | SIPADI 1.0.0, build rilis arm64 dari commit b98afce (cabang menuju-rilis). Sebagian langkah dijalankan pada build 54f8457 dan 68d077f, yang hanya berbeda pada perbaikan T-01 sampai T-03. Uji foto admin dan seterusnya (H-53 sampai H-56, H-46) memakai build e7cb0c4 |
 | Tanda tangan | Kunci uji. Kunci rilis belum dibuat |
 | Alat bangun | Flutter 3.41.0, Dart 3.11 |
 | Server | Firebase Firestore (Jakarta) dan perantara Cloudflare Workers, keduanya server sungguhan |
@@ -147,7 +147,7 @@ Jalankan hanya satu proses `flutter test` pada satu waktu; dua proses sekaligus 
 | H-43 | Pulihkan dari ZIP yang rusak | Ditolak, data di HP tidak berubah | "Berkas ini bukan cadangan SIPADI." | Berhasil |
 | H-44 | Pasang versi baru di atas versi lama | Data tetap ada | Semua data tetap ada | Berhasil |
 | H-45 | Periksa catatan sistem sesudah seluruh pengujian | Tidak ada aplikasi berhenti mendadak | Tidak ada | Berhasil |
-| H-46 | Buka aplikasi pertama kali pada pemasangan kosong | Sambutan dan permintaan izin tampil | Belum diulang di HP; tes otomatisnya lulus | Belum diuji |
+| H-46 | Buka aplikasi pertama kali pada pemasangan kosong | Sambutan dan permintaan izin tampil | Data aplikasi dihapus lalu dibuka: sambutan tampil, izin kamera diminta saat pertama dipakai, panduan terbaru terunduh | Berhasil |
 
 ### Mode admin
 
@@ -159,7 +159,10 @@ Jalankan hanya satu proses `flutter test` pada satu waktu; dua proses sekaligus 
 | H-50 | Buka Info penyakit sebagai petani sesudah terbit | Perubahan tampil | Deskripsi baru tampil | Berhasil |
 | H-51 | Tinggalkan dasbor tanpa keluar | Ada peringatan | "Anda masih masuk sebagai admin", pilihan Tetap masuk dan Keluar | Berhasil |
 | H-52 | Terbitkan foto, lalu batalkan izin Google Drive | Tidak ada yang terbit, ada pesan | Versi lama tetap aktif, tombol Coba lagi tersedia | Berhasil |
-| H-53 | Terbitkan foto dengan izin Google Drive | Foto sampai ke HP petani | Menunggu pemilik memilih akun Google | Belum diuji |
+| H-53 | Terbitkan foto dengan izin Google Drive | Foto sampai ke HP petani | Versi 2 terbit; foto tampil di halaman petani sesudah data aplikasi dihapus, di HP yang sama | Berhasil |
+| H-54 | Pulihkan versi lama dari Riwayat versi | Isi versi lama terbit lagi sebagai versi baru | Versi 1 terbit sebagai versi 3 | Berhasil |
+| H-55 | Terbitkan perubahan teks dan lepas foto | Petani mendapat isi terbaru | Versi 4 terbit; foto hilang dari halaman petani | Berhasil |
+| H-56 | Pilih Keluar, lalu buka mode admin lagi | Diminta masuk ulang | Sesuai | Berhasil |
 
 ## Temuan dan perbaikan
 
@@ -182,8 +185,8 @@ Jalankan hanya satu proses `flutter test` pada satu waktu; dua proses sekaligus 
 
 ## Yang belum diuji
 
-- Terbitkan foto lewat Google Drive, lalu pastikan sampai ke HP lain (H-53).
+- Izin Google masih mode uji: hanya akun penguji yang bisa mengunggah foto. Publikasi izin perlu alamat beranda dan kebijakan privasi.
+- Pemasangan APK dan pengunduhan foto admin di HP lain.
 - Aturan Firestore untuk akun yang sudah masuk tetapi bukan admin (S-16).
-- Pemasangan pertama pada HP yang belum pernah memakai SIPADI (H-46).
 - APK yang ditandatangani kunci rilis.
 - Daun asli di sawah lewat kamera, dan pemeriksaan isi panduan oleh penyuluh.
