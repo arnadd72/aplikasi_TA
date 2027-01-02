@@ -6,11 +6,11 @@ Dokumen ini mencatat pengujian sebelum rilis pada 2 Januari 2027. Versi dengan t
 
 - Tes otomatis: 431 lulus, 1 dilewati, 0 gagal. Pemeriksaan kode (flutter analyze) bersih.
 - Tes perantara cuaca: 10 lulus dari 10.
-- Uji server: 10 dari 11 berhasil, 1 belum diuji.
-- Uji di HP: 44 dari 47 berhasil, 1 menunjukkan batas model, 2 belum diuji.
-- Lima temuan sudah diperbaiki dan lulus tes otomatis. T-01 sampai T-03 juga dicek ulang di HP.
+- Uji server: 15 dari 16 berhasil, 1 belum diuji.
+- Uji di HP: 50 dari 53 berhasil, 1 menunjukkan batas model, 2 belum diuji.
+- Enam temuan sudah diperbaiki dan lulus tes otomatis. T-01 sampai T-03 juga dicek ulang di HP.
 
-Fungsi untuk petani siap dipakai: pemeriksaan daun berjalan tanpa internet, data aman saat aplikasi diperbarui, dan kesalahan pemakaian ditangani dengan pesan yang jelas. Aplikasi belum siap disebarkan sampai jalur admin dicoba dengan akun sungguhan dan APK ditandatangani dengan kunci rilis.
+Fungsi untuk petani siap dipakai: pemeriksaan daun berjalan tanpa internet, data aman saat aplikasi diperbarui, dan kesalahan pemakaian ditangani dengan pesan yang jelas. Aplikasi belum siap disebarkan sampai penerbitan foto dari mode admin dicoba dan APK ditandatangani dengan kunci rilis.
 
 ## Lingkungan
 
@@ -60,11 +60,16 @@ Jalankan hanya satu proses `flutter test` pada satu waktu; dua proses sekaligus 
 | S-04 | Alamat yang tidak dikenal | Ditolak | Status 404 | Berhasil |
 | S-05 | Gambar panduan dengan nomor berkas palsu | Ditolak tanpa membocorkan kunci | Status 404 | Berhasil |
 | S-06 | Permintaan beruntun dari satu alamat | Dibatasi sesudah batas tercapai | 28 permintaan dilayani, berikutnya status 429 | Berhasil |
-| S-07 | Membaca empat panduan di Firestore tanpa akun | Diizinkan | Keempatnya terbaca | Berhasil |
+| S-07 | Membaca empat panduan di Firestore tanpa akun | Diizinkan | Diizinkan. Panduan yang belum terbit dijawab 404; sesudah Daun sehat versi 1 terbit, isinya terbaca | Berhasil |
 | S-08 | Membaca data lain atau menulis ke Firestore tanpa akun | Ditolak | Status 403 | Berhasil |
 | S-09 | Mendaftar akun sendiri | Ditolak | Pendaftaran tertutup | Berhasil |
 | S-10 | Mencari kunci rahasia di riwayat git | Tidak ada | Tidak ditemukan | Berhasil |
-| S-11 | Membaca dan menulis Firestore sebagai admin dan bukan admin | Hanya admin aktif yang bisa menulis | Perlu akun admin | Belum diuji |
+| S-11 | Masuk sebagai admin dengan sandi salah, lalu benar | Sandi salah ditolak | Ditolak, lalu berhasil masuk | Berhasil |
+| S-12 | Sebagai admin: baca draf, arsip dan aktivitas | Diizinkan | Diizinkan | Berhasil |
+| S-13 | Sebagai admin: ubah hak sendiri, angkat admin baru, atau lihat daftar admin | Ditolak | Status 403 | Berhasil |
+| S-14 | Sebagai admin: terbit tanpa arsip, arsip tanpa terbit, aktivitas palsu, atau draf atas nama orang lain | Ditolak | Status 403 | Berhasil |
+| S-15 | Sebagai admin: hapus panduan terbit, arsip atau aktivitas | Ditolak | Status 403 | Berhasil |
+| S-16 | Membaca dan menulis dengan akun yang masuk tetapi bukan admin | Ditolak | Perlu akun kedua | Belum diuji |
 
 ## Uji di HP
 
@@ -143,7 +148,18 @@ Jalankan hanya satu proses `flutter test` pada satu waktu; dua proses sekaligus 
 | H-44 | Pasang versi baru di atas versi lama | Data tetap ada | Semua data tetap ada | Berhasil |
 | H-45 | Periksa catatan sistem sesudah seluruh pengujian | Tidak ada aplikasi berhenti mendadak | Tidak ada | Berhasil |
 | H-46 | Buka aplikasi pertama kali pada pemasangan kosong | Sambutan dan permintaan izin tampil | Belum diulang di HP; tes otomatisnya lulus | Belum diuji |
-| H-47 | Masuk admin, unggah foto dan terbitkan panduan | Panduan baru sampai ke HP petani | Perlu akun admin | Belum diuji |
+
+### Mode admin
+
+| Kode | Skenario | Hasil yang diharapkan | Hasil pengujian | Status |
+|---|---|---|---|---|
+| H-47 | Masuk dengan isian kosong, sandi salah, lalu sandi benar | Ada pesan, lalu dasbor terbuka | Sesuai | Berhasil |
+| H-48 | Ubah deskripsi dan simpan draf | Draf tersimpan, petani belum melihatnya | Dasbor bertanda "Draf belum terbit" | Berhasil |
+| H-49 | Terbitkan perubahan teks | Versi baru terbit dan tercatat | Versi 1 terbit; aktivitas mencatat waktu dan akun | Berhasil |
+| H-50 | Buka Info penyakit sebagai petani sesudah terbit | Perubahan tampil | Deskripsi baru tampil | Berhasil |
+| H-51 | Tinggalkan dasbor tanpa keluar | Ada peringatan | "Anda masih masuk sebagai admin", pilihan Tetap masuk dan Keluar | Berhasil |
+| H-52 | Terbitkan foto, lalu batalkan izin Google Drive | Tidak ada yang terbit, ada pesan | Versi lama tetap aktif, tombol Coba lagi tersedia | Berhasil |
+| H-53 | Terbitkan foto dengan izin Google Drive | Foto sampai ke HP petani | Menunggu pemilik memilih akun Google | Belum diuji |
 
 ## Temuan dan perbaikan
 
@@ -154,6 +170,7 @@ Jalankan hanya satu proses `flutter test` pada satu waktu; dua proses sekaligus 
 | T-03 | Nama varietas "Ciherang" terpotong menjadi dua baris pada teks Besar. | Diperbaiki; kotak bersusun bila tidak muat | b98afce |
 | T-04 | Nama cuaca kabut asap dan debu tampil dalam bahasa Inggris. | Diperbaiki | a0e3813 |
 | T-05 | Admin bisa meninggalkan dasbor tanpa sadar masih masuk. | Ditambahkan peringatan | 54f8457 |
+| T-06 | Tulisan tombol "Kembali mengedit" turun dua baris dan rata kiri. | Diratakan ke tengah | e7cb0c4 |
 
 ## Batas yang diketahui
 
@@ -165,8 +182,8 @@ Jalankan hanya satu proses `flutter test` pada satu waktu; dua proses sekaligus 
 
 ## Yang belum diuji
 
-- Masuk admin, unggah foto ke Google Drive, terbitkan panduan, lalu pastikan perubahan sampai ke HP lain (H-47 dan S-11).
-- Aturan Firestore untuk akun yang sudah masuk tetapi bukan admin (S-11).
+- Terbitkan foto lewat Google Drive, lalu pastikan sampai ke HP lain (H-53).
+- Aturan Firestore untuk akun yang sudah masuk tetapi bukan admin (S-16).
 - Pemasangan pertama pada HP yang belum pernah memakai SIPADI (H-46).
 - APK yang ditandatangani kunci rilis.
 - Daun asli di sawah lewat kamera, dan pemeriksaan isi panduan oleh penyuluh.
