@@ -180,7 +180,8 @@ class _LayarTerbitkanState extends ConsumerState<LayarTerbitkan> {
               : [
                   OutlinedButton(
                       onPressed: _berjalan ? null : () => Navigator.maybePop(context),
-                      child: Text(pulihkan == null ? 'Kembali mengedit' : 'Batal')),
+                      child: Text(pulihkan == null ? 'Kembali mengedit' : 'Batal',
+                          textAlign: TextAlign.center)),
                   FilledButton(
                     // Setelah admin lain menerbitkan, draf harus dibuka ulang dulu.
                     onPressed: _berjalan || _perubahan.isEmpty || _galat is VersiBerubah
