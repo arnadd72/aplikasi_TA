@@ -32,6 +32,7 @@ Tanpa alamat itu aplikasi tetap berjalan, tetapi cuaca selalu tampil "belum ters
 | `/cuaca?lat=-7.46&lon=109.29` | Kondisi kini dan prakiraan tiga hari. Disimpan 10 menit di Cloudflare. |
 | `/wilayah?cari=sokaraja` | Nama tempat di Indonesia yang cocok. |
 | `/gambar/ID_BERKAS?kunci=KUNCI` | Gambar panduan terbit dari Google Drive, paling besar 5 MB. Disimpan satu hari di Cloudflare. `kunci` hanya perlu bila berkasnya punya resource key. |
+| `/` dan `/privasi` | Beranda dan kebijakan privasi untuk layar izin Google. Teks privasinya sama dengan `docs/KEBIJAKAN_PRIVASI.md`. |
 
 ## Menguji
 

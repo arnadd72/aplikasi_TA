@@ -1,5 +1,6 @@
 // node --test server/cuaca/worker.test.mjs
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { beforeEach, test } from 'node:test';
 
 import worker, { provinsi } from './worker.js';
@@ -95,7 +96,7 @@ test('pembatas, metode, dan jalur lain', async () => {
   const e = { ...env, PEMBATAS: { limit: async () => ({ success: false }) } };
   assert.equal((await buka('/cuaca?lat=-7&lon=109', e)).status, 429);
   assert.equal((await buka('/cuaca?lat=-7&lon=109', env, { method: 'POST' })).status, 405);
-  assert.equal((await buka('/')).status, 404);
+  assert.equal((await buka('/lain')).status, 404);
 });
 
 const gambar = (isi = 'jpg', jenis = 'image/jpeg') => () =>
@@ -138,4 +139,28 @@ test('bukan gambar, terlalu besar, atau tidak ada: ditolak dan tidak disimpan', 
   }
   console.error = catat;
   assert.equal(isiCache.size, 0);
+});
+
+// Google meminta beranda dan kebijakan privasi yang bisa dibuka siapa pun.
+test('beranda terbuka dan menaut ke kebijakan privasi', async () => {
+  const r = await buka('/');
+  const teks = await r.text();
+  assert.equal(r.status, 200);
+  assert.match(r.headers.get('content-type'), /^text\/html/);
+  assert.ok(teks.includes('SIPADI') && teks.includes('href="/privasi"'));
+  assert.equal(diminta.length, 0);
+});
+
+test('halaman privasi memuat seluruh isi docs/KEBIJAKAN_PRIVASI.md', async () => {
+  const r = await buka('/privasi');
+  assert.equal(r.status, 200);
+  const halaman = (await r.text()).replace(/<[^>]+>/g, ' ').replace(/&quot;/g, '"').replace(/\s+/g, '');
+  const naskah = readFileSync(new URL('../../docs/KEBIJAKAN_PRIVASI.md', import.meta.url), 'utf8');
+  for (const baris of naskah.split(/\r?\n/)) {
+    const isi = baris.replace(/^#+ |^- |\*\*|`/g, '');
+    if (!isi || /^\|[-| ]+\|$/.test(isi)) continue;
+    for (const bagian of isi.split('|')) {
+      assert.ok(halaman.includes(bagian.replace(/\s+/g, '')), `hilang: ${bagian}`);
+    }
+  }
 });

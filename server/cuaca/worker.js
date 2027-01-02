@@ -3,6 +3,8 @@
 // permintaan, dan hanya meneruskan koordinat kasar.
 // Cara memasang: server/cuaca/README.md
 
+import { BERANDA, PRIVASI } from './halaman.js';
+
 const ASAL = 'https://api.weatherapi.com/v1';
 const SIMPAN_DETIK = 600;
 
@@ -110,6 +112,9 @@ export default {
   async fetch(minta, env, ctx) {
     const url = new URL(minta.url);
     if (minta.method !== 'GET') return jawab({ galat: 'metode' }, 405);
+
+    const halaman = { '/': BERANDA, '/privasi': PRIVASI }[url.pathname];
+    if (halaman) return new Response(halaman, { headers: { 'content-type': 'text/html; charset=utf-8' } });
 
     let kunci, kerja;
     const [, id] = /^\/gambar\/([\w-]{10,100})$/.exec(url.pathname) ?? [];

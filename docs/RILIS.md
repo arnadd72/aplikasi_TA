@@ -6,22 +6,13 @@ Panduan ini untuk membuat berkas yang dipasang petani. Ada dua jalur: membagikan
 
 Kunci ini membuktikan bahwa pembaruan berasal dari pembuat yang sama. **Bila kunci atau sandinya hilang, aplikasi yang dibagikan langsung tidak bisa diperbarui.** Petani harus menghapus aplikasi, dan data yang belum dicadangkan ikut hilang.
 
-Jalankan di terminal, di luar folder proyek:
+Jalankan di terminal milik sendiri (PowerShell), dari folder proyek:
 
 ```
-keytool -genkeypair -v -keystore C:\Users\hp_5c\kunci-sipadi.jks -alias sipadi -keyalg RSA -keysize 2048 -validity 10000
+powershell -ExecutionPolicy Bypass -File tool\buat_kunci_rilis.ps1
 ```
 
-Perintah itu akan meminta sandi baru. Bila `keytool` tidak dikenal, pakai yang ada di folder `jbr\bin` milik Android Studio.
-
-Lalu buat berkas `android/key.properties`. Berkas ini sudah diabaikan git dan tidak boleh diunggah.
-
-```
-storeFile=C:/Users/hp_5c/kunci-sipadi.jks
-storePassword=SANDI
-keyAlias=sipadi
-keyPassword=SANDI
-```
+Skrip meminta sandi dua kali (tidak tampil saat diketik), membuat `C:\Users\NAMA\kunci-sipadi.jks` di luar repo, menulis `android/key.properties` (diabaikan git, jangan diunggah), lalu menampilkan SHA-1 untuk bagian 2. Kunci yang sudah ada tidak ditimpa.
 
 Simpan salinan `kunci-sipadi.jks` dan sandinya di dua tempat lain, misalnya flashdisk dan pengelola sandi.
 

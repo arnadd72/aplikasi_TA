@@ -1,6 +1,6 @@
 # Kebijakan Privasi SIPADI
 
-> Draf untuk aplikasi petani versi 1.0.0. Isi bagian Kontak sebelum diterbitkan.
+Berlaku sejak 2 Januari 2027, untuk aplikasi SIPADI versi 1.0.0.
 
 SIPADI membantu petani mengenali penyakit daun padi dari foto. Aplikasi ini tidak meminta akun dan tidak memuat iklan.
 
@@ -40,6 +40,8 @@ Bagian ini hanya berlaku untuk pengelola panduan. Petani tidak memerlukannya.
 - Email, nama dan kata sandi admin dikelola Firebase Authentication. Email dan nama tersimpan bersama catatan aktivitas dan hanya terlihat oleh admin lain.
 - Foto panduan yang diterbitkan diunggah ke Google Drive milik pengelola dan dapat dibuka siapa pun yang memiliki tautannya. Data lokasi dan kamera di dalam foto dibuang sebelum diunggah.
 - Aplikasi hanya dapat membuka berkas Drive yang dibuatnya sendiri.
+- Aplikasi meminta izin Google Drive `drive.file` hanya saat admin menerbitkan foto. Izin itu dipakai untuk mengunggah foto panduan dan mengatur siapa yang dapat membukanya. Data dari akun Google tidak dijual, tidak dipakai untuk iklan, dan tidak diberikan ke pihak lain.
+- Admin dapat mencabut izin itu kapan saja di halaman keamanan akun Google.
 
 ## Cadangan
 
@@ -51,4 +53,4 @@ Hasil pemeriksaan dan lahan dapat dihapus satu per satu. Menghapus aplikasi akan
 
 ## Kontak
 
-[Nama dan alamat email pengembang, diisi sebelum diterbitkan]
+Pengembang SIPADI: adminsipadi@gmail.com
